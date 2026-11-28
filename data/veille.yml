@@ -474,3 +474,48 @@ liens:
       ce qui compte pour un assistant dont les requêtes sont surtout du
       contexte à lire.
     mots_cles: [identification de modèle, latence, tokenizer, mélange d'experts, MoE, Qwen, Gemma, débit, corrélation de Spearman]
+
+  - url: https://arxiv.org/abs/2605.15156
+    titre: "MeMo : confier la mémoire à un petit modèle entraîné, plutôt qu'à un index de recherche"
+    theme: contexte-agents
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-11-28
+    resume: >-
+      Prépublication de mai 2026 (Quek et ses coauteurs, université nationale
+      de Singapour, MIT et autres). Pour donner à un modèle des connaissances
+      récentes ou spécialisées, on choisit d'ordinaire entre chercher des
+      passages dans un index (RAG) et réentraîner le modèle. MeMo propose une
+      troisième voie : un petit modèle « mémoire » apprend le corpus, et le
+      grand modèle, inchangé, l'interroge. L'apprentissage ne porte pas sur
+      les documents bruts : un modèle générateur en tire des paires
+      question-réponse, les « réflexions », en cinq étapes (extraire les
+      faits, les regrouper, les vérifier et les réécrire, faire nommer les
+      entités, relier les documents entre eux). À l'usage, le grand modèle
+      découpe la question en sous-questions, cerne l'entité visée, puis
+      rassemble les faits. Tout passe par du texte : il peut donc être un
+      modèle fermé. Sur trois bancs (BrowseComp-Plus, NarrativeQA, MuSiQue),
+      MeMo devance la recherche sur deux, avec par exemple 53,6 % contre
+      26,6 % au mieux sur NarrativeQA, et fait à peu près jeu égal sur le
+      troisième. Ajouter des documents parasites ne le dégrade presque pas.
+      Limites dites par les auteurs : des centaines d'heures de GPU par
+      corpus, une capacité bornée par la taille du modèle mémoire, des mises à
+      jour par fusion de modèles qui coûtent 11 à 19 points de précision, et
+      une provenance des réponses plus difficile à établir. La précision est
+      jugée par un modèle, et les résultats de MeMo sont donnés à la meilleure
+      époque d'entraînement.
+    pourquoi: >-
+      Parce que c'est l'opposé du choix du laboratoire, et que le contraste
+      éclaire les deux. L'assistant du laboratoire garde chaque fait dans une
+      fiche, avec son identifiant, et le code vérifie que chaque chiffre du
+      texte s'y trouve : la provenance est la garantie. MeMo fond le corpus
+      dans les poids d'un modèle : il relie mieux les documents entre eux et
+      résiste aux passages parasites, mais ne sait plus dire d'où vient une
+      réponse. Pour une étude sourcée, c'est rédhibitoire tel quel. Deux idées
+      restent à garder : préparer le corpus en questions-réponses autonomes et
+      vérifiées avant tout usage, et découper une question en sous-questions.
+      Et une lecture de statisticienne : les écarts sont donnés avec leur
+      écart-type sur trois exécutions pour l'un des deux grands modèles, sur
+      une seule pour l'autre, et le choix de la meilleure époque peut flatter
+      la méthode.
+    mots_cles: [mémoire, RAG, modèle mémoire, réflexions, sous-questions, fusion de modèles, provenance, NarrativeQA, MuSiQue, BrowseComp-Plus]
