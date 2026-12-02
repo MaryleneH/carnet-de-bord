@@ -822,3 +822,204 @@ collections:
           vérifier un chiffre que contre sa fiche de faits ; la fiabilité du
           texte dépend donc d'abord de celle de la fiche.
         mots_cles: [MLOps, lectures, IA centrée sur les données, génie logiciel]
+
+  - id: auto-hebergement
+    titre: Auto-hébergement
+    sous_titre: "Découvrir, déployer, superviser et sauvegarder ses propres services, et mesurer ce que coûte l'indépendance"
+    couleur: gris
+    icone: hebergement
+    source:
+      titre: "10 GitHub Repositories to Master Self-Hosting"
+      url: https://www.kdnuggets.com/10-github-repositories-to-master-self-hosting
+      auteur: Abid Ali Awan
+      site: KDnuggets
+      date: 2026-05-13
+    resume: >-
+      Héberger soi-même, c'est faire tourner ses outils sur des machines que
+      l'on contrôle plutôt que de les consommer chez un fournisseur. Le
+      laboratoire ne le fait pas aujourd'hui : il s'appuie sur le serveur de
+      modèles du SSP Cloud. Mais l'indépendance vis-à-vis d'un seul
+      fournisseur est un débat présent dans ma veille, et ces dépôts
+      m'apprennent ce qu'elle demande concrètement : déployer, stocker,
+      sauvegarder, superviser, ouvrir un accès et lire les licences.
+    depots:
+      - nom: awesome-selfhosted/awesome-selfhosted
+        url: https://github.com/awesome-selfhosted/awesome-selfhosted
+        titre: "Liste organisée de logiciels libres à héberger soi-même, rangés par catégorie avec leur licence et leur plateforme"
+        utile: >-
+          C'est par là que je commencerais pour savoir ce qui existe. La
+          catégorie consacrée à l'IA générative me concerne directement : elle
+          recense Ollama, LocalAI et des outils qui exposent, comme le serveur
+          de modèles du SSP Cloud, une API compatible OpenAI. Le jour où je
+          voudrais vérifier que mon enveloppe d'appel ne dépend pas d'un seul
+          fournisseur, c'est là que je chercherais un second serveur à tester.
+        retenir: >-
+          Héberger soi-même ne suffit pas à garantir l'indépendance. La liste
+          le rend visible : chaque entrée affiche sa licence, les logiciels
+          non libres sont renvoyés sur une page à part, et un signe
+          d'avertissement marque ceux qui dépendent d'un service propriétaire
+          hors du contrôle de l'utilisateur. Avant d'adopter un outil, je
+          regarde donc sa licence et ses dépendances, pas seulement l'endroit
+          où il tourne.
+        mots_cles: [catalogue, logiciel libre, licences, serveurs de modèles]
+      - nom: coollabsio/coolify
+        url: https://github.com/coollabsio/coolify
+        titre: "Plateforme de déploiement libre à installer sur ses propres serveurs, présentée comme une alternative à Heroku, Netlify et Vercel"
+        utile: >-
+          Le laboratoire n'héberge aucun service et mon carnet est publié par
+          GitHub Actions. Coolify me montre ce qu'une plateforme gérée fait à
+          ma place : proxy inverse, HTTPS automatique, secrets, sauvegardes
+          planifiées, retours en arrière. Le jour où je voudrais présenter
+          l'assistant sur un serveur à moi, c'est par lui que je commencerais,
+          après avoir lu son script d'installation.
+        retenir: >-
+          Un outil se juge aussi au moment où on le quitte. Le README
+          l'affirme : les configurations restent sur mes serveurs et, si
+          j'arrête Coolify, les services déployés continuent de tourner et
+          restent gérables. C'est le critère de sortie que je veux appliquer à
+          chaque dépendance, de la plateforme de déploiement au fournisseur de
+          modèles.
+        mots_cles: [déploiement, Docker, proxy inverse, réversibilité]
+      - nom: n8n-io/n8n
+        url: https://github.com/n8n-io/n8n
+        titre: "Plateforme d'automatisation de flux et d'agents d'IA, auto-hébergeable, sous licence « fair-code » à usage limité"
+        utile: >-
+          n8n fait sur un canevas visuel ce que mon graphe LangGraph fait en
+          Python : enchaîner des étapes, appeler des outils, attendre une
+          validation humaine. Le comparer m'aiderait à voir ce que le code
+          m'apporte, puisque dans le laboratoire c'est lui qui vérifie chaque
+          chiffre. Pour un essai personnel et non commercial, sa licence le
+          permet.
+        retenir: >-
+          Contrairement à ce que dit l'article, n8n n'est pas un logiciel
+          libre, et awesome-selfhosted le range parmi les logiciels non
+          libres. Sa Sustainable Use License limite l'usage aux besoins
+          propres d'une organisation ou à un usage personnel ou non
+          commercial, et n'autorise qu'une redistribution gratuite et non
+          commerciale. La promesse « sans enfermement » vaut pour les modèles,
+          pas pour l'outil.
+        mots_cles: [automatisation, agents, validation humaine, licence à usage limité]
+      - nom: louislam/uptime-kuma
+        url: https://github.com/louislam/uptime-kuma
+        titre: "Outil de supervision auto-hébergé qui sonde sites, API et conteneurs, publie des pages de statut et envoie des alertes"
+        utile: >-
+          Le laboratoire dépend de deux services distants, le serveur de
+          modèles du SSP Cloud et l'API Albert. Uptime Kuma m'apprend à
+          surveiller un service de l'extérieur : sondes HTTP régulières,
+          contrôle d'une réponse JSON, alertes. Le jour où mon banc tournerait
+          à intervalles fixes, une telle sonde me dirait si un échec vient du
+          service ou du modèle.
+        retenir: >-
+          Il faut séparer deux causes d'échec : le service ne répond pas, ou
+          le modèle répond mal. Les confondre fausserait les proportions que
+          j'encadre par des intervalles de Wilson. Je retiens aussi un réflexe
+          d'installation : par défaut, Uptime Kuma écoute sur toutes les
+          interfaces réseau, et le README montre comment le limiter à la
+          machine locale.
+        mots_cles: [supervision, disponibilité, alertes, pages de statut]
+      - nom: nextcloud/server
+        url: https://github.com/nextcloud/server
+        titre: "Serveur libre pour stocker, synchroniser et partager fichiers, contacts et agendas, chez soi ou chez un hébergeur"
+        utile: >-
+          Pour le laboratoire, je n'en vois pas l'usage : il s'appuie sur des
+          données publiques. Nextcloud reste un bon cas d'école d'un service
+          dont d'autres dépendent chaque jour : partage, droits d'accès,
+          synchronisation entre appareils, chiffrement, double
+          authentification. Je le lirais pour comprendre ce qu'exploiter un
+          tel service exige, plutôt que pour l'installer.
+        retenir: >-
+          L'indépendance ne veut pas dire tout héberger soi-même. Le README
+          propose quatre voies, de l'installation sur mon matériel au
+          prestataire qui l'héberge pour moi, et le logiciel, sous licence
+          AGPL, reste le même : je peux changer d'hébergeur sans changer
+          d'outil. C'est la logique des modèles à poids ouverts que j'appelle
+          par une API compatible OpenAI.
+        mots_cles: [cloud privé, synchronisation, droits d'accès, réversibilité]
+      - nom: immich-app/immich
+        url: https://github.com/immich-app/immich
+        titre: "Application auto-hébergée de sauvegarde et de gestion de photos et de vidéos, pensée comme une alternative à Google Photos"
+        utile: >-
+          Aucun usage pour le laboratoire : c'est une application de photos
+          personnelles. Elle m'apprend en revanche ce qu'exige un service
+          lourd en médias : gestion du stockage, sauvegarde automatique depuis
+          le téléphone, plusieurs comptes. Sa recherche par CLIP, un modèle
+          qui rapproche images et textes, me rappelle aussi que les embeddings
+          ne servent pas qu'au texte.
+        retenir: >-
+          Je retiens la règle 3-2-1, que le README place en avertissement dès
+          le début : trois copies des données, sur deux supports différents,
+          dont une hors site. Héberger soi-même fait de moi la seule
+          responsable de mes sauvegardes. C'est la règle que j'appliquerais à
+          mes journaux d'appels, qui permettent le rejeu, si je devais les
+          garder sur mon propre serveur.
+        mots_cles: [photos, stockage, sauvegarde, règle 3-2-1]
+      - nom: usememos/memos
+        url: https://github.com/usememos/memos
+        titre: "Application légère de prise de notes, auto-hébergée, qui range des notes en Markdown dans un fil chronologique personnel"
+        utile: >-
+          Je n'en ai pas l'usage : mon carnet tient déjà ce rôle de journal.
+          C'est en revanche un bon premier exercice de déploiement : une
+          commande Docker, un port, un dossier monté en volume. Memos expose
+          aussi une API et un serveur MCP, ce qui me permettrait d'observer un
+          serveur MCP réel sans rien construire.
+        retenir: >-
+          Séparer l'application de ses données : tout ce que Memos conserve
+          tient dans un seul dossier, et c'est lui qu'il faut sauvegarder. Le
+          conteneur devient remplaçable, et mettre à jour ou migrer revient à
+          gérer ce dossier. Je retiens aussi la prudence des mises à jour :
+          une étiquette stable, et un passage obligé par une version donnée
+          pour les installations anciennes.
+        mots_cles: [prise de notes, Docker, volume persistant, mises à jour]
+      - nom: community-scripts/ProxmoxVE
+        url: https://github.com/community-scripts/ProxmoxVE
+        titre: "Collection communautaire de plus de 700 scripts qui créent en une commande conteneurs et machines virtuelles sur Proxmox VE"
+        utile: >-
+          Le laboratoire n'administre aucun serveur : il appelle un serveur de
+          modèles distant. Ce dépôt m'est donc peu utile en pratique. Il reste
+          une bonne lecture pour comprendre la couche du dessous, celle des
+          machines virtuelles et des conteneurs LXC, et pour voir des scripts
+          qui décrivent seulement quoi installer, un moteur commun se
+          chargeant du conteneur et des erreurs.
+        retenir: >-
+          Le README prévient lui-même : ces commandes tournent en root sur
+          l'hôte, il faut lire le script avant de le coller. Une installation
+          en une ligne, qui télécharge un script et l'exécute aussitôt, est
+          commode mais reste un acte de confiance. Coolify et n8n proposent la
+          même facilité, et je garde la même règle : lire ce que j'exécute.
+        mots_cles: [virtualisation, Proxmox VE, conteneurs LXC, scripts d'installation]
+      - nom: anderspitman/awesome-tunneling
+        url: https://github.com/anderspitman/awesome-tunneling
+        titre: "Liste commentée d'outils de tunnel pour exposer un service local sous un nom de domaine, avec HTTPS, même derrière un NAT"
+        utile: >-
+          Je n'expose aucun service : le laboratoire appelle des API distantes
+          et mon carnet est publié par GitHub Actions. Cette liste m'apprend
+          pourtant le vocabulaire qui me manque : NAT, proxy inverse,
+          certificats automatiques, réseaux superposés comme Tailscale,
+          NetBird ou Nebula. Je la relirais avant d'ouvrir quoi que ce soit au
+          public.
+        retenir: >-
+          Derrière l'accès à distance se cachent deux besoins : rendre un
+          service public, avec une adresse et un certificat, ou rejoindre mes
+          propres machines par un réseau privé. Je retiens aussi la franchise
+          de l'auteur : pour la plupart des gens, il recommande Cloudflare
+          Tunnel, un service fermé mais gratuit. L'indépendance a un coût,
+          qu'il vaut mieux choisir en connaissance de cause.
+        mots_cles: [tunnels, accès à distance, réseaux superposés, certificats]
+      - nom: mikeroyal/Self-Hosting-Guide
+        url: https://github.com/mikeroyal/Self-Hosting-Guide
+        titre: "Guide de référence au périmètre large sur les logiciels, le matériel et les notions de l'auto-hébergement, des conteneurs au réseau"
+        utile: >-
+          C'est une encyclopédie plus qu'un parcours : conteneurs,
+          sauvegardes, WireGuard, Grafana, Kubernetes, et jusqu'au
+          développement Swift ou à la blockchain. Je m'en servirais comme d'un
+          index pour situer un terme inconnu. Sa section sur la
+          confidentialité différentielle, inattendue ici, parle à la
+          statisticienne : protéger les personnes en ajoutant aux résultats un
+          bruit calibré, de Laplace par exemple.
+        retenir: >-
+          Dans une compilation aussi vaste, la fraîcheur varie d'une section à
+          l'autre. Le badge de maintenance indique 2024, et la partie sur les
+          LLM cite encore Llama 2 et GPT-3. Avant de suivre un conseil, je
+          vérifie la date de sa source, comme le laboratoire vérifie l'origine
+          de chaque chiffre.
+        mots_cles: [guide de référence, matériel, réseau, fraîcheur des sources]
