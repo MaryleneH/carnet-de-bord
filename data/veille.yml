@@ -543,8 +543,15 @@ liens:
       défense (centre de supervision, analyse forensique, conformité). Sa
       fiche cite plus de quinze sources, dont MITRE ATT&CK, l'OWASP, le NIST,
       PortSwigger, HackTheBox et HackerOne, et annonce une couverture « sans
-      restriction », offensive comme défensive. Les fichiers ne s'ouvrent
-      qu'avec un compte, après une demande d'accès accordée automatiquement.
+      restriction », offensive comme défensive. Usages prévus par sa fiche :
+      l'affinage de modèles de langue en assistants de sécurité ; la
+      formation de professionnels, en attaque comme en défense ; des outils
+      d'automatisation de la sécurité (SOAR, SIEM, détection) ;
+      l'enseignement et la recherche ; des exercices d'attaque et de défense,
+      sur table ou en conditions réelles ; la préparation au bug bounty, aux
+      certifications (OSCP, CISSP, CEH…) et à la mise en conformité
+      (ISO 27001, SOC 2, RGPD…). Les fichiers ne s'ouvrent qu'avec un compte,
+      après une demande d'accès accordée automatiquement.
       Les chiffres de la fiche ne tiennent pas face à l'API du Hub : elle
       annonce 507 fichiers, le dépôt en compte 6 178 ; elle donne 16 Go, puis
       95 Go ; et sur ces 95 Go, 33,7 Go sont des copies exactes d'autres
