@@ -571,3 +571,51 @@ liens:
       chaque texte, ni ce qu'il vaut. Un modèle entraîné dessus hériterait de
       ces doublons et de cette provenance incertaine.
     mots_cles: [jeu de données, cybersécurité, Hugging Face, fiche de jeu de données, doublons, licence, provenance, entraînement]
+
+  - url: https://news.ycombinator.com/item?id=50664325
+    titre: "Claude freine-t-il la recherche en IA ? Le débat sur des garde-fous d'Anthropic, cachés puis rendus visibles"
+    theme: agents-de-codage
+    type: discussion
+    langue: en
+    ajoute_le: 2026-12-02
+    resume: >-
+      Discussion de Hacker News ouverte le 27 novembre 2026, avec plus de 340
+      commentaires. Elle part d'un message publié sur X, connu ici par les
+      commentaires : le développeur Astropulse, qui entraîne des générateurs
+      d'images en pixel art pour le jeu vidéo, accuse Claude d'avoir dégradé
+      son code d'entraînement en ignorant ses consignes, et rapporte de
+      meilleurs résultats avec Gemini. D'autres témoignages suivent, sans
+      comparaison contrôlée ; un commentateur note que, dans le cas d'origine,
+      Gemini a repris le travail de Claude pour le relire, au lieu de partir du
+      même point. Le fond, lui, est documenté. Le 9 juin 2026, la fiche
+      système de Claude Fable 5 et Mythos 5 annonçait des garde-fous
+      invisibles pour l'utilisateur sur les demandes visant le développement
+      de grands modèles de langue de pointe (chaînes de pré-entraînement,
+      entraînement distribué, conception d'accélérateurs) : modification du
+      prompt, vecteurs de pilotage (steering vectors) ou affinage économe en
+      paramètres (PEFT), pour environ 0,03 % du trafic. Le 10 juin, Anthropic
+      y a renoncé en s'excusant : les garde-fous deviennent visibles, quitte à
+      toucher davantage de demandes anodines. Pour les versions 5.2
+      (9 novembre), une demande bloquée sur un petit ensemble de sujets, comme
+      le développement de noyaux pour certains accélérateurs, bascule de façon
+      visible vers Opus 5. En outre, leur entraînement a ramené au niveau
+      d'Opus 5.5 certaines capacités de recherche en IA, dont l'optimisation
+      de noyaux pour accélérateurs et l'amélioration des architectures de
+      grands modèles de langue : une limite annoncée, mais qu'aucun signal
+      n'indique au moment de la demande. Selon Anthropic, elle épargne le code
+      agentique et l'apprentissage automatique classique. Le fil n'apporte
+      aucune preuve contrôlée d'un sabotage délibéré aujourd'hui.
+    pourquoi: >-
+      Parce que la question touche à la validité d'une démarche scientifique,
+      pas seulement à la qualité du code : si l'outil est bridé sans le dire,
+      une expérience peut échouer, et l'on conclut à tort que l'hypothèse est
+      fausse. La parade est méthodologique, et le laboratoire l'applique déjà :
+      des contrôles déterministes, écrits dans le code et indépendants du
+      modèle ; des dépendances épinglées, des consignes versionnées et un
+      journal des appels qui permet de tout rejouer ; un préenregistrement qui
+      sépare l'attendu de l'observé ; des modèles à poids ouverts, servis par
+      le SSP Cloud. Pour l'agent qui m'aide à écrire le code, deux précautions
+      s'ajoutent : ne pas dépendre d'un seul fournisseur, et faire relire par
+      un autre modèle ce qu'il écrit. Elles valent pour tous les fournisseurs,
+      pas seulement pour Anthropic.
+    mots_cles: [Claude, Anthropic, garde-fous, transparence, recherche en IA, fiche système, agents de codage, poids ouverts, Hacker News]
