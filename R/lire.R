@@ -1,5 +1,6 @@
 # Lecture des données du carnet : registre des séances, registre des mesures
-# (chiffres sourcés, formules, tableaux), suivi des concepts, veille et notions.
+# (chiffres sourcés, formules, tableaux), suivi des concepts, veille, notions
+# et dépôts.
 
 lire_yaml <- function(chemin) {
   if (!file.exists(chemin)) {
@@ -69,6 +70,21 @@ lire_notions <- function(dossier = "notions") {
   })
 }
 
+# Les dépôts : des collections de dépôts GitHub pour apprendre un sujet
+# (depots.yml), et l'en-tête de la page de chaque collection (dossier depots/).
+# Sans fichier de données, la rubrique est vide.
+lire_depots <- function(fichier, dossier_pages) {
+  collections <- if (file.exists(fichier)) lire_yaml(fichier)$collections else NULL
+  pages <- sort(setdiff(list.files(dossier_pages, "\\.(md|qmd)$"), c("index.qmd", "index.md")), method = "radix")
+  list(
+    collections = if (is.null(collections)) list() else collections,
+    pages = lapply(pages, function(f) {
+      e <- lire_entete(file.path(dossier_pages, f))
+      list(fichier = f, titre = e$title, ordre = e$order)
+    })
+  )
+}
+
 lire_tout <- function(dossier = "data") {
   registre <- lire_yaml(file.path(dossier, "mesures.yml"))
   veille <- lire_yaml(file.path(dossier, "veille.yml"))
@@ -83,6 +99,7 @@ lire_tout <- function(dossier = "data") {
     ),
     veille = list(themes = veille$themes, liens = lapply(veille$liens, normaliser_lien)),
     # le dossier notions/ est à côté du dossier des données
-    notions = lire_notions(file.path(dirname(dossier), "notions"))
+    notions = lire_notions(file.path(dirname(dossier), "notions")),
+    depots = lire_depots(file.path(dossier, "depots.yml"), file.path(dirname(dossier), "depots"))
   )
 }

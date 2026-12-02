@@ -9,6 +9,7 @@ project:
     - cours/*.md
     - notions/*.qmd
     - notions/*.md
+    - depots/*.qmd
     - methode.qmd
     - veille/index.qmd
   pre-render: R/date_maj.R
@@ -21,7 +22,7 @@ lang: fr
 
 website:
   title: "Carnet de bord"
-  description: "Carnet de bord du laboratoire d'agent d'études statistiques : séances, planning, cours, notions et méthode."
+  description: "Carnet de bord du laboratoire d'agent d'études statistiques : séances, planning, cours, notions, méthode, veille et dépôts."
   site-url: "https://maryleneh.github.io/carnet-de-bord/"
   search: false
   # un escalier qui monte vers un jalon, comme celui du tableau de bord
@@ -40,6 +41,12 @@ website:
       title: "Notions"
       contents:
         - auto: "notions"
+    # Barre latérale des dépôts : le sommaire (depots/index.qmd), puis une page
+    # par collection, dans l'ordre de data/depots.yml (champ order de chaque page).
+    - id: depots
+      title: "Dépôts"
+      contents:
+        - auto: "depots"
   navbar:
     # toujours dépliée : sur téléphone, les rubriques passent à la ligne
     collapse: false
@@ -56,6 +63,8 @@ website:
         href: methode.qmd
       - text: Veille
         href: veille/index.qmd
+      - text: Dépôts
+        href: depots/index.qmd
   page-footer:
     left: "Mis à jour le {{< var maj >}}"
     right:
