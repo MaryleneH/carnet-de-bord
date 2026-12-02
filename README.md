@@ -70,7 +70,7 @@ liens:
     titre: "Titre en français"
     theme: protocoles-agents      # identifiant d'un thème de la liste themes
     type: article                 # article, article scientifique, documentation, tutoriel,
-                                  # cours, outil, dépôt, vidéo, podcast
+                                  # cours, outil, dépôt, vidéo, podcast, discussion
     langue: en                    # langue de la page liée : fr ou en
     ajoute_le: 2026-11-11
     resume: >-

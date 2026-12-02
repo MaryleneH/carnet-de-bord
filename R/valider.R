@@ -233,7 +233,7 @@ valider_notions <- function(notions) {
 
 TYPES_LIENS <- c(
   "article", "article scientifique", "documentation", "tutoriel", "cours",
-  "outil", "dépôt", "vidéo", "podcast"
+  "outil", "dépôt", "vidéo", "podcast", "discussion"
 )
 LANGUES_LIENS <- c("fr", "en")
 COULEURS_THEMES <- c("bleu", "orange", "vert", "violet", "gris")
