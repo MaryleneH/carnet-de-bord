@@ -221,3 +221,201 @@ collections:
           instructions, et l'observer en petit, comme on éprouve une méthode
           statistique sur données simulées.
         mots_cles: [livre, PyTorch, attention, préentraînement, ajustement fin]
+
+  - id: modeles-de-decision
+    titre: Modèles de décision
+    sous_titre: "Utiliser, entraîner et évaluer des modèles qui choisissent parmi des options, probabilités à l'appui"
+    couleur: bleu
+    icone: decision
+    source:
+      titre: "10 GitHub Repositories to Master AI Decision Models"
+      url: https://www.kdnuggets.com/10-github-repositories-to-master-ai-decision-models
+      auteur: Abid Ali Awan
+      site: KDnuggets
+      date: 2026-11-27
+    resume: >-
+      Un modèle de décision, dit « System One », reçoit un état, une question
+      et des options déclarées d'avance, et rend une probabilité pour chaque
+      option au lieu de générer du texte. Pour la statisticienne que je suis,
+      la question centrale est la calibration : une confiance de 90 % ne vaut
+      que si elle se vérifie 90 % du temps sur des données mises de côté.
+      Cette collection prolonge ma veille sur Jev, le modèle de TypeSafe ;
+      pour le laboratoire, ces modèles pourraient servir là où il faut
+      classer, orienter ou valider, sans remplacer le cœur de la garantie, que
+      la prochaine étape annoncée doit justement poser sans modèle.
+    depots:
+      - nom: vllm-project/semantic-router
+        url: https://github.com/vllm-project/semantic-router
+        titre: "Couche de décision ouverte qui choisit ou combine, à chaque appel, les modèles à utiliser selon une politique déclarée"
+        utile: >-
+          Il me fait voir le routage comme un problème de décision : à chaque
+          appel, choisir un modèle selon des priorités de qualité, de latence
+          et de coût, sans sortir des lieux de calcul autorisés. Le jour où le
+          laboratoire devrait répartir ses appels entre le serveur du SSP
+          Cloud et l'API Albert, j'y trouverais un cadre. Pour l'instant,
+          c'est une lecture plus qu'un outil.
+        retenir: >-
+          Le routeur tient la décision hors de la boucle d'agent : l'agent
+          garde ses outils et son état, une couche distincte applique une
+          politique écrite. Choisir un modèle, c'est déjà choisir parmi des
+          options connues, et ses auteurs publient d'ailleurs leurs propres
+          modèles de décision, de Decision 1.0 à Decision 3.0, dont d3.
+        mots_cles: [routage, couche de décision, latence, coût, vLLM]
+      - nom: FrontiersMindAI/decisionformer
+        url: https://github.com/FrontiersMindAI/decisionformer
+        titre: "Bibliothèque pour affiner, charger et servir des modèles de décision sur les architectures de Hugging Face Transformers"
+        utile: >-
+          La calibration y est une étape à part entière : un jeu de
+          calibration mis de côté par défaut, une erreur de calibration (ECE)
+          publiée, une comparaison de deux modèles par bootstrap apparié sur
+          des familles d'exemples. Une recette affine un petit modèle sur un
+          ordinateur portable. J'y apprendrais la chaîne complète, des données
+          au service, sans écrire de boucle d'entraînement.
+        retenir: >-
+          La confiance n'est pas la probabilité maximale : ici, c'est 1 moins
+          l'entropie normalisée, si bien qu'un choix à 0,51 contre 0,49 a une
+          confiance proche de zéro. Je retiens aussi trois garde-fous de
+          méthode : garder les familles d'exemples entières d'un jeu à
+          l'autre, chercher les fuites entre jeux, refuser une entrée trop
+          longue plutôt que la tronquer.
+        mots_cles: [affinage, calibration, Hugging Face, bootstrap apparié, LoRA]
+      - nom: StartLuxLabs/StartLux-Decision
+        url: https://github.com/StartLuxLabs/StartLux-Decision
+        titre: "Modèles de décision de 0,8 à 27 milliards de paramètres, dont une variante qui ne raisonne que sous un seuil de confiance"
+        utile: >-
+          Il me montre une règle de décision explicite : répondre en une passe
+          quand la probabilité maximale atteint un seuil, sinon écrire un
+          court raisonnement et relire la réponse. Le README chiffre le
+          compromis : pour le modèle de 27 milliards, passer le seuil de 0,9 à
+          0,6 fait tomber l'exactitude sur des paires contrastées de 88,1 % à
+          68,4 %. Les poids sont réservés à un usage non commercial (CC BY-NC
+          4.0).
+        retenir: >-
+          Demander la probabilité qu'aucune option ne convienne est une bonne
+          pratique. Ici, un seuil de 0,2 repère 66,3 % des questions dont
+          toutes les options sont fausses et signale à tort 2,2 % des
+          questions qui ont une bonne réponse : c'est un arbitrage entre
+          sensibilité et fausses alertes, à régler sur ses propres données.
+        mots_cles: [AutoThink, seuil de confiance, aucune des options, licence non commerciale]
+      - nom: hongliang-wei/jevtrainer
+        url: https://github.com/hongliang-wei/jevtrainer
+        titre: "Outil d'entraînement de modèles de décision piloté par un seul fichier YAML, avec trois têtes de lecture interchangeables"
+        utile: >-
+          Il me permettrait de comparer, sur les mêmes données, trois façons
+          de lire une décision dans un modèle de langue, en LoRA ou en
+          affinage complet. L'essai à blanc compte les exemples, vérifie les
+          fuites vers l'évaluation et affiche un exemple mis en forme avant
+          tout calcul. Il suppose en revanche un GPU compatible CUDA.
+        retenir: >-
+          Une tête de lecture transforme les états cachés du modèle en une
+          probabilité par option : changer de tête, c'est changer d'estimateur
+          en gardant les mêmes données. La comparaison ne vaut que si
+          l'évaluation reste propre, d'où la règle de l'outil : tout exemple
+          d'entraînement identique à un exemple d'évaluation est écarté, et
+          compté.
+        mots_cles: [têtes de lecture, LoRA, YAML, fuite de données, comparaison]
+      - nom: NandhaKishorM/laya
+        url: https://github.com/NandhaKishorM/laya
+        titre: "Moteur de décision non autorégressif et multilingue, avec ensembles de prédiction conformes et abstention calibrée"
+        utile: >-
+          Ce dépôt parle ma langue de statisticienne : ensembles de prédiction
+          conformes à 90 %, abstention réglée pour tenir un taux d'erreur,
+          seuil de revue placé avec une borne de Wilson, comme les intervalles
+          de mon banc de fiabilité. Il fournit aussi un aiguillage pour les
+          arêtes conditionnelles de LangGraph, qui pourrait un jour orienter
+          vers la validation humaine dans le graphe du laboratoire.
+        retenir: >-
+          La confiance ordonne les décisions, elle ne prouve pas qu'une
+          décision est juste : une tête ajustée peut afficher 1,000 sur une
+          réponse fausse. Et la taille d'échantillon commande : avec dix
+          lignes de calibration, aucun seuil ne peut certifier une précision
+          de 0,95 avec une borne à 95 %, il en faut une cinquantaine au moins.
+        mots_cles: [prédiction conforme, abstention, borne de Wilson, LangGraph, multilingue]
+      - nom: jaredpalmer/kev
+        url: https://github.com/jaredpalmer/kev
+        titre: "Famille de petits modèles de décision à entraîner et à servir soi-même, avec la même API que Jev"
+        utile: >-
+          Sa méthode fait écho à celle du laboratoire, plan préenregistré et
+          chiffres vérifiés par le code : critères fixés avant chaque
+          expérience, jeu de test lu une seule fois, suites d'évaluation
+          figées, chiffres du README contrôlés en intégration continue. J'y
+          apprendrais à rapporter ensemble le score de Brier, l'erreur de
+          calibration et la part des décisions automatisables à 5 % d'erreur.
+        retenir: >-
+          Une température corrige la confiance sans changer la réponse
+          gagnante ni l'ordre des confiances : bien calibré, Kev automatise
+          pourtant moins de décisions que Jev à 5 % d'erreur. Calibration et
+          discrimination sont deux qualités distinctes, à mesurer séparément.
+        mots_cles: [Qwen3.5, température, score de Brier, évaluation figée, uv]
+      - nom: SimpleJev/JevAny
+        url: https://github.com/SimpleJev/JevAny
+        titre: "Infrastructure ouverte pour préparer les données, entraîner, évaluer et déployer des modèles de décision, images comprises"
+        utile: >-
+          Son parcours d'amorce déroule la chaîne entière : créer des tickets
+          synthétiques, valider le fichier, faire un essai à blanc, entraîner
+          un petit Qwen, puis interroger le modèle. Je pourrais le suivre pour
+          comprendre un modèle de décision de bout en bout. Une étape
+          expérimentale, RLCR, récompense ensuite à la fois la justesse des
+          réponses et la calibration des probabilités.
+        retenir: >-
+          Un modèle de décision a sa place dans une boucle d'agent partout où
+          les options sont bornées : le modèle de langue planifie et se
+          rattrape, le modèle de décision choisit l'action suivante. Je
+          retiens aussi qu'une lecture sans entraînement aide quand c'est
+          l'extraction de la décision, et non le raisonnement, qui limite.
+        mots_cles: [boucle d'agent, multimodal, RLCR, déploiement, Qwen]
+      - nom: nokia-applied-research/AnyJev
+        url: https://github.com/nokia-applied-research/AnyJev
+        titre: "Bibliothèque qui tire des décisions typées d'un modèle de langue ouvert sans entraînement, avec aussi des modèles autodistillés"
+        utile: >-
+          Il répond à une question : peut-on tirer des décisions d'un modèle à
+          poids ouverts, comme ceux du laboratoire, sans l'entraîner ni
+          annoter de données ? Sa méthode L0 lit les probabilités des jetons
+          sur chaque rotation des options et retire la préférence du modèle
+          pour certaines étiquettes. Reste à vérifier que le serveur du SSP
+          Cloud expose ces probabilités : le README propose des moteurs comme
+          transformers, vLLM, SGLang ou llama.cpp.
+        retenir: >-
+          Comme le dit le README, c'est la dernière ligne de son tableau qui
+          compte : sans aucune étiquette, la part des décisions automatisables
+          à 5 % d'erreur passe de 7,7 % à 46,3 %, quand l'exactitude ne gagne
+          que six points. L'ordre des options est une source de variance à
+          neutraliser, pas un détail de présentation.
+        mots_cles: [sans entraînement, ordre des options, biais d'étiquette, autodistillation, log-probabilités]
+      - nom: apolinario/decision-index
+        url: https://github.com/apolinario/decision-index
+        titre: "Kit de reproduction du Decision Index, un banc d'essai des moteurs de décision typés, à lancer en local ou sur Hugging Face"
+        utile: >-
+          Il me montre comment un classement se protège : scores corrigés du
+          hasard, absence de réponse comptée comme une erreur, ni troncature
+          ni réglage des consignes, et des tests privés sur lesquels personne
+          ne peut s'entraîner. La suite se reconstruit en local, environ 7 Go
+          à télécharger, et plusieurs sources interdisent l'usage commercial
+          ou la republication. Je m'en servirais pour lire les résultats, pas
+          pour soumettre un modèle.
+        retenir: >-
+          Un classement honnête dit quand deux scores ne se distinguent pas :
+          ici, deux scores à moins de 0,9 point partagent un rang, car un
+          écart aussi faible reste dans ce qu'un autre échantillon de
+          questions pourrait produire, au seuil de 95 %. Mais l'indice agrège
+          des métriques de justesse corrigées du hasard : il ne dit pas si une
+          confiance de 90 % est juste 90 % du temps.
+        mots_cles: [banc d'essai, correction du hasard, reproductibilité, classement, Hugging Face Jobs]
+      - nom: AnotiaWang/awesome-decision-models
+        url: https://github.com/AnotiaWang/awesome-decision-models
+        titre: "Liste commentée des modèles de décision et de leur écosystème : API, modèles ouverts, outils, bancs d'essai, articles et études"
+        utile: >-
+          C'est ma carte du domaine, dans le prolongement de ma veille sur
+          Jev. Ses sections d'études et d'articles rassemblent des
+          vérifications indépendantes de la calibration, dont un test sur des
+          dés équitables, où la probabilité vraie est connue, et un contrôle
+          préenregistré. J'y chercherais des sources qui mesurent plutôt
+          qu'elles n'annoncent.
+        retenir: >-
+          La liste prévient que les scores des modèles ouverts sont rapportés
+          par chaque auteur sur le banc de son choix, donc non comparables
+          entre eux. D'après un audit des premiers travaux qu'elle cite, la
+          lecture typée n'a pas montré d'avantage d'exactitude face à une
+          simple lecture des probabilités d'étiquettes ; les gains clairs
+          portent sur la latence et le coût.
+        mots_cles: [liste awesome, veille, calibration, études indépendantes, Jev]
