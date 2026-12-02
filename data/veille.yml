@@ -619,3 +619,48 @@ liens:
       un autre modèle ce qu'il écrit. Elles valent pour tous les fournisseurs,
       pas seulement pour Anthropic.
     mots_cles: [Claude, Anthropic, garde-fous, transparence, recherche en IA, fiche système, agents de codage, poids ouverts, Hacker News]
+
+  - url: https://github.com/relai-ai/agent-eval-loop
+    titre: "agent-eval-loop : évaluer un agent sur des tests vérifiés et figés, avant de l'améliorer"
+    theme: evaluation
+    type: outil
+    langue: en
+    ajoute_le: 2026-12-02
+    resume: >-
+      Greffon open source de RELAI (licence Apache 2.0) pour Claude Code,
+      Codex et d'autres agents de codage. Sa règle : construire les
+      évaluations d'abord, puis améliorer l'agent contre elles. Une évaluation
+      fait travailler l'agent sur une tâche et note le résultat. Avant qu'elle
+      ne compte, une solution correcte doit la réussir et une solution fausse
+      l'échouer ; un relecteur qui ne l'a pas construite la vérifie ; puis
+      elle est figée par une empreinte, et toute modification ultérieure est
+      signalée. Pour un agent de codage, les évaluations viennent des pull
+      requests fusionnées du dépôt : l'agent part du commit d'avant le
+      correctif, sans voir ses tests. Pour un agent que l'on construit, le
+      greffon recense d'abord ses risques à partir du code et des traces. Les
+      améliorations se font sur une branche et ne sont gardées que si elles
+      dépassent le bruit d'une exécution à l'autre. L'équipe publie avec lui
+      un article, MergeReady-Bench : sur 900 essais de six agents (50 tâches
+      tirées de 20 projets, trois exécutions), 400 résolvent la tâche, mais
+      172 seulement sont prêts à fusionner, c'est-à-dire conformes aux
+      contrôles du dépôt et sans remarque d'un juge de revue de code ; et ces
+      derniers se reproduisent mal d'une exécution à l'autre. L'article dit
+      ses limites : les juges, des modèles de langue, n'ont pas été comparés à
+      des mainteneurs humains et sont du même modèle qu'un des agents évalués ;
+      l'étude d'amélioration (de 23 % à 49 % de changements prêts à
+      fusionner) porte sur sept tâches, sans tâches réservées pour la
+      contrôler. Les valeurs données dans le README sont illustratives.
+    pourquoi: >-
+      Parce qu'il applique aux agents la méthode du banc du laboratoire, et la
+      pousse plus loin. Vérifier l'instrument avant de mesurer : une bonne
+      solution doit passer et une mauvaise échouer, comme lors de la
+      répétition contre le faux serveur ou de la vérification de l'étalon.
+      Figer les tests avant de comparer, à la manière d'un préenregistrement,
+      et signaler toute modification. Tenir le bruit pour ce qu'il est : une
+      différence qui reste dans la variabilité d'une exécution à l'autre ne
+      compte pas, et « trop peu d'essais pour conclure » est un résultat
+      admis. L'article, enfin, mesure l'écart entre « les tests passent » et
+      « le changement est bon à fusionner », le même qu'au laboratoire entre
+      un texte qui passe tous les contrôles et un texte juste ; et il expose
+      ses propres limites avec soin.
+    mots_cles: [évaluation, agents de codage, Claude Code, Codex, tests, juges, reproductibilité, MergeReady-Bench, RELAI]
