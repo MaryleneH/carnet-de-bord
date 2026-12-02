@@ -229,6 +229,92 @@ valider_notions <- function(notions) {
   }
 }
 
+# ── Dépôts (depots.yml et dossier depots/) ───────────────────────────────────
+
+ICONES_DEPOTS <- c("langage", "decision", "api", "deploiement", "hebergement")
+MOTIF_DEPOT <- "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+
+texte_rempli <- function(x) is.character(x) && length(x) == 1 && nzchar(trimws(x))
+
+# Une collection reprend la liste d'un article, cité comme source ; chaque dépôt
+# a son adresse GitHub et trois textes : ce que c'est, en quoi il m'est utile, ce
+# que j'en retiens. Chaque collection a sa page, depots/<id>.qmd, au même titre,
+# rangée par son champ order au rang de la collection dans le fichier.
+valider_depots <- function(dep) {
+  f <- "depots.yml"
+  ids <- character()
+  for (i in seq_along(dep$collections)) {
+    col <- dep$collections[[i]]
+    ou <- sprintf("collection '%s'", ou_sinon(col$id, i))
+    if (!texte_rempli(col$id) || !grepl(MOTIF_ID, col$id)) {
+      arreter_regle(f, ou, "identifiant manquant ou invalide (minuscules, chiffres et tirets)")
+    }
+    if (col$id %in% ids) arreter_regle(f, ou, "identifiant en double")
+    ids <- c(ids, col$id)
+    for (champ in c("titre", "sous_titre", "resume")) {
+      if (!texte_rempli(col[[champ]])) arreter_regle(f, ou, sprintf("%s manquant", champ))
+    }
+    if (!un_parmi(col$couleur, COULEURS_THEMES)) {
+      arreter_regle(f, ou, sprintf("couleur hors palette (%s)", paste(COULEURS_THEMES, collapse = ", ")))
+    }
+    if (!un_parmi(col$icone, ICONES_DEPOTS)) {
+      arreter_regle(f, ou, sprintf("icône hors liste (%s)", paste(ICONES_DEPOTS, collapse = ", ")))
+    }
+    src <- col$source
+    if (!is.list(src) || !texte_rempli(src$titre) || !texte_rempli(src$auteur) || !texte_rempli(src$site)) {
+      arreter_regle(f, ou, "source incomplète : titre, auteur et site")
+    }
+    if (!est_url_publique(src$url) || !is.null(defaut_adresse(src$url))) {
+      arreter_regle(f, ou, "adresse de la source : https, publique et d'origine")
+    }
+    if (is.null(src$date) || !est_date_valide(src$date)) {
+      arreter_regle(f, ou, "date de la source manquante ou invalide (AAAA-MM-JJ)")
+    }
+    if (!is.list(col$depots) || length(col$depots) == 0) arreter_regle(f, ou, "aucun dépôt")
+    noms <- character()
+    for (j in seq_along(col$depots)) {
+      dp <- col$depots[[j]]
+      ou_d <- sprintf("%s, dépôt %d", ou, j)
+      if (!texte_rempli(dp$nom) || !grepl(MOTIF_DEPOT, dp$nom)) {
+        arreter_regle(f, ou_d, "nom invalide (propriétaire/dépôt)")
+      }
+      if (!identical(dp$url, paste0("https://github.com/", dp$nom))) {
+        arreter_regle(f, ou_d, sprintf("adresse attendue : https://github.com/%s", dp$nom))
+      }
+      if (tolower(dp$nom) %in% tolower(noms)) arreter_regle(f, ou_d, "dépôt en double dans la collection")
+      noms <- c(noms, dp$nom)
+      for (champ in c("titre", "utile", "retenir")) {
+        if (!texte_rempli(dp[[champ]])) arreter_regle(f, ou_d, sprintf("%s manquant", champ))
+      }
+      if (!is.null(dp$mots_cles) && !all(vapply(dp$mots_cles, texte_rempli, logical(1)))) {
+        arreter_regle(f, ou_d, "mots-clés invalides")
+      }
+    }
+    textes <- c(col$titre, col$sous_titre, col$resume, unlist(lapply(col$depots, function(dp) {
+      c(dp$titre, dp$utile, dp$retenir, unlist(dp$mots_cles))
+    })))
+    if (any(grepl("intern", textes, ignore.case = TRUE))) arreter_regle(f, ou, MESSAGE_CONFIDENTIALITE)
+  }
+  fichiers <- vapply(dep$pages, function(p) p$fichier, character(1))
+  for (i in seq_along(dep$collections)) {
+    col <- dep$collections[[i]]
+    page <- paste0(col$id, ".qmd")
+    k <- match(page, fichiers)
+    if (is.na(k)) arreter_regle(f, sprintf("collection '%s'", col$id), sprintf("page introuvable : depots/%s", page))
+    p <- dep$pages[[k]]
+    if (!identical(p$titre, col$titre)) {
+      arreter_regle(paste0("depots/", page), "en-tête", sprintf("le titre doit être « %s », comme dans depots.yml", col$titre))
+    }
+    if (!identical(suppressWarnings(as.integer(p$ordre)), i)) {
+      arreter_regle(paste0("depots/", page), "en-tête", sprintf("order doit valoir %d, le rang de la collection dans depots.yml", i))
+    }
+  }
+  orphelines <- setdiff(fichiers, paste0(ids, ".qmd"))
+  if (length(orphelines) > 0) {
+    arreter_regle(paste0("depots/", orphelines[[1]]), "page", "aucune collection de depots.yml ne lui correspond")
+  }
+}
+
 # ── Veille (veille.yml) ──────────────────────────────────────────────────────
 
 TYPES_LIENS <- c(
@@ -389,5 +475,6 @@ valider_tout <- function(dossier = "data") {
   valider_concepts(d$concepts)
   valider_veille(d$veille)
   valider_notions(d$notions)
+  valider_depots(d$depots)
   invisible(d)
 }

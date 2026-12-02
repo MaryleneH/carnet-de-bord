@@ -14,8 +14,9 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 | Notions | `notions/` | un cours par notion, à relire sans refaire toute une séance : le sommaire (`notions/index.qmd`) montre une carte par cours, et chaque cours a sa page, avec barre latérale et navigation d'une notion à l'autre |
 | Méthode | `methode.qmd` | les principes du laboratoire, cités du cours |
 | Veille | `veille/` | les liens de ma veille, rangés par thème, chacun avec un résumé et la raison de le garder ; recherche (sans tenir compte des accents) et filtre par thème |
+| Dépôts | `depots/` | des collections de dépôts GitHub pour apprendre un sujet, chacune reprise de la liste d'un article : le sommaire (`depots/index.qmd`) montre une carte par collection, et chaque collection a sa page, avec pour chaque dépôt ce que c'est, en quoi il m'est utile et ce que j'en retiens |
 
-- **Données** : `data/seances.yml` (séances et journal), `data/mesures.yml` (résultats et durées des séances, chacun avec sa source dans le cours), `data/concepts.csv` (suivi des compétences : vu, pratiqué, maîtrisé) et `data/veille.yml` (thèmes et liens de la veille).
+- **Données** : `data/seances.yml` (séances et journal), `data/mesures.yml` (résultats et durées des séances, chacun avec sa source dans le cours), `data/concepts.csv` (suivi des compétences : vu, pratiqué, maîtrisé), `data/veille.yml` (thèmes et liens de la veille) et `data/depots.yml` (collections de dépôts).
 - **Rendu des pages** : `R/pages.R` lit ces données, calcule les indicateurs et produit le contenu des pages. Les notions n'ont pas de fichier de données : `R/notions.R` lit l'en-tête de chaque cours du dossier `notions/`.
 - **Mise en forme** : un seul fichier, `styles/carnet.scss` (variables en tête, thèmes clair et sombre). Le thème, « Ascension », tient en trois couleurs : un indigo pour les titres, un corail pour ce qui est fait, des lilas pour les fonds et les marches. Polices Bricolage Grotesque (titres) et DM Sans (texte), auto-hébergées dans `styles/polices/` avec le texte de leur licence (OFL). Aucun CDN, aucune police distante.
 - **Icône du site** : `icones/favicon.svg`, une création originale aux couleurs du thème : un escalier qui monte vers un jalon, comme celui du tableau de bord. Son fond s'éclaircit en thème sombre. La même icône sert de marque devant le titre, dans la barre de navigation. `scripts/icones.sh` en tire deux PNG de repli (nécessite `rsvg-convert`) : `favicon-32.png`, pour les navigateurs qui n'affichent pas une icône SVG, et `apple-touch-icon.png`, pour l'écran d'accueil d'un téléphone. À relancer après toute modification du SVG.
@@ -30,6 +31,7 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 - **Cohérence** : statuts autorisés, dates valides, une séance faite a une date et une durée en heures.
 - **Cours** : chaque chapitre du dossier `cours/` est déclaré par sa séance (champ `cours` de `seances.yml`) sous le nom `cours/seance-NN-cours.md`, et chaque chapitre déclaré existe. La barre latérale, qui lit le dossier, et le plan du cours, qui lit `seances.yml`, disent donc toujours la même chose.
 - **Notions** : chaque fichier du dossier `notions/`, sauf le sommaire, est le cours d'une notion. Son nom s'écrit en minuscules sans accent, avec chiffres et tirets, et ne sert qu'à une page ; son en-tête donne un titre et une date d'ajout valide ; ni le titre ni le sous-titre ne mentionnent d'autre projet.
+- **Dépôts** : chaque collection a un identifiant, un titre, un sous-titre, un résumé, une couleur de la palette, un pictogramme (`langage`, `decision`, `api`, `deploiement`, `hebergement`) et sa source (titre, adresse https publique, auteur, site, date). Chaque dépôt a son nom `propriétaire/dépôt`, l'adresse `https://github.com/propriétaire/dépôt` et trois textes : ce que c'est, en quoi il m'est utile, ce que j'en retiens. Chaque collection a sa page, `depots/<identifiant>.qmd`, au même titre, avec un champ `order` égal à son rang dans le fichier ; aucune page n'existe sans collection. Aucun texte ne mentionne d'autre projet.
 - **Veille** : chaque lien a une adresse https publique (ni adresse IP, ni nom de réseau privé), unique et d'origine (ni redirection, ni lien raccourci, ni paramètre de suivi comme `utm_source`), un titre, un thème déclaré, une date d'ajout, un type, une langue (`fr` ou `en`) et un résumé ; aucun texte ne mentionne d'autre projet.
 
 ## Ajouter une séance
@@ -83,6 +85,40 @@ liens:
 Un lien copié depuis une messagerie passe souvent par une redirection (`https://www.google.com/url?q=…`), qui peut contenir des informations sur le destinataire : la validation la refuse et indique l'adresse d'origine à utiliser. Elle refuse de même les liens raccourcis et les paramètres de suivi.
 
 Un thème se déclare dans `themes` (identifiant, titre, description et, au choix, une couleur de la palette : bleu, orange, vert, violet, gris). Les thèmes s'affichent dans l'ordre du fichier, un thème sans lien n'apparaît pas, et les liens les plus récents viennent en premier. Quand un thème dépasse une douzaine de liens, mieux vaut le scinder.
+
+## Ajouter une collection de dépôts
+
+1. Ajouter la collection à `data/depots.yml`, à la place voulue :
+
+   ```yaml
+   collections:
+     - id: fastapi                    # fait l'adresse de la page : depots/fastapi.qmd
+       titre: FastAPI
+       sous_titre: "Ce que la collection apprend, en une ligne (affiché sur sa carte)"
+       couleur: vert                  # bleu, orange, vert, violet ou gris
+       icone: api                     # langage, decision, api, deploiement ou hebergement
+       source:
+         titre: "10 GitHub Repositories to Master FastAPI"
+         url: https://www.kdnuggets.com/10-github-repositories-to-master-fastapi
+         auteur: Abid Ali Awan
+         site: KDnuggets
+         date: 2026-05-11
+       resume: >-
+         De quoi parle le sujet, et pourquoi il compte pour moi.
+       depots:
+         - nom: fastapi/full-stack-fastapi-template
+           url: https://github.com/fastapi/full-stack-fastapi-template
+           titre: "Ce que c'est, en une phrase"
+           utile: >-
+             En quoi il m'est utile.
+           retenir: >-
+             Ce que j'en retiens.
+           mots_cles: [api, gabarit]  # facultatif
+   ```
+
+2. Créer sa page, `depots/<id>.qmd`, en copiant celle d'une autre collection : changer son titre, son `order` (le rang de la collection dans le fichier) et l'identifiant passé à `page_collection()`. La page entre seule dans la barre latérale, à son rang.
+
+Chaque texte s'écrit à partir du README du dépôt, jamais de mémoire.
 
 ## Travailler en local
 

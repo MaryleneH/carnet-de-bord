@@ -9,6 +9,8 @@ source(if (file.exists("R/calculs.R")) "R/calculs.R" else "../../R/calculs.R", e
 source(if (file.exists("R/veille.R")) "R/veille.R" else "../../R/veille.R", encoding = "UTF-8")
 # les notions : la page qui liste leurs cours
 source(if (file.exists("R/notions.R")) "R/notions.R" else "../../R/notions.R", encoding = "UTF-8")
+# les dépôts : le sommaire des collections et la page de chacune
+source(if (file.exists("R/depots.R")) "R/depots.R" else "../../R/depots.R", encoding = "UTF-8")
 
 URL_DEPOT <- "https://github.com/MaryleneH/carnet-de-bord/blob/main/"
 

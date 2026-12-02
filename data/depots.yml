@@ -1,0 +1,16 @@
+# Dépôts : des collections de dépôts GitHub pour apprendre un sujet.
+#
+# Chaque collection reprend la liste d'un article, cité comme source ; les textes
+# des fiches sont les miens, écrits à partir du README de chaque dépôt.
+#
+# Règles vérifiées par R/valider.R :
+#   - une collection a un identifiant, un titre, un sous-titre, un résumé, une
+#     couleur de la palette, un pictogramme et sa source (titre, adresse https
+#     publique, auteur, site, date) ;
+#   - un dépôt a son nom propriétaire/dépôt, l'adresse https://github.com/<nom>
+#     et trois textes : titre (ce que c'est), utile et retenir ;
+#   - chaque collection a sa page depots/<id>.qmd, au même titre, dont le champ
+#     order vaut son rang dans ce fichier ;
+#   - confidentialité : aucun texte ne mentionne d'autre projet.
+
+collections: []
