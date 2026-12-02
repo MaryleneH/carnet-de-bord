@@ -1,0 +1,14 @@
+---
+title: "Grands modèles de langue"
+# rang de la collection dans data/depots.yml : il range aussi la barre latérale
+order: 1
+# pas de <section> autour des titres : les fiches gardent un balisage simple
+section-divs: false
+link-external-newwindow: true
+---
+
+```{r}
+#| output: asis
+source("R/pages.R", encoding = "UTF-8")
+cat(page_collection(charger(), "grands-modeles-de-langue"))
+```

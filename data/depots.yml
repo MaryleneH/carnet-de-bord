@@ -13,4 +13,211 @@
 #     order vaut son rang dans ce fichier ;
 #   - confidentialité : aucun texte ne mentionne d'autre projet.
 
-collections: []
+collections:
+  - id: grands-modeles-de-langue
+    titre: Grands modèles de langue
+    sous_titre: "Comprendre un grand modèle de langue de l'intérieur, puis apprendre à le guider, l'évaluer et l'appliquer"
+    couleur: violet
+    icone: langage
+    source:
+      titre: "10 GitHub Repositories to Master Large Language Models"
+      url: https://www.kdnuggets.com/10-github-repositories-to-master-large-language-models
+      auteur: Abid Ali Awan
+      site: KDnuggets
+      date: 2025-05-12
+    resume: >-
+      Ce sujet va du mécanisme d'un grand modèle de langue (jetons, attention,
+      entraînement) jusqu'à son usage : prompts, génération augmentée par
+      recherche (RAG), agents, évaluation. Statisticienne, je veux comprendre
+      ce que produit le modèle qu'interroge mon assistant d'étude statistique,
+      et pourquoi le code doit en vérifier chaque chiffre. La collection
+      réunit quatre cours pour comprendre, un guide de prompts, quatre listes
+      de références pour s'orienter et un recueil d'applications pour
+      s'inspirer ; je commencerais par le cours de Sebastian Raschka,
+      LLMs-from-scratch.
+    depots:
+      - nom: brexhq/prompt-engineering
+        url: https://github.com/brexhq/prompt-engineering
+        titre: "Guide de Brex sur la rédaction des prompts, tiré de ses applications en production et illustré avec GPT-4"
+        utile: >-
+          Un guide à lire, plutôt qu'un cours à suivre. Deux sections me
+          servent : « Embedding Data » compare listes, tableaux Markdown et
+          JSON pour placer des données dans un prompt, question qui se pose
+          dès qu'on confie une fiche de faits au modèle ; « Citations »
+          recommande un identifiant unique pour chaque donnée citable, afin de
+          savoir sur quoi le modèle s'appuie. Les exemples datent de GPT-3.5
+          et GPT-4.
+        retenir: >-
+          Le modèle peut se tromper sur un calcul simple : dans l'exemple du
+          guide, une moyenne de dépenses sort à 136,43 dollars au lieu de
+          136,77. Demander le raisonnement pas à pas corrige ce cas, sans
+          garantie pour les autres. J'en tire ma règle : le modèle rédige, le
+          code vérifie chaque chiffre.
+        mots_cles: [prompt, format des données, citations, chaîne de pensée]
+      - nom: mlabonne/llm-course
+        url: https://github.com/mlabonne/llm-course
+        titre: "Cours gratuit en trois parties sur les LLM, des fondamentaux à la mise en production, avec feuilles de route et carnets Colab"
+        utile: >-
+          Un cours à suivre, bâti comme une carte : chaque chapitre résume les
+          notions puis renvoie à des références choisies. Je peux sauter en
+          bonne partie les fondamentaux, optionnels, dont je connais déjà les
+          statistiques. La partie « LLM Scientist » m'aiderait à comprendre le
+          post-entraînement et l'évaluation ; la partie « LLM Engineer »
+          recoupe mon laboratoire : sorties structurées en JSON, plongements,
+          agents avec LangGraph.
+        retenir: >-
+          Le chapitre sur l'évaluation rappelle la loi de Goodhart : quand une
+          mesure devient un objectif, elle cesse d'être une bonne mesure. Il
+          distingue trois familles, chacune avec son défaut : bancs d'essai
+          automatiques exposés à la contamination, jugement humain moins
+          fiable sur l'exactitude factuelle, modèle juge biaisé en faveur de
+          ses propres sorties. J'en retiens que, pour des chiffres, rien ne
+          remplace un contrôle exact.
+        mots_cles: [feuille de route, post-entraînement, évaluation, agents, carnets Colab]
+      - nom: Hannibal046/Awesome-LLM
+        url: https://github.com/Hannibal046/Awesome-LLM
+        titre: "Liste de ressources sur les LLM : articles fondateurs depuis 2017, modèles ouverts, outils d'entraînement et d'inférence, cours et livres"
+        utile: >-
+          Une liste pour s'orienter, pas un cours. Son tableau d'articles
+          fondateurs, daté de 2017 à janvier 2025, me donnerait un parcours de
+          lecture chronologique, des Transformers aux lois d'échelle et à
+          Chinchilla. Elle vieillit par endroits : chez Google et Alibaba, ses
+          modèles ouverts s'arrêtent à Gemma 2 et Qwen2.5, bien avant les
+          versions que j'interroge sur le SSP Cloud.
+        retenir: >-
+          Le domaine se comprend par sa chronologie : quelques articles
+          marquent chaque tournant, l'architecture Transformer en 2017,
+          l'apprentissage par quelques exemples avec GPT-3 en 2020, le suivi
+          d'instructions appris des retours humains avec InstructGPT en 2022,
+          le raisonnement appris par renforcement avec DeepSeek-R1 en 2025.
+          Lire ces jalons dans l'ordre m'apprend plus que suivre le flux des
+          nouveautés.
+        mots_cles: [articles fondateurs, chronologie, modèles ouverts, lois d'échelle]
+      - nom: WooooDyy/LLM-Agent-Paper-List
+        url: https://github.com/WooooDyy/LLM-Agent-Paper-List
+        titre: "Liste d'articles accompagnant un état de l'art de 2023 sur les agents fondés sur des LLM, classés par composants, usages et sociétés d'agents"
+        utile: >-
+          Une liste pour s'orienter dans la recherche, peu utile au quotidien
+          : aucune de ses plus de trois cents entrées datées n'est postérieure
+          à juin 2024, et la plupart n'ont pas de résumé. Elle me servirait à
+          situer mon graphe LangGraph dans une typologie (agent seul,
+          plusieurs agents, coopération entre humain et agent) et à remonter
+          aux articles sur la mémoire et la planification.
+        retenir: >-
+          Un agent se décrit par trois composants : un cerveau, le LLM, qui
+          porte connaissances, mémoire, raisonnement et planification ; une
+          perception ; une action, dont l'usage d'outils. Cette grille m'aide
+          à décrire mon graphe : le modèle rédige, le code vérifie, et la
+          pause où je décide relève de la coopération entre humain et agent,
+          que la liste traite comme une catégorie à part.
+        mots_cles: [agents, état de l'art, mémoire, planification, multi-agents]
+      - nom: avvorstenbosch/Masterclass-LLMs-for-Data-Science
+        url: https://github.com/avvorstenbosch/Masterclass-LLMs-for-Data-Science
+        titre: "Masterclass de deux jours sur les LLM pour data scientists : diapositives Quarto, exercices corrigés et projet RAG avec vérification des faits"
+        utile: >-
+          Un cours à suivre, pensé pour des data scientists : construit avec
+          Quarto comme mon carnet, en Python mais accessible depuis R. Le
+          second jour aboutit à un RAG avec vérification des faits contre les
+          hallucinations, proche de la promesse de mon assistant. La séance
+          sur l'échantillonnage, avec ses exercices, m'aiderait à relier le
+          tirage des jetons à la stabilité des réponses, l'un des six cas de
+          mon banc.
+        retenir: >-
+          Avant d'adopter un LLM pour une tâche de langue, se demander s'il le
+          faut : le second jour pose la question « peut-on, et doit-on,
+          utiliser les LLM pour le traitement du langage ? » et évalue leur
+          performance sur un jeu de données SemEval 2014 consacré aux
+          restaurants. C'est un réflexe de statisticienne que je veux garder :
+          mesurer avant d'adopter.
+        mots_cles: [data science, Quarto, échantillonnage, RAG, vérification des faits]
+      - nom: Shubhamsaboo/awesome-llm-apps
+        url: https://github.com/Shubhamsaboo/awesome-llm-apps
+        titre: "Recueil de plus de cent applications à code ouvert : agents, compétences pour agents de code et RAG, sous licence Apache 2.0"
+        utile: >-
+          Un recueil pour s'inspirer, pas pour comprendre : les agents de
+          démarrage tiennent en un seul fichier avec une clé d'API. J'y lirais
+          le code de deux exemples proches de ma garantie : un RAG typé qui
+          rend une réponse validée avec citations exactes, ou un refus quand
+          les preuves sont faibles, et un RAG correctif qui note sa propre
+          recherche et recommence avant de répondre.
+        retenir: >-
+          Prévoir le refus comme une sortie normale : dans le RAG typé, le
+          système rend soit une réponse sourcée, soit un refus. Pour mon
+          assistant, une phrase non écrite vaudrait mieux qu'un chiffre sans
+          source. Le recueil s'enrichit chaque semaine selon son auteur et
+          glisse vers les compétences pour agents de code : je le lirais comme
+          un catalogue d'idées, pas comme une référence stable.
+        mots_cles: [applications, agents, RAG, citations, refus]
+      - nom: BradyFU/Awesome-Multimodal-Large-Language-Models
+        url: https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models
+        titre: "Liste d'articles, de jeux de données et de bancs d'essai sur les LLM multimodaux (image, vidéo, audio), associée au groupe NJU-MiG"
+        utile: >-
+          Une liste pour s'orienter, peu utile pour mon laboratoire : mon
+          assistant part de fiches de faits, pas d'images. Je la garderais
+          pour le jour où il faudrait lire un graphique ou un tableau publié
+          en image : elle recense des modèles et des bancs d'essai consacrés
+          aux graphiques, comme ChartLlama ou CharXiv.
+        retenir: >-
+          Les modèles multimodaux ont leurs propres hallucinations, au point
+          que la liste leur consacre une section, et leur évaluation demande
+          des bancs d'essai dédiés à l'image, à la vidéo ou aux graphiques.
+          Mais une liste vieillit par endroits : ici, la tête court jusqu'en
+          octobre 2026, la section sur les hallucinations s'arrête en octobre
+          2024. Je date chaque section avant de m'y fier.
+        mots_cles: [multimodal, vision, hallucinations, bancs d'essai, jeux de données]
+      - nom: HandsOnLLM/Hands-On-Large-Language-Models
+        url: https://github.com/HandsOnLLM/Hands-On-Large-Language-Models
+        titre: "Code du livre illustré « Hands-On Large Language Models » de Jay Alammar et Maarten Grootendorst (O'Reilly, 2024), un carnet par chapitre"
+        utile: >-
+          Un cours à suivre par l'image : près de 300 figures et douze carnets
+          Colab. Trois chapitres touchent mon laboratoire (jetons et
+          plongements, recherche sémantique et RAG, création de modèles de
+          plongement) : de quoi comprendre ce que mesure le cas embeddings de
+          mon banc. En bonus, le guide visuel des mélanges d'experts
+          m'expliquerait le « moe » de `gemma4-26b-moe`.
+        retenir: >-
+          Un problème de langue ne demande pas toujours un modèle qui écrit :
+          le livre sépare les modèles de représentation, qui produisent des
+          plongements pour classer, regrouper ou chercher, et les modèles de
+          génération. Mon laboratoire s'appuie sur les deux,
+          `qwen3-embedding-8b` pour les plongements et des modèles génératifs
+          comme `gemma4-26b-moe`. Pour moi, choisir l'un ou l'autre est une
+          décision de méthode.
+        mots_cles: [livre illustré, plongements, recherche sémantique, classification, mélange d'experts]
+      - nom: SylphAI-Inc/LLM-engineer-handbook
+        url: https://github.com/SylphAI-Inc/LLM-engineer-handbook
+        titre: "Liste de bibliothèques, d'outils et de lectures pour construire des applications LLM, de l'entraînement au déploiement, tenue par SylphAI"
+        utile: >-
+          Malgré son nom, c'est une liste pour s'orienter, pas un manuel ;
+          SylphAI y place sa propre bibliothèque, AdalFlow, en tête. Son
+          avertissement me parle : l'apprentissage automatique classique ne
+          disparaît pas, il sert encore à protéger la confidentialité des
+          données et à détecter des hallucinations. À ne pas confondre avec le
+          livre « LLM Engineer's Handbook » de Paul Iusztin et Maxime Labonne.
+        retenir: >-
+          La section « Understanding LLMs » cite un article dont le titre
+          résume la thèse : les LLM ne savent pas planifier, mais aident à
+          planifier dans des cadres dits « LLM-modulo ». J'en retiens que le
+          modèle propose et que la décision revient à autre chose que lui.
+          C'est l'esprit de ma prochaine étape : poser le cœur de la garantie
+          sans modèle.
+        mots_cles: [ingénierie LLM, outils, apprentissage classique, planification]
+      - nom: rasbt/LLMs-from-scratch
+        url: https://github.com/rasbt/LLMs-from-scratch
+        titre: "Code officiel du livre « Build a Large Language Model (From Scratch) » de Sebastian Raschka : un modèle de type GPT codé pas à pas en PyTorch"
+        utile: >-
+          Le cours que je suivrais en premier : il fait coder chaque brique
+          (jetons, attention, préentraînement, ajustement) sans bibliothèque
+          LLM, sur un ordinateur portable ordinaire. Son prérequis principal
+          est Python, que je pratique au laboratoire. Les bonus réimplantent
+          des architectures récentes, dont Qwen3 en version dense et MoE et
+          Gemma 4 en variantes E2B et E4B : de quoi relier le cours aux
+          familles de modèles que j'interroge.
+        retenir: >-
+          J'en retiens qu'un modèle comme ceux de ChatGPT n'est pas hors de
+          portée : la méthode du livre, appliquée à un petit modèle, reprend
+          celle des grands modèles de fondation. Comprendre, c'est pouvoir
+          réécrire chaque étape, du découpage en jetons à l'ajustement aux
+          instructions, et l'observer en petit, comme on éprouve une méthode
+          statistique sur données simulées.
+        mots_cles: [livre, PyTorch, attention, préentraînement, ajustement fin]
