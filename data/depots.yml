@@ -616,3 +616,209 @@ collections:
           texte-vers-image : un modèle de diffusion qui produit des images
           n'est pas un modèle de langue.
         mots_cles: [service de modèles, Stable Diffusion, IA générative, démonstration]
+
+  - id: deploiement-de-modeles
+    titre: Déploiement de modèles
+    sous_titre: "Mettre un modèle en service et le garder fiable : suivi d'expériences, versionnage, tests et supervision"
+    couleur: orange
+    icone: deploiement
+    source:
+      titre: "10 GitHub Repositories to Master Machine Learning Deployment"
+      url: https://www.kdnuggets.com/10-github-repositories-to-master-machine-learning-deployment
+      auteur: Abid Ali Awan
+      site: KDnuggets
+      date: 2025-12-11
+    resume: >-
+      Déployer un modèle, c'est le rendre utilisable par d'autres, puis le
+      garder fiable : suivre les expériences, versionner données et modèles,
+      tester, servir, surveiller la dérive. Mon laboratoire appelle des
+      modèles déjà servis par une API : pour lui, l'enjeu est moins
+      l'entraînement que la capacité à rejouer chaque résultat et à savoir
+      d'où il vient, ce qui parle à ma formation de statisticienne. Plusieurs
+      dépôts de cette liste sont anciens ou font doublon, et chaque fiche le
+      signale.
+    depots:
+      - nom: DataTalksClub/mlops-zoomcamp
+        url: https://github.com/DataTalksClub/mlops-zoomcamp
+        titre: "Cours gratuit de neuf semaines sur la mise en production de modèles, de l'entraînement à la supervision, avec un projet final"
+        utile: >-
+          C'est un parcours complet, à suivre dans l'ordre, gratuit et
+          désormais en autonomie : aucune session encadrée n'est prévue en
+          2026. Les modules 2 (suivi d'expériences et registre de modèles avec
+          MLflow) et 5 (supervision avec Evidently, Prometheus et Grafana)
+          touchent directement ma formation de statisticienne. Le module 6
+          (tests, CI/CD) prolonge mon usage de GitHub Actions, qui publie déjà
+          ce carnet.
+        retenir: >-
+          Le module 4 distingue deux façons de servir un modèle : en ligne, à
+          la demande ou en flux, et hors ligne, par lots. Ce choix commande la
+          suite, jusqu'à la supervision, que le cours n'outille pas de la même
+          façon pour un service web et pour un traitement par lots. Je retiens
+          de poser cette question avant de choisir le moindre outil.
+        mots_cles: [MLOps, suivi d'expériences, MLflow, supervision, traitement par lots]
+      - nom: GokuMohandas/Made-With-ML
+        url: https://github.com/GokuMohandas/Made-With-ML
+        titre: "Cours et code pour concevoir, développer, déployer et faire évoluer des applications d'apprentissage automatique de niveau production"
+        utile: >-
+          Le dépôt montre, en Python, le passage d'un notebook Jupyter à des
+          scripts séparés (`train.py`, `evaluate.py`, `serve.py`), avec MLflow
+          pour le suivi des expériences. Les instructions pour Anyscale
+          m'importent peu, mais le cours prévoit aussi un mode local, sur
+          ordinateur portable. Sa séparation des tests du code, des données et
+          du modèle rejoint ma prochaine étape : poser le cœur de la garantie
+          sans modèle.
+        retenir: >-
+          L'intégration continue entraîne et évalue le modèle à chaque demande
+          de fusion, puis dépose les résultats en commentaire ; la fusion
+          déclenche la mise en service, et un retour arrière reste possible.
+          La décision se prend donc sur pièces, comme la pause de validation
+          humaine de mon graphe. En statisticienne, j'ajouterais un intervalle
+          aux scores : l'évaluation affichée porte sur 191 exemples.
+        mots_cles: [MLflow, tests, CI/CD, Ray, évaluation]
+      - nom: chiphuyen/machine-learning-systems-design
+        url: https://github.com/chiphuyen/machine-learning-systems-design
+        titre: "Livret de 2019 sur la conception de systèmes d'apprentissage automatique, avec 27 questions ouvertes de conception"
+        utile: >-
+          Ce livret donne le plan d'ensemble en quatre étapes : cadrage,
+          pipeline de données, modélisation, service. L'autrice prévient
+          elle-même que son livre Designing Machine Learning Systems
+          (O'Reilly, juin 2022) est bien plus complet et à jour : je lirais le
+          livret pour la carte, puis le livre pour le fond. Les 27 questions
+          ouvertes, avec des réponses de la communauté, me serviraient
+          d'exercices.
+        retenir: >-
+          Dans ce plan, le modèle n'arrive qu'en troisième position, après le
+          cadrage et les données, et le service comprend le test, le
+          déploiement et la maintenance. J'en retiens que déployer n'est pas
+          une fin : un système se maintient. Et que le cadrage précède le
+          modèle, comme mon plan préenregistré fixe les critères avant les
+          essais.
+        mots_cles: [conception de systèmes, cadrage, maintenance, Chip Huyen]
+      - nom: alirezadir/Production-Level-Deep-Learning
+        url: https://github.com/alirezadir/Production-Level-Deep-Learning
+        titre: "Guide d'ingénierie pour construire des systèmes d'apprentissage profond en production, composant par composant, avec leurs outils"
+        utile: >-
+          Le guide passe en revue chaque composant d'un système, des données à
+          la supervision, avec des outils pour chacun. Ses sources principales
+          datent de 2019 et plusieurs sections sont marquées « TBD », à
+          compléter : je m'en servirais comme liste de questions plutôt que
+          comme catalogue d'outils. Une remarque parle à ma formation : les
+          coûts croissent plus que linéairement avec le niveau d'exactitude
+          exigé.
+        retenir: >-
+          Une phrase du guide résume l'enjeu : un modèle déployé est fait de
+          code et de données, et sans versionnage des données, pas de
+          versionnage des modèles. Transposé à mon assistant, un texte dépend
+          du code, du modèle appelé et des fiches de faits ; le rejouer
+          suppose de connaître la version des trois.
+        mots_cles: [versionnage des données, supervision, déploiement, apprentissage profond]
+      - nom: The-AI-Summer/Deep-Learning-In-Production
+        url: https://github.com/The-AI-Summer/Deep-Learning-In-Production
+        titre: "Présentation d'un livre sur l'apprentissage profond en production : table des matières et articles de blog dont il est tiré"
+        utile: >-
+          Le README présente surtout un livre vendu sur Amazon et Leanpub,
+          avec un extrait gratuit, et renvoie aux quatorze articles du blog AI
+          Summer dont il est tiré. Les articles sur la structure du code, les
+          tests unitaires et la journalisation m'aideraient à consolider mes
+          pratiques de développement. Le reste, centré sur TensorFlow, Docker
+          et Kubernetes, s'éloigne d'un laboratoire qui appelle des modèles
+          déjà servis.
+        retenir: >-
+          Le fil du livre : transposer à l'apprentissage profond les méthodes
+          admises en génie logiciel. J'en garde le test unitaire avec
+          simulacre (mocking), qui remplace une dépendance lente ou aléatoire
+          par un substitut prévisible. Le rejeu de mon enveloppe d'appel joue
+          un rôle voisin pour les appels au modèle.
+        mots_cles: [livre, tests unitaires, génie logiciel, TensorFlow]
+      - nom: kaiwaehner/kafka-streams-machine-learning-examples
+        url: https://github.com/kaiwaehner/kafka-streams-machine-learning-examples
+        titre: "Exemples en Java de modèles d'apprentissage automatique déployés dans des applications Kafka Streams, chacun avec son test unitaire"
+        utile: >-
+          Pour moi, l'intérêt est limité : les applications sont écrites en
+          Java, autour de Kafka et du traitement de flux en temps réel, loin
+          d'un assistant qui rédige des textes statistiques. Le README cite
+          Java 8, Maven 3 et Kafka 2.5. Le dépôt reste un exemple concret de
+          modèles H2O, TensorFlow ou DeepLearning4J intégrés à une
+          application, et testés sans installer Kafka grâce à un cluster
+          embarqué.
+        retenir: >-
+          Il y a deux façons de placer un modèle dans une chaîne de données :
+          l'embarquer dans l'application, comme ici, ou l'appeler sur un
+          serveur de modèles par requête et réponse, variante que le README
+          renvoie à un autre dépôt. Mon laboratoire est du second côté : il
+          appelle des modèles servis par une API, d'où l'intérêt de la reprise
+          dans mon enveloppe d'appel.
+        mots_cles: [Kafka Streams, flux, Java, modèle embarqué, tests unitaires]
+      - nom: NVIDIA/DeepLearningExamples
+        url: https://github.com/NVIDIA/DeepLearningExamples
+        titre: "Exemples d'entraînement et de déploiement de modèles d'apprentissage profond optimisés pour les GPU NVIDIA à cœurs Tensor"
+        utile: >-
+          Peu utile pour mon laboratoire, qui appelle des modèles déjà servis
+          par une API. Le dépôt m'aide plutôt à comprendre ce qui peut se
+          trouver derrière un tel serveur : précision mixte, conversions
+          TensorRT et ONNX, serveur Triton. Côté langue, les exemples portent
+          sur BERT, ELECTRA ou GNMT ; je regarderais plutôt l'exemple de
+          prévision de séries temporelles (Temporal Fusion Transformer).
+        retenir: >-
+          NVIDIA annonce une précision et des performances reproductibles, et
+          livre ses exemples avec toute sa pile logicielle dans un conteneur
+          mis à jour chaque mois, avec des notes de version. Je retiens qu'un
+          résultat ne se reproduit qu'avec sa pile complète, figée et datée :
+          la logique de mes dépendances épinglées, poussée jusqu'aux
+          bibliothèques du GPU. Le niveau de suivi, lui, est indiqué modèle
+          par modèle.
+        mots_cles: [GPU, précision mixte, TensorRT, Triton, reproductibilité]
+      - nom: EthicalML/awesome-production-machine-learning
+        url: https://github.com/EthicalML/awesome-production-machine-learning
+        titre: "Liste organisée de bibliothèques libres pour déployer, superviser, versionner, faire passer à l'échelle et sécuriser des modèles"
+        utile: >-
+          Une carte tenue à jour : des bibliothèques libres classées par
+          besoin, avec un récapitulatif mensuel des ajouts. Le jour où je
+          voudrais confronter mon banc de fiabilité à des outils existants, la
+          section Evaluation and Monitoring cite Inspect ou Language Model
+          Evaluation Harness ; la section Deployment and Serving cite vLLM et
+          des passerelles qui exposent une API compatible OpenAI, comme celle
+          que j'appelle.
+        retenir: >-
+          Une idée trouvée dans la section Evaluation and Monitoring : NannyML
+          cherche à estimer la performance d'un modèle déployé sans connaître
+          les vraies réponses, puis à relier les alertes de dérive aux
+          variations de performance. Je retiens qu'une dérive des données
+          n'est pas en soi une baisse de qualité ; savoir si elle compte est
+          un problème d'estimation, donc de statistique.
+        mots_cles: [liste awesome, évaluation, dérive, outils libres]
+      - nom: GokuMohandas/mlops-course
+        url: https://github.com/GokuMohandas/mlops-course
+        titre: "Autre dépôt du cours MLOps de Made With ML, au README presque identique, qui renvoie au dépôt Made-With-ML pour le code"
+        utile: >-
+          Peu utile à côté de Made-With-ML : c'est le même cours, avec un
+          README presque identique, qui renvoie lui-même au dépôt Made-With-ML
+          pour le code. Je suivrais donc ce dernier. Seule différence utile :
+          ce README montre en plus un point d'accès `/evaluate`, qui évalue le
+          modèle servi sur un jeu mis de côté.
+        retenir: >-
+          Exposer l'évaluation comme un point d'accès du service, à côté de la
+          prédiction, permet d'évaluer le modèle tel qu'il est servi, et non
+          une copie locale. Le même principe vaut pour mon banc de fiabilité :
+          ce qui compte est le modèle tel que l'API me le sert. Et quand deux
+          dépôts portent le même contenu, je pars de celui que l'auteur
+          désigne pour le code.
+        mots_cles: [doublon, Made With ML, évaluation, service de modèles]
+      - nom: dair-ai/MLOPs-Primer
+        url: https://github.com/dair-ai/MLOPs-Primer
+        titre: "Courte liste de ressources pour débuter en MLOps : billets, livres, communautés, cours et un article de synthèse"
+        utile: >-
+          Une liste de lecture de treize ressources, qui recoupe cette
+          collection : MLOps Zoomcamp, le cours de Goku Mohandas, le livre de
+          Chip Huyen. Deux entrées me concernent directement : un billet sur
+          les compétences de génie logiciel utiles à une data scientist, et la
+          conférence d'Andrew Ng sur une IA centrée sur les données. Le texte
+          se dit lui-même loin d'être exhaustif.
+        retenir: >-
+          L'idée à garder vient de la conférence d'Andrew Ng : passer d'une
+          approche centrée sur le modèle à une approche centrée sur les
+          données. Pour une statisticienne, le terrain est familier : la
+          qualité de la mesure d'abord. Dans mon assistant, le code ne peut
+          vérifier un chiffre que contre sa fiche de faits ; la fiabilité du
+          texte dépend donc d'abord de celle de la fiche.
+        mots_cles: [MLOps, lectures, IA centrée sur les données, génie logiciel]
