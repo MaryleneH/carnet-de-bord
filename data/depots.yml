@@ -419,3 +419,200 @@ collections:
           simple lecture des probabilités d'étiquettes ; les gains clairs
           portent sur la latence et le coût.
         mots_cles: [liste awesome, veille, calibration, études indépendantes, Jev]
+
+  - id: fastapi
+    titre: FastAPI
+    sous_titre: "Exposer du code Python derrière une API web, des schémas Pydantic à l'application complète"
+    couleur: vert
+    icone: api
+    source:
+      titre: "10 GitHub Repositories to Master FastAPI"
+      url: https://www.kdnuggets.com/10-github-repositories-to-master-fastapi
+      auteur: Abid Ali Awan
+      site: KDnuggets
+      date: 2026-05-11
+    resume: >-
+      FastAPI expose du code Python comme une API web : chaque route déclare
+      ses entrées et ses sorties, et Pydantic les valide. Je connais déjà
+      cette discipline des schémas par le banc de fiabilité, dont un cas porte
+      sur les sorties JSON du modèle. Ces dix dépôts montrent ce qu'il
+      faudrait savoir, et prévoir, si j'exposais un jour l'assistant ou ses
+      vérifications derrière une API.
+    depots:
+      - nom: mjhea0/awesome-fastapi
+        url: https://github.com/mjhea0/awesome-fastapi
+        titre: "Liste organisée de ressources sur FastAPI : extensions, tutoriels, cours, hébergement et gabarits d'application"
+        utile: >-
+          Je m'en servirais comme d'un annuaire avant de choisir une
+          extension. Deux entrées me concernent directement : un middleware
+          qui ajoute un identifiant de requête aux journaux, proche de mon
+          journal des appels, et un tutoriel sur les tests à base de
+          propriétés avec Hypothesis et Schemathesis. La liste recense aussi
+          plusieurs ressources sur le service de modèles d'apprentissage
+          automatique.
+        retenir: >-
+          Une liste « awesome » est une carte, pas une garantie : elle dit ce
+          qui existe, pas ce qui est entretenu. Certaines entrées datent,
+          comme une image Docker pour Python 3.6 et 3.7 ou un comparatif de
+          2020 entre FastAPI, Django et Flask. Avant d'adopter une extension,
+          je vérifierais sa date, son activité et sa licence, avec la même
+          exigence que pour une source de données.
+        mots_cles: [liste awesome, écosystème, extensions, tutoriels, hébergement]
+      - nom: fastapi/full-stack-fastapi-template
+        url: https://github.com/fastapi/full-stack-fastapi-template
+        titre: "Gabarit d'application complète : API FastAPI, base PostgreSQL, interface React, Docker Compose, tests et déploiement"
+        utile: >-
+          C'est bien plus que ce dont le laboratoire a besoin aujourd'hui,
+          mais ce gabarit montre où chaque pièce se range : API, base de
+          données, interface, tests, intégration et déploiement continus. Il
+          me servirait de référence si je devais un jour exposer l'assistant
+          derrière une API, avec une page pour consulter ses textes. J'y
+          retrouve GitHub Actions, qui publie déjà mon carnet.
+        retenir: >-
+          L'API n'est qu'une petite partie d'une application prête à servir.
+          Le gabarit fournit aussi le hachage des mots de passe,
+          l'authentification par JWT, la récupération du mot de passe par
+          courriel, les tests Pytest et Playwright et le HTTPS automatique. Je
+          garde cette liste comme aide-mémoire de ce qu'il faudrait prévoir
+          avant d'ouvrir une API au public.
+        mots_cles: [gabarit, PostgreSQL, React, Docker Compose, SQLModel]
+      - nom: Kludex/fastapi-tips
+        url: https://github.com/Kludex/fastapi-tips
+        titre: "Recueil d'astuces commentées pour mieux écrire du code FastAPI : asynchrone, WebSocket, middlewares, tests"
+        utile: >-
+          Ce dépôt touche de près mon cas. Un assistant qui appelle un modèle
+          distant attend beaucoup ; derrière une API, ces attentes
+          compteraient. Parmi ses dix astuces, l'une rappelle qu'une fonction
+          non asynchrone s'exécute dans un pool limité à 40 fils d'exécution ;
+          une autre montre comment repérer, avec le mode débogage d'asyncio,
+          les tâches de plus de 100 ms qui bloquent la boucle d'événements.
+        retenir: >-
+          Dans une fonction asynchrone, une attente doit rendre la main avec
+          `await`, sinon elle bloque toutes les autres requêtes. J'en retiens
+          deux pratiques : créer une seule fois, au démarrage, les objets
+          partagés comme un client HTTP, grâce à l'état de cycle de vie
+          (lifespan) ; tester avec le client asynchrone de HTTPX plutôt
+          qu'avec TestClient.
+        mots_cles: [asynchrone, boucle d'événements, lifespan, HTTPX, tests]
+      - nom: oinsd/FastAPI-Learning-Example
+        url: https://github.com/oinsd/FastAPI-Learning-Example
+        titre: "Exemples FastAPI indépendants, rangés dans l'ordre de l'usage réel, qui accompagnent un tutoriel vidéo en chinois"
+        utile: >-
+          Peu utile pour moi : le README annonce un tutoriel en chinois, avec
+          des vidéos sur Bilibili, et ne décrit pas le contenu des exemples.
+          Il reste bon pour qui lit le chinois, ou pour tester une notion
+          isolée sans entrer dans une application complète : chaque exemple
+          tourne seul, une fois les dépendances installées.
+        retenir: >-
+          J'en garde le principe pédagogique : un exemple autonome par notion,
+          rangé dans l'ordre où l'on s'en sert plutôt que dans celui de la
+          documentation officielle. C'est une bonne façon d'apprendre un cadre
+          logiciel, et je pourrais l'appliquer à mes propres notes : pour
+          chaque idée, un script minimal qui tourne seul.
+        mots_cles: [exemples autonomes, débutants, tutoriel vidéo, chinois]
+      - nom: pydantic/FastUI
+        url: https://github.com/pydantic/FastUI
+        titre: "Interfaces web décrites en Python par des modèles Pydantic et rendues par React, dépôt déclaré inactif"
+        utile: >-
+          Je ne l'adopterais pas : la première ligne du README déclare le
+          dépôt inactif. Il m'intéresse pour son idée : l'interface est
+          décrite par des modèles Pydantic, vérifiés à la construction par
+          TypeScript et pyright ou mypy, puis à l'exécution par Pydantic.
+          C'est le réflexe que j'ai pris avec les sorties JSON du banc : un
+          schéma explicite, vérifié plutôt que supposé.
+        retenir: >-
+          Le serveur décrit ce qu'il faut afficher et l'interface se contente
+          de le rendre. Le contrat entre les deux est un schéma convenu, porté
+          par Pydantic, TypeScript et JSON Schema. Je retrouve là le principe
+          d'A2UI, noté dans ma veille : l'émetteur n'envoie pas de code,
+          seulement une description déclarative, que l'interface affiche.
+        mots_cles: [interface déclarative, Pydantic, React, TypeScript, inactif]
+      - nom: fastapi-users/fastapi-users
+        url: https://github.com/fastapi-users/fastapi-users
+        titre: "Gestion des utilisateurs prête à l'emploi pour FastAPI : inscription, connexion, OAuth2 ; dépôt passé en maintenance"
+        utile: >-
+          Peu utile pour moi aujourd'hui : rien dans le laboratoire ne demande
+          de comptes utilisateurs. Il me servirait le jour où une API de
+          l'assistant devrait savoir qui l'appelle. Le README annonce un mode
+          maintenance : correctifs de sécurité et mises à jour des
+          dépendances, mais plus de nouvelles fonctions, en attendant une
+          boîte à outils d'authentification appelée à le remplacer.
+        retenir: >-
+          Je retiens la séparation entre le transport, qui dit comment le
+          jeton voyage (en-tête Authorization ou cookie), et la stratégie, qui
+          dit comment on le produit et on le vérifie (JWT, base de données,
+          Redis). J'y ajoute l'injection de l'utilisateur courant comme
+          dépendance de la route : la sécurité se déclare au même endroit que
+          les paramètres.
+        mots_cles: [authentification, OAuth2, JWT, gestion des utilisateurs, maintenance]
+      - nom: ChristopherGS/ultimate-fastapi-tutorial
+        url: https://github.com/ChristopherGS/ultimate-fastapi-tutorial
+        titre: "Code d'un tutoriel FastAPI en plusieurs parties, qui construit une seule application au fil d'une série de billets"
+        utile: >-
+          Je ne peux pas en juger sur pièces : le README se réduit à deux
+          liens, vers une série de billets de blog et vers un cours en
+          précommande. Selon l'article, le tutoriel relie routage, modèles de
+          données, authentification et conception d'API dans une même
+          application. Ce serait un bon fil à suivre pour apprendre FastAPI
+          d'un bout à l'autre, billets en main.
+        retenir: >-
+          Un dépôt qui accompagne une série de billets ne se lit pas seul : le
+          code montre le résultat, les billets expliquent les choix. C'est la
+          logique de mes décisions d'architecture écrites : le code dit quoi,
+          le texte dit pourquoi. Je retiens aussi la forme : construire une
+          seule application par étapes montre comment les pièces s'emboîtent.
+        mots_cles: [tutoriel, application complète, série de billets, apprentissage progressif]
+      - nom: s3rius/FastAPI-template
+        url: https://github.com/s3rius/FastAPI-template
+        titre: "Générateur configurable d'applications FastAPI : base de données et ORM, REST ou GraphQL, files de messages, observabilité"
+        utile: >-
+          Il m'intéresse comme catalogue d'options plutôt que comme point de
+          départ. En répondant à ses questions, on obtient une application
+          avec, au choix, REST ou GraphQL, une base et son ORM, Redis,
+          RabbitMQ, ou encore Prometheus, Sentry et OpenTelemetry. Il peut
+          même y ajouter fastapi-users, sixième dépôt de cette liste.
+        retenir: >-
+          Le générateur rend chaque choix d'architecture explicite : une
+          option de la ligne de commande, comme `--db` ou `--orm`, plutôt
+          qu'une décision enfouie dans le code. Je retiens aussi qu'il teste
+          le code qu'il produit, à près de 90 % de couverture, et qu'il se
+          teste lui-même : ce qui produit doit être vérifié autant que ce qui
+          est produit.
+        mots_cles: [générateur, gabarit, ORM, observabilité, ligne de commande]
+      - nom: paurakhsharma/python-microservice-fastapi
+        url: https://github.com/paurakhsharma/python-microservice-fastapi
+        titre: "Exemple de microservices en FastAPI : un service pour les films, un autre pour leur distribution, lancés par Docker Compose"
+        utile: >-
+          Il me montre à petite échelle ce qu'implique un découpage en
+          services : chacun a sa documentation d'API, et Docker Compose les
+          lance ensemble derrière une même adresse, grâce à Nginx selon
+          l'article. Pour le laboratoire, ce serait prématuré : un seul
+          service suffirait pour exposer l'assistant. Le README, très court,
+          se limite au lancement.
+        retenir: >-
+          Un découpage en services a un prix : plusieurs déploiements, des
+          appels réseau entre services, une documentation par service. Je
+          retiens qu'il se justifie quand les parties évoluent ou montent en
+          charge séparément ; sinon, un seul service bien découpé en modules
+          suffit. Ce choix mériterait une décision d'architecture écrite,
+          comme celles du laboratoire.
+        mots_cles: [microservices, Docker Compose, Nginx, architecture]
+      - nom: FourthBrain/FastAPI-for-Machine-Learning-Live-Demo
+        url: https://github.com/FourthBrain/FastAPI-for-Machine-Learning-Live-Demo
+        titre: "Démonstration d'une application web de génération d'images, bâtie avec FastAPI sur le modèle Stable Diffusion"
+        utile: >-
+          Ce dépôt montre la situation qui m'intéresse : une application
+          générative exposée derrière une API. Différence de taille : chez
+          moi, le modèle est déjà servi par le SSP Cloud ou l'API Albert ;
+          j'exposerais l'assistant, ou ses seules vérifications, avec un texte
+          et sa fiche de faits en entrée. Les captures du README datent de
+          décembre 2022 : je lirais le dépôt comme une démonstration, pas
+          comme une référence à jour.
+        retenir: >-
+          Je retiens la séparation entre le modèle, lent et coûteux, et la
+          couche d'API, légère, qui reçoit la requête, appelle le modèle et
+          renvoie le résultat. Le titre du README range Stable Diffusion parmi
+          les LLM, alors que le texte le décrit comme un modèle
+          texte-vers-image : un modèle de diffusion qui produit des images
+          n'est pas un modèle de langue.
+        mots_cles: [service de modèles, Stable Diffusion, IA générative, démonstration]
