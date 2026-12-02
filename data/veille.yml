@@ -58,6 +58,14 @@ themes:
       Les méthodes du statisticien, revisitées par les outils de
       l'apprentissage moderne : classification, optimisation, inférence.
 
+  - id: jeux-de-donnees
+    titre: Jeux de données
+    couleur: vert
+    description: >-
+      Les données qui servent à entraîner ou à évaluer les modèles : ce
+      qu'elles contiennent, d'où elles viennent, et ce que valent les chiffres
+      de leur fiche.
+
   - id: evaluation
     titre: Évaluation des modèles
     couleur: bleu
@@ -519,3 +527,40 @@ liens:
       une seule pour l'autre, et le choix de la meilleure époque peut flatter
       la méthode.
     mots_cles: [mémoire, RAG, modèle mémoire, réflexions, sous-questions, fusion de modèles, provenance, NarrativeQA, MuSiQue, BrowseComp-Plus]
+
+  - url: https://huggingface.co/datasets/Vyber07/cyber-security
+    titre: "Cybersecurity AI Knowledge Base : un jeu de données de cybersécurité pour entraîner des modèles, et une fiche à vérifier"
+    theme: jeux-de-donnees
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-02
+    resume: >-
+      Jeu de données publié sur le Hugging Face Hub par le compte Vyber07,
+      sous licence Apache 2.0. Il rassemble, en anglais, des textes de
+      cybersécurité destinés à entraîner des assistants : conversations,
+      instructions et fiches de référence, sur plus de trente domaines, de
+      l'attaque (tests d'intrusion, red team, hameçonnage, rançongiciels) à la
+      défense (centre de supervision, analyse forensique, conformité). Sa
+      fiche cite plus de quinze sources, dont MITRE ATT&CK, l'OWASP, le NIST,
+      PortSwigger, HackTheBox et HackerOne, et annonce une couverture « sans
+      restriction », offensive comme défensive. Les fichiers ne s'ouvrent
+      qu'avec un compte, après une demande d'accès accordée automatiquement.
+      Les chiffres de la fiche ne tiennent pas face à l'API du Hub : elle
+      annonce 507 fichiers, le dépôt en compte 6 178 ; elle donne 16 Go, puis
+      95 Go ; et sur ces 95 Go, 33,7 Go sont des copies exactes d'autres
+      fichiers. La méthode de construction n'est pas décrite, aucune
+      évaluation n'est publiée, et la licence unique ne dit rien des
+      conditions des sources reprises. Près de trente modèles du Hub déclarent
+      pourtant avoir été entraînés dessus.
+    pourquoi: >-
+      Pour l'exercice qu'il impose avant tout usage : confronter la fiche d'un
+      jeu de données à ses fichiers. Quelques requêtes à l'API du Hub
+      suffisent, sans rien télécharger : le nombre de fichiers, leur taille et
+      leurs empreintes, qui révèlent les doublons. C'est le principe du
+      laboratoire appliqué aux données : un chiffre déclaré se vérifie par une
+      mesure. Et pour la question de fond, celle d'une étude sourcée : un
+      corpus assemblé à partir de plus de quinze plateformes, sous une seule
+      licence et sans méthode de construction, ne permet de dire ni d'où vient
+      chaque texte, ni ce qu'il vaut. Un modèle entraîné dessus hériterait de
+      ces doublons et de cette provenance incertaine.
+    mots_cles: [jeu de données, cybersécurité, Hugging Face, fiche de jeu de données, doublons, licence, provenance, entraînement]
