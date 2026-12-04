@@ -220,6 +220,14 @@ test_that("une fiche de veille donne l'adresse d'origine du lien", {
     "paramètre de suivi à retirer (utm_source, utm_medium)",
     fixed = TRUE
   )
+  # lien de partage de YouTube : raccourci, puis identifiant de partage
+  expect_error(valider_tout(avec_url("https://youtu.be/XoGvCBRnwLs?si=Ab12Cd34")), "lien raccourci")
+  expect_error(
+    valider_tout(avec_url("https://www.youtube.com/watch?v=XoGvCBRnwLs&si=Ab12Cd34")),
+    "paramètre de suivi à retirer (si)",
+    fixed = TRUE
+  )
+  expect_null(defaut_adresse("https://www.youtube.com/watch?v=XoGvCBRnwLs"))
   # une requête ordinaire reste admise, l'ancre n'est pas une requête
   expect_null(defaut_adresse("https://example.org/recherche?q=agents&page=2"))
   expect_null(defaut_adresse("https://example.org/page#utm_source=x"))

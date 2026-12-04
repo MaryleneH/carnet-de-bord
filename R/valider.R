@@ -348,9 +348,10 @@ cle_url <- function(url) tolower(sub("/+$", "", sub("#.*$", "", url)))
 # raccourcisseur) ; un paramètre de suivi dit d'où vient le clic.
 RACCOURCISSEURS <- c(
   "bit.ly", "t.co", "lnkd.in", "tinyurl.com", "goo.gl", "ow.ly", "buff.ly",
-  "is.gd", "rebrand.ly", "cutt.ly"
+  "is.gd", "rebrand.ly", "cutt.ly", "youtu.be"
 )
-MOTIF_SUIVI <- "^(utm_[a-z_]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|_hsenc|_hsmi|mkt_tok)$"
+# si : l'identifiant de partage de YouTube et de Spotify, propre à chaque partage.
+MOTIF_SUIVI <- "^(utm_[a-z_]+|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|_hsenc|_hsmi|mkt_tok|si)$"
 
 # Paramètres de la requête (« nom=valeur »), sans l'ancre.
 parametres_url <- function(url) {
