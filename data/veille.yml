@@ -44,6 +44,13 @@ themes:
       la revue de code, et des outils à repenser pour les agents (gestion de
       versions, intégration continue, composants d'interface).
 
+  - id: entrainement-modeles
+    titre: Entraînement des modèles
+    couleur: orange
+    description: >-
+      Comment se fabrique un grand modèle de langue : son architecture, son
+      entraînement, et sa répartition sur de nombreux GPU.
+
   - id: interpretabilite
     titre: Interprétabilité
     couleur: violet
@@ -664,3 +671,46 @@ liens:
       un texte qui passe tous les contrôles et un texte juste ; et il expose
       ses propres limites avec soin.
     mots_cles: [évaluation, agents de codage, Claude Code, Codex, tests, juges, reproductibilité, MergeReady-Bench, RELAI]
+
+  - url: https://www.youtube.com/watch?v=XoGvCBRnwLs
+    titre: "Construire un framework d'entraînement distribué depuis les premiers principes : le cours vidéo de 19 h 30 d'Umar Jamil"
+    theme: entrainement-modeles
+    type: vidéo
+    langue: en
+    ajoute_le: 2026-12-04
+    resume: >-
+      Cours vidéo d'Umar Jamil, mis en ligne le 18 août 2026, long d'environ
+      19 h 30. Il y construit TorchFeather, un framework d'entraînement
+      distribué allégé, tiré de TorchTitan, celui de l'équipe PyTorch ; le
+      code est public sur GitHub (hkproj/torchfeather) et se lance sur une
+      grappe de calcul gérée par Slurm. Le modèle étudié est DeepSeek V3,
+      choisi parce qu'il réunit beaucoup des notions du cours, dont
+      l'attention latente multi-têtes (MLA) et le mélange d'experts (MoE).
+      Chaque idée est dérivée avant d'être codée : RoPE et YaRN, la règle des
+      6·n·p opérations pour entraîner un modèle de p paramètres sur
+      n tokens, puis les parallélismes un à un, de données (DDP, FSDP, HSDP),
+      en pipeline (GPipe, 1F1B, zéro bulle), de tenseurs, de contexte (ring
+      attention) et d'experts. Les primitives de communication (all-reduce,
+      all-gather, reduce-scatter, all-to-all) relient le tout, et la boucle
+      d'entraînement est relue à chaque nouveau parallélisme, avec
+      l'accumulation et l'écrêtage des gradients, l'optimiseur, le calendrier
+      du taux d'apprentissage, les points de reprise et les métriques.
+      D'après un compte rendu détaillé (Tensor Cruncher, octobre 2026), il
+      faut déjà connaître PyTorch, l'architecture des transformers et la
+      rétropropagation ; son auteur a mis près de deux mois à suivre le
+      cours, une heure par jour au plus.
+    pourquoi: >-
+      Parce qu'Umar Jamil donne gratuitement tout ce qu'il sait d'un sujet
+      difficile, avec un temps et un soin rares : son site recense plus de
+      vingt vidéos du même esprit, du transformer à Flash Attention, souvent
+      codées de zéro. Sa méthode est celle que je veux suivre : dériver avant
+      de coder, comprendre avant d'utiliser. Le laboratoire n'entraîne aucun
+      modèle, il appelle ceux que servent le SSP Cloud et l'API Albert ; mais
+      savoir comment un grand modèle est construit et réparti sur des GPU
+      aide à lire ce que l'on appelle. Le modèle que mesure le banc,
+      `gemma4-26b-moe`, est lui aussi un mélange d'experts, et la dernière
+      partie du cours montre comment on répartit ces experts entre les GPU.
+      Pour la statisticienne, la règle des 6·n·p est un ordre de grandeur
+      qui se retrouve à la main : deux opérations par paramètre et par token
+      pour la passe avant, le double pour la passe arrière.
+    mots_cles: [entraînement distribué, PyTorch, TorchTitan, parallélisme, FSDP, mélange d'experts, MoE, DeepSeek V3, MLA, Umar Jamil]
