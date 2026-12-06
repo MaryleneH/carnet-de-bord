@@ -714,3 +714,59 @@ liens:
       qui se retrouve à la main : deux opérations par paramètre et par token
       pour la passe avant, le double pour la passe arrière.
     mots_cles: [entraînement distribué, PyTorch, TorchTitan, parallélisme, FSDP, mélange d'experts, MoE, DeepSeek V3, MLA, Umar Jamil]
+
+  - url: https://fx.sh
+    titre: "fx : l'agent de codage minimal et ouvert de Vercel Labs, un seul binaire écrit en Zig"
+    theme: architecture-agents
+    type: outil
+    langue: en
+    ajoute_le: 2026-12-06
+    resume: >-
+      Agent de codage en ligne de commande publié par Vercel Labs, open source
+      (licence Apache 2.0) et encore expérimental : sa version reste en 0.0,
+      et ses auteurs préviennent que tout peut changer. C'est un seul binaire
+      natif écrit en Zig, d'environ 7 Mo, sans environnement d'exécution à
+      installer, qui tourne à l'identique sur un portable, en intégration
+      continue ou dans le bac à sable d'un agent ; son intégration continue
+      refuse une modification si une commande mesurée dépasse 2 ms sous
+      Linux. Il cherche, lit et modifie les fichiers, lance des commandes dans
+      le shell de l'utilisateur, cherche sur le web et délègue à des
+      sous-agents. Il ne dépend d'aucun modèle : passerelle AI Gateway de
+      Vercel, abonnement ChatGPT ou Grok, API Gemini, ou tout serveur qui
+      parle l'API Chat Completions d'OpenAI, comme Ollama ou vLLM, y compris
+      sur sa propre machine. Il économise le contexte : des schémas d'outils
+      concis, des compétences (skills) et des outils MCP dont le détail ne se
+      charge qu'au besoin, et le fichier AGENTS.md du projet pour consignes.
+      En mode « auto », celui par défaut, le travail courant passe sans
+      demande ; toute autre action, comme une commande inconnue ou un outil
+      MCP, est d'abord relue par un second modèle qui cherche une injection
+      de consigne ou un geste nuisible, et retenue si ce contrôle y trouve un
+      problème. Les conversations restent sur la machine ; quand le contexte
+      est plein, les anciens tours sont résumés, mais leur texte complet reste
+      sur disque, où l'agent peut le relire. Il s'intègre ailleurs : `fx ask`
+      pour un script, avec une sortie JSON, le protocole ACP pour les
+      éditeurs, et libfx, une bibliothèque JavaScript, aussi compilée en
+      WebAssembly pour tourner dans un navigateur. Pas de télémétrie ; à
+      savoir toutefois : sur AI Gateway, si le modèle de la session ne peut
+      pas résumer l'historique, la demande peut partir chez un fournisseur
+      d'une autre famille de modèles.
+    pourquoi: >-
+      Parce que c'est un harness d'agent de codage complet, mais assez petit
+      pour être lu : son code range à part le cœur (boucle, sessions,
+      permissions), les outils, le prompt système, l'interface et l'accès aux
+      modèles. Lire un agent
+      minimal de bout en bout est la meilleure façon de comprendre ce que
+      recouvre le mot « harness ». Deux de ses choix rejoignent le
+      laboratoire. Le contexte y est une ressource rare : on ne charge une
+      instruction ou un schéma d'outil qu'au moment d'en avoir besoin, et l'on
+      résume sans rien perdre, puisque l'historique complet reste sur disque,
+      comme le journal des appels garde tout. Et les actions risquées passent
+      par un relecteur avant d'être exécutées, au besoin Jev, le modèle de
+      décision de ma veille : une garde utile, mais un modèle qui juge n'est
+      pas une garantie, d'où les contrôles déterministes et la validation
+      humaine du laboratoire. Enfin, fx parle l'API compatible OpenAI, celle
+      du SSP Cloud et de l'API Albert : il pourrait en principe tourner sur un
+      modèle à poids ouverts du laboratoire, dont le banc a vérifié qu'il
+      demande correctement un outil, 20 fois sur 20. Outil expérimental : à
+      essayer d'abord sur un dépôt sans enjeu.
+    mots_cles: [agent de codage, harness, Zig, Vercel Labs, open source, permissions, skills, MCP, AGENTS.md, gestion du contexte]
