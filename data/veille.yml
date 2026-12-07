@@ -73,6 +73,14 @@ themes:
       qu'elles contiennent, d'où elles viennent, et ce que valent les chiffres
       de leur fiche.
 
+  - id: donnees-publiques
+    titre: Données publiques
+    couleur: gris
+    description: >-
+      Trouver, lire et nettoyer les données ouvertes qui nourrissent les
+      études : catalogues et API, formats de fichiers, pièges de lecture, et
+      les outils qui les interrogent.
+
   - id: evaluation
     titre: Évaluation des modèles
     couleur: bleu
@@ -887,3 +895,62 @@ liens:
       auteurs publient aussi leur note la plus basse : 3,1 sur 5 pour la
       capacité à répondre pleinement aux besoins.
     mots_cles: [RAG agentique, Text-to-SQL, ingénierie du contexte, harness, LangGraph, recherche hybride, citations, réflexion, reprise sur panne, évaluation, RAGAS, Bayer]
+
+  - url: https://www.icem7.fr/pedagogie/demeler-7-defis-open-data-avec-duckdb/
+    titre: "DuckDB : démêler sept défis de données ouvertes, de l'API Melodi de l'Insee au fichier des décès"
+    theme: donnees-publiques
+    type: tutoriel
+    langue: fr
+    ajoute_le: 2026-12-07
+    resume: >-
+      Tutoriel d'Éric Mauvière (icem7), publié le 4 décembre 2026. Sa thèse :
+      l'atout de DuckDB n'est pas sa vitesse, mais sa capacité à lire
+      n'importe quelle source, quels que soient son format (CSV, Parquet,
+      GeoJSON), son emplacement (disque, https, S3) ou sa compression. Sept
+      cas réels le montrent, en SQL. L'API Melodi de l'Insee se lit comme un
+      fichier : une liste de 37 adresses part en parallèle, et depuis la
+      version 2.0, DuckDB attend puis relance quand le serveur répond « trop
+      de requêtes ». L'extension zipfs lit un fichier dans un zip en ligne,
+      sans rien télécharger soi-même. Une API qui répond mal aux requêtes
+      HEAD se contourne d'une ligne (force_download). Les liens de 44
+      archives des Douanes, cachés derrière des boutons, se récupèrent dans
+      le code de la page par expressions régulières : 87 millions de lignes
+      en une minute. Le CSV des résultats de la présidentielle 2022 par
+      bureau de vote, en Latin-1, à virgule décimale et à l'en-tête
+      incomplet, se répare en SQL puis se relit en mémoire. Les validations
+      du réseau ferré d'Île-de-France mêlent trois encodages, trois formats
+      de date et la mention « Moins de 5 » : plus d'un Go de fichiers devient
+      un Parquet de 44 Mo. Les fonds de carte se lisent en GeoJSON et se
+      fusionnent avec l'extension spatial pour construire départements et
+      intercommunalités. Enfin, dans le fichier des personnes décédées, une
+      clé (date et commune du décès, nom, prénoms) et DISTINCT ON écartent
+      plus de 50 000 doublons pour la seule année 1989, près de 10 % des
+      lignes.
+    pourquoi: >-
+      Parce que le laboratoire bâtit ses études sur des données publiques,
+      et que l'article montre comment les lire proprement. Les pièges qu'il
+      traite sont ceux que rencontrera l'assistant : encodages, virgule
+      décimale, en-têtes faux, quotas d'API, archives zippées, dates en trois
+      formats. Chacun se règle par une option de lecture écrite dans la
+      requête : le traitement est documenté et se rejoue à l'identique, ce
+      qu'exige une étude sourcée. DuckDB ferait aussi un bon outil SQL pour
+      un agent, puisqu'il interroge des fichiers publics sans serveur de base
+      de données. Pour la lecture de statisticienne, trois points. Le type
+      d'une colonne est deviné sur un échantillon de lignes : il faut lire
+      tout le fichier (sample_size = -1) pour qu'un code de commune corse
+      comme 2B112 fasse de la colonne du texte. Un code est un identifiant,
+      pas un nombre : lu comme un nombre, 01001 perdrait aussi son zéro
+      initial. Ensuite, « Moins de 5 » masque les petits effectifs, comme le
+      secret statistique ; lue comme valeur manquante, la case compte pour
+      zéro dans une somme, et le total est sous-estimé d'au plus 4 par case
+      masquée. C'est sans doute négligeable pour la région entière, pas pour une petite
+      gare : mieux vaut donner une fourchette, en comptant ces cases pour 0
+      puis pour 4. Enfin, le dédoublonnage des décès repose sur une règle
+      stricte : quatre champs identiques. Elle peut fusionner deux homonymes morts le même
+      jour dans la même commune, et manquer un doublon dont le nom porte une
+      coquille : les « près de 10 % » dépendent de cette règle, dont ni la
+      précision ni le rappel ne sont mesurés. L'auteur examine bien les
+      rejets et y voit des écarts de commune ou de date de naissance, qu'il
+      attribue à des corrections ; c'est aussi là que se cacheraient
+      d'éventuels homonymes.
+    mots_cles: [DuckDB, SQL, données ouvertes, Insee, Melodi, data.gouv.fr, API, CSV, Parquet, GeoJSON, encodage, dédoublonnage]
