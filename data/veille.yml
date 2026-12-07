@@ -770,3 +770,57 @@ liens:
       demande correctement un outil, 20 fois sur 20. Outil expérimental : à
       essayer d'abord sur un dépôt sans enjeu.
     mots_cles: [agent de codage, harness, Zig, Vercel Labs, open source, permissions, skills, MCP, AGENTS.md, gestion du contexte]
+
+  - url: https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/
+    titre: "Sleep : un modèle de langue qui consolide en « dormant » ce qu'il apprend, sans oublier le reste"
+    theme: contexte-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-07
+    resume: >-
+      Billet de Google Research (Ali Behrouz et Vahab Mirrokni, 27 octobre
+      2026) qui présente un article de Behrouz, Hashemi, Javanmard et
+      Mirrokni, « Language Models Need Sleep », prépublié sur arXiv en juin
+      2026 après une première version parue sur OpenReview en septembre 2025.
+      Une fois déployé, un
+      modèle ne retient rien : ce qu'il lit dans son contexte s'efface à la
+      fin de la session, et le réentraîner sur des données nouvelles lui fait
+      perdre les anciennes, c'est l'oubli catastrophique. Les auteurs
+      alternent donc une phase d'éveil, où le modèle travaille et garde
+      l'information dans des mémoires rapides, et une phase de « sommeil »,
+      hors ligne, en deux temps. La consolidation ajoute des experts de faible
+      rang à un mélange d'experts et y transfère par distillation le contenu
+      des mémoires rapides, sans toucher aux anciens paramètres ; les
+      mémoires rapides sont ensuite vidées. Pendant le « rêve », adapté de la
+      méthode SEAL, le modèle génère ses propres exemples d'entraînement en
+      activant des experts au hasard, garde les plus utiles d'après leurs
+      gradients, puis s'entraîne dessus.
+      Résultats annoncés : deux langues absentes du préentraînement (mandchou,
+      kalamang) apprises l'une après l'autre presque sans oubli ; un contexte tenu
+      jusqu'à 10 millions de tokens sur BABILong ; sur SQuAD, 48,9 % de bonnes
+      réponses, contre 46,7 % pour SEAL et 31,9 % pour le modèle de départ ;
+      des gains en mathématiques. Les modèles sont petits : Qwen3 de 1,7 et
+      8 milliards de paramètres, Llama de 1 à 8 milliards.
+    pourquoi: >-
+      Parce qu'il aborde la mémoire autrement que MeMo, déjà dans ma veille :
+      c'est le modèle lui-même qui consolide ce qu'il a lu, au lieu de confier
+      le corpus à un modèle à part. La conclusion pour le laboratoire reste la
+      même : un savoir fondu dans les poids ne dit plus d'où il vient, alors
+      qu'une étude sourcée doit rattacher chaque chiffre à sa fiche de faits.
+      Pour la lecture de statisticienne, les écarts sont à prendre avec
+      prudence. En mathématiques, les épreuves (AIME, HMMT) comptent trente
+      problèmes chacune, si bien qu'un problème pèse 3,3 points ; face à la
+      meilleure méthode concurrente (OPSD), l'avance du « sommeil » va de 0,2
+      à 2,6 points selon le modèle et l'épreuve, soit moins d'un problème, et
+      aucun intervalle n'est donné. Le test de raisonnement abstrait repose sur huit
+      tâches. Les 10 millions de tokens opposent de petits modèles entraînés
+      sur BABILong à GPT-4 sans entraînement, et l'article reconnaît que, sans
+      cet entraînement, tous les petits modèles chutent nettement. La méthode
+      est bâtie sur Hope, une architecture du premier auteur, et comparée
+      entre autres à Titans, une autre des siennes. Le résultat le plus net
+      est ailleurs : sans le « rêve », SQuAD retombe de 48,9 % à 35,7 %, sous
+      les 46,7 % de SEAL. L'essentiel du gain viendrait donc des exemples que
+      le modèle s'écrit lui-même, l'idée reprise de SEAL ; l'apport propre de
+      la méthode tiendrait dans ses 2 à 3 points d'avance sur SEAL, là encore
+      sans intervalle.
+    mots_cles: [apprentissage continu, oubli catastrophique, consolidation de la mémoire, distillation, mélange d'experts, données synthétiques, contexte long, BABILong, SQuAD, Google Research]
