@@ -824,3 +824,66 @@ liens:
       la méthode tiendrait dans ses 2 à 3 points d'avance sur SEAL, là encore
       sans intervalle.
     mots_cles: [apprentissage continu, oubli catastrophique, consolidation de la mémoire, distillation, mélange d'experts, données synthétiques, contexte long, BABILong, SQuAD, Google Research]
+
+  - url: https://martinfowler.com/articles/reliable-llm-bayer.html
+    titre: "PRINCE : le retour d'expérience de Bayer et Thoughtworks sur un RAG agentique fiable en production"
+    theme: architecture-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-07
+    resume: >-
+      Étude de cas de Sarang Kulkarni (Thoughtworks), publiée sur le site de
+      Martin Fowler le 16 juin 2026. PRINCE, construit par Bayer avec
+      Thoughtworks, aide les chercheurs du développement préclinique à
+      interroger des décennies de rapports d'études de sécurité, souvent des
+      PDF scannés. La plateforme est passée de la recherche par filtres
+      (« Search ») aux questions en langue naturelle (« Ask »), ouvertes début
+      2024, puis à des agents qui exécutent des tâches, jusqu'à préparer des
+      documents réglementaires (« Do »). Un graphe LangGraph enchaîne cinq
+      étapes : clarifier la demande, planifier, chercher, vérifier que les
+      données suffisent, rédiger. La recherche combine un RAG sur les
+      rapports et du Text-to-SQL sur les tables. Côté RAG, un filtre sur les
+      métadonnées, comme l'identifiant d'étude, ramène des millions de
+      vecteurs à quelques dizaines ou centaines ; cinq reformulations de la
+      question lancent des recherches hybrides, pondérées à 0,7 pour la
+      similarité sémantique et 0,3 pour les mots-clés ; un cross-encoder
+      reclasse la vingtaine de passages obtenus et en garde sept. Côté SQL, le
+      modèle ne voit que les morceaux utiles du schéma et des exemples choisis
+      par similarité ; seules les requêtes SELECT passent, 50 lignes au plus,
+      et une requête en échec est reprise jusqu'à trois fois avec son message
+      d'erreur. Chaque phrase de la réponse renvoie au document, à la page et
+      à la citation exacte. L'état est enregistré après chaque étape, si bien
+      qu'une demande reprend au point de panne, et un autre fournisseur prend
+      le relais quand un appel au modèle échoue. Un article de 2025 dans
+      Frontiers in Artificial Intelligence, signé des deux équipes, précise le
+      corpus (plus de 18 000 études), les modèles (GPT-4o par défaut, Claude
+      3.5 Sonnet pour le SQL) et l'avis des utilisateurs.
+    pourquoi: >-
+      Parce que c'est, en production, l'assistant que je construis au
+      laboratoire : des questions en langue naturelle sur des documents et des
+      tables, et des réponses dont chaque phrase renvoie à sa source. Les
+      utilisateurs de PRINCE l'ont réclamé : d'après l'article de Frontiers,
+      une citation renvoyant au paragraphe et au document de chaque
+      affirmation figurait parmi leurs principales demandes. Comme
+      l'assistant du laboratoire, c'est un graphe qui sauvegarde son état à
+      chaque étape. Trois choix sont à reprendre. La discipline du contexte :
+      chaque étape ne reçoit que ce qu'il lui faut, le schéma utile plutôt que
+      la base entière, et le rédacteur seulement les passages retenus, qu'il
+      doit citer, à la manière de la fiche de faits. Trois relectures
+      distinctes : du chemin suivi, des données réunies et, pour les longs
+      documents, du brouillon. Et un contrôle déterministe quand il suffit :
+      une règle n'autorise que les SELECT, et l'équipe a retiré le modèle qui
+      relisait le SQL, parce qu'il signalait parfois à tort des requêtes
+      justes, sans gain d'exactitude qui le justifie. Pour la lecture de
+      statisticienne, la fiabilité annoncée n'est pas mesurée en public :
+      aucun des deux textes ne donne de score de qualité des réponses, et les
+      métriques nommées sont pour la plupart des notes de modèle juge (RAGAS),
+      dont l'accord avec les experts n'est pas rapporté. Les poids 0,7 et 0,3
+      ont été réglés pour optimiser les scores d'un jeu de données précis,
+      sans contrôle rapporté sur d'autres. Les chiffres d'usage viennent de 15
+      à 20 utilisateurs fréquents, que l'outil a sans doute déjà convaincus :
+      avec si peu de monde, les 75 % qui disent chercher nettement moins
+      longtemps ont un intervalle de confiance à 95 % d'environ 50 à 90 %. Les
+      auteurs publient aussi leur note la plus basse : 3,1 sur 5 pour la
+      capacité à répondre pleinement aux besoins.
+    mots_cles: [RAG agentique, Text-to-SQL, ingénierie du contexte, harness, LangGraph, recherche hybride, citations, réflexion, reprise sur panne, évaluation, RAGAS, Bayer]
