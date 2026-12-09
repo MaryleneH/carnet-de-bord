@@ -1008,8 +1008,8 @@ liens:
       chaque remarque avant de l'écrire, pour que les bloquants ne se
       perdent pas parmi les préférences. Pour la lecture de statisticienne,
       le constat sur les bugs ne repose que sur une étude, menée dans une
-      seule entreprise, bien avant le code écrit par des agents. La grille,
-      elle, n'est pas évaluée. Le cas MD5 divise la
+      seule entreprise, bien avant le code écrit par des agents ; elle a sa
+      propre fiche. La grille, elle, n'est pas évaluée. Le cas MD5 divise la
       salle : deux relecteurs peuvent donc classer différemment le même
       commentaire, et une grille ne sert que si chacun l'applique de la même
       façon. Cela se mesure avant de l'adopter : faire classer par deux
@@ -1018,3 +1018,70 @@ liens:
       à la moins grave, puis discuter chaque désaccord pour préciser les
       exemples de la grille.
     mots_cles: [relecture de code, revue de code, Merge Request, grille de lecture, Conventional Comments, dette technique, automatisation, accord entre relecteurs, kappa de Cohen]
+
+  - url: https://sback.it/publications/icse2013.pdf
+    titre: "Relectures de code chez Microsoft : moins de défauts trouvés qu'on ne l'attend, et tout passe par la compréhension"
+    theme: agents-de-codage
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-09
+    resume: >-
+      L'étude sur laquelle s'appuie l'article de 24 jours de web consacré à
+      la relecture de code : « Expectations, Outcomes, and Challenges of
+      Modern Code Review », d'Alberto Bacchelli (université de Lugano) et
+      Christian Bird (Microsoft Research), présentée en 2013 à ICSE, la
+      principale conférence de génie logiciel, et distinguée depuis par
+      l'Impact Paper Award de l'ACM SIGSOFT, qui récompense son influence.
+      Le lien mène au PDF que le premier auteur met en ligne. Étude
+      exploratoire, sans hypothèse posée d'avance, de la relecture
+      « moderne » : informelle, outillée et quotidienne, ici avec CodeFlow,
+      l'outil de Microsoft. Quatre sources
+      se recoupent : l'observation puis l'entretien de 17 développeurs de 16
+      équipes ; le classement manuel, par tri de cartes, de 570 commentaires
+      issus de 200 fils de discussion tirés au hasard ; deux questionnaires,
+      remplis par 165 managers sur 600 (28 %) et 873 développeurs sur 2 000
+      (44 %). Trouver des défauts reste la motivation principale : elle
+      vient en tête pour 44 % des managers comme des développeurs. Pourtant,
+      les commentaires les plus fréquents proposent d'améliorer le code (165,
+      soit 29 %) : meilleures pratiques, code inutile à retirer, lisibilité.
+      Les défauts n'arrivent qu'au quatrième rang des neuf catégories, avec
+      78 commentaires (14 %) : surtout de petites erreurs de logique (65),
+      bien plus rarement des problèmes de conception (6), de sécurité (5) ou
+      de gestion des exceptions (3). D'autres bénéfices ressortent :
+      transfert de connaissances, information de l'équipe, solutions
+      alternatives. Surtout, comprendre le changement et son contexte est la
+      clé de toute relecture, et son principal défi : la compréhension forme
+      la deuxième catégorie de commentaires, et 91 % des développeurs
+      interrogés disent mettre plus de temps à relire des fichiers qu'ils ne
+      connaissent pas. Or les outils de relecture n'affichaient alors qu'un
+      diff surligné, sans autre aide. Les auteurs invitaient déjà à
+      automatiser les vérifications de surface (conventions, fautes de
+      frappe, code mort) pour laisser les relecteurs chercher des défauts
+      plus profonds.
+    pourquoi: >-
+      Parce que l'article de 24 jours de web la résume en quelques lignes,
+      alors qu'elle mérite d'être lue en entier. Elle ne dit pas que relire
+      est inutile : elle dit que la relecture trouve moins de défauts qu'on
+      ne l'attend, surtout de petits, et qu'elle vaut ce que vaut la
+      compréhension du changement.
+      Pour le laboratoire, la leçon est double : chaque changement doit
+      arriver avec son intention écrite, et tout ce qui se vérifie
+      automatiquement doit l'être avant la relecture. Pour la lecture de
+      statisticienne, la part des commentaires mesure où va l'attention des
+      relecteurs, pas ce que la relecture rapporte : un seul défaut évité
+      peut peser plus que cent remarques de style. Les 570 commentaires sont
+      groupés en 200 fils, et ceux d'un même fil se ressemblent :
+      l'intervalle de Wilson de la part des défauts, de 11,1 à 16,7 %,
+      suppose des commentaires indépendants, il est donc un peu trop étroit ;
+      l'écart avec les 29 % d'améliorations resterait net même en
+      l'élargissant. Le classement est l'œuvre du premier auteur : les autres
+      chercheurs en ont validé les catégories, mais aucune mesure d'accord
+      entre codeurs n'est donnée. Les questionnaires sont restés sans réponse
+      pour 72 % des managers et 56 % des développeurs, et ceux qui ont
+      répondu sont peut-être les plus impliqués dans la relecture. La force
+      de l'étude est ailleurs : ses constats se recoupent d'une source à
+      l'autre, et les entretiens confirment l'écart entre attentes et
+      résultats. Reste sa portée : une entreprise, un outil, une étude
+      vieille de plus de dix ans, menée bien avant le code écrit par des
+      agents.
+    mots_cles: [relecture de code, revue de code, Microsoft, ICSE, étude empirique, tri de cartes, questionnaire, compréhension du code, transfert de connaissances, intervalle de Wilson]
