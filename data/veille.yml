@@ -954,3 +954,67 @@ liens:
       attribue à des corrections ; c'est aussi là que se cacheraient
       d'éventuels homonymes.
     mots_cles: [DuckDB, SQL, données ouvertes, Insee, Melodi, data.gouv.fr, API, CSV, Parquet, GeoJSON, encodage, dédoublonnage]
+
+  - url: https://www.24joursdeweb.fr/2026/pourquoi-vos-relectures-de-code-passent-a-cote-de-lessentiel
+    titre: "Relecture de code : bloquant, structurant, amélioration ou préférence, une grille pour ne plus rater l'essentiel"
+    theme: agents-de-codage
+    type: article
+    langue: fr
+    ajoute_le: 2026-12-09
+    resume: >-
+      Article de Hafsa El Maizi, développeuse et facilitatrice chez Shodo,
+      publié le 6 décembre 2026 dans le calendrier de l'avent 24 jours de
+      web et tiré d'une conférence donnée à Nantes Craft et à Codeurs en
+      Seine. Il part d'une scène vécue : sur l'une de ses demandes de fusion
+      (Merge Request), on lui réclame une ligne vide avant un return, et
+      personne ne relève, quelques lignes plus bas, une erreur de référence
+      nulle non gérée, qui ne tarde pas à se manifester. L'autrice s'appuie
+      sur une étude publiée en 2013 par Alberto Bacchelli et Christian Bird,
+      menée chez Microsoft : les relectures trouvent des bugs, mais servent
+      surtout à améliorer le code, à faire émerger d'autres solutions et à
+      transmettre des connaissances. Le vrai travail est de comprendre : qui
+      ne sait pas expliquer ce que fait le changement, et pourquoi, n'a pas
+      fini de relire. Avec l'IA, qui produit plus de code que les équipes
+      n'en suivent, la relecture devient souvent le seul moment où quelqu'un
+      prend le temps de le comprendre. Six dimensions disent de quoi parle
+      un commentaire (fonctionnalité, lisibilité, performance, gestion
+      d'erreurs, sécurité, tests), jamais à quel point il compte. D'où une
+      grille et une seule question : est-ce que ça doit bloquer la fusion ?
+      Un point bloquant se corrige avant de fusionner ; un point structurant
+      se discute, quitte à noter une dette technique ; une amélioration se
+      fait si elle est rapide, sinon elle part en ticket ; une préférence
+      laisse le dernier mot à qui a écrit le code. La catégorie dépend du
+      contexte, pas de la dimension : le nom d'une constante de sécurité peut
+      relever de la préférence, une fonction de quatre cents lignes sans
+      structure peut bloquer. Chaque commentaire annonce sa catégorie
+      d'emblée, à la manière des Conventional Comments, puis dit ce que l'on
+      voit, pourquoi cela gêne et ce que l'on propose. Trois cas servent
+      d'exercice ; le plus disputé, des mots de passe hachés en MD5 dans du
+      code que la demande ne modifie pas, est pour elle structurant : il
+      appelle un ticket prioritaire, pas un blocage. Pour commencer, adapter
+      la grille en équipe, l'écrire avec des exemples tirés de ses propres
+      demandes, et confier aux outils tout ce qui s'automatise : formatage,
+      nommage, ordre des imports.
+    pourquoi: >-
+      Parce que, quand un agent écrit le code, relire devient le cœur du
+      travail, et l'attention de qui relit, la ressource rare, comme le
+      disait déjà le manifeste No AI Slop. La grille dit où dépenser cette
+      attention. J'en retiens trois choses pour le laboratoire. Relire pour
+      comprendre l'intention d'un changement, comme le font les ingénieurs
+      d'Anthropic, plutôt que pour chasser les lignes vides. Confier aux
+      contrôles automatiques (formateur, tests, validation des données)
+      tout ce qui peut l'être, pour que la relecture humaine porte sur le
+      fond. Et demander la même discipline à un modèle qui relit : classer
+      chaque remarque avant de l'écrire, pour que les bloquants ne se
+      perdent pas parmi les préférences. Pour la lecture de statisticienne,
+      le constat sur les bugs ne repose que sur une étude, menée dans une
+      seule entreprise, bien avant le code écrit par des agents. La grille,
+      elle, n'est pas évaluée. Le cas MD5 divise la
+      salle : deux relecteurs peuvent donc classer différemment le même
+      commentaire, et une grille ne sert que si chacun l'applique de la même
+      façon. Cela se mesure avant de l'adopter : faire classer par deux
+      personnes une vingtaine de commentaires passés, calculer leur accord
+      avec un kappa de Cohen, pondéré puisque les catégories vont de la plus
+      à la moins grave, puis discuter chaque désaccord pour préciser les
+      exemples de la grille.
+    mots_cles: [relecture de code, revue de code, Merge Request, grille de lecture, Conventional Comments, dette technique, automatisation, accord entre relecteurs, kappa de Cohen]
