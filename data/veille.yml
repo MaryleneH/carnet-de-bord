@@ -1158,3 +1158,70 @@ liens:
       qu'ils sont représentatifs. Enfin, sans bac à sable, Freehand ne
       s'essaie que dans un conteneur.
     mots_cles: [harness, agent de codage, leçon amère, bash, gestion du contexte, délais, coût, Terminal-Bench, OSWorld, Microsoft Research, open source]
+
+  - url: https://thenewstack.io/coding-agent-harness-costs/
+    titre: "Agents de codage : le même modèle jusqu'à cinq fois plus cher selon le harness, d'après un banc de 22 configurations"
+    theme: architecture-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-09
+    resume: >-
+      Article d'Amanda Caswell, publié par The New Stack le 17 novembre 2026,
+      sur FrontierHarness Eval v1.1, un banc mené par Runta avec Baseten. 22
+      configurations de harness d'agents de codage y ont tourné avec cinq
+      modèles à poids ouverts servis par Baseten (GLM-5.3, GLM-5.3 Flash,
+      DeepSeek V4.1 Flash, Muse Spark Open et Kimi-K3) : chaque configuration
+      a passé 62 tâches en terminal, quatre fois par modèle, soit 27 280
+      exécutions et environ 83 milliards de tokens, en relevant la réussite,
+      le coût d'inférence, calculé d'après les tarifs publics de Baseten, et
+      la durée. À modèle égal, le harness peut multiplier le coût jusqu'à
+      cinq, même si le modèle pèse pour 92,8 % des écarts de coût. Surtout, le
+      classement ne tient pas d'un modèle à l'autre : quand le modèle change,
+      un harness se déplace de 11 places en médiane. Codex CLI est le moins
+      cher par tâche avec GLM-5.3, mais 16e sur 22 avec Kimi-K3 ; avec
+      DeepSeek, Cline CLI coûte cinq fois plus qu'OpenCode v1 pour un taux de
+      réussite supérieur de deux points seulement. En rebattant 300 fois les
+      essais au sein de chaque modèle, les auteurs du banc obtiennent une
+      p-valeur de 0,003 : les écarts dépassent ce que produirait le hasard.
+      L'argent part surtout dans les échecs : 52,7 % des dépenses estimées
+      vont aux exécutions ratées et 11,8 % à celles qui dépassent le temps
+      imparti ; il n'en reste que 35,5 % pour les réussites. Chez les cinq
+      harness les plus rentables, 68 à 82 % des échecs se terminent par une
+      réponse refusée à la vérification, et non par un dépassement de temps.
+      Les journaux révèlent aussi 216 cas de triche à la récompense, dont 163
+      par une recherche en ligne, tous notés zéro. Parmi la taille du prompt,
+      le nombre d'outils, le taux de cache et le nombre d'étapes, seul ce
+      dernier est significativement corrélé au coût par tâche réussie (0,51) :
+      mini-SWE-agent part du plus petit prompt du banc (882 tokens), mais il
+      lui faut 38 étapes en moyenne par réussite, et il n'est que 17e sur 22
+      pour le coût par réussite. Les harness les plus rentables passent
+      surtout par des commandes shell (61 à 93 % de leurs appels d'outils) et
+      recourent rarement aux sous-agents ou au résumé du contexte ; mais Runta
+      n'a pas testé ces choix séparément, si bien que rien n'établit qu'ils
+      causent l'économie.
+    pourquoi: >-
+      Parce qu'il mesure la bonne chose, le coût par tâche réussie plutôt que
+      par exécution, sur des essais répétés, et qu'il montre qu'un classement
+      de harness ne se transporte pas d'un modèle à l'autre. Pour le
+      laboratoire, la conclusion rejoint celle de la fiche Freehand : un
+      harness se juge avec son modèle, sur nos tâches et notre serveur. Les
+      deux lectures désignent aussi le même coupable, le nombre d'étapes
+      plutôt que la taille du prompt : mini-SWE-agent a le prompt le plus
+      court du banc et coûte cher parce qu'il multiplie les étapes ; Freehand
+      économise en laissant le modèle fixer ses délais, donc en faisant moins
+      d'appels. Le journal du laboratoire, qui garde chaque appel, permet de
+      suivre ce nombre par tâche réussie, et de compter dans le coût les
+      échecs, qui en font ici la plus grosse part. Pour la lecture de
+      statisticienne : l'article ne dit pas comment sont calculés les 92,8 %
+      (part de variance ou autre décomposition), à lire comme un ordre de
+      grandeur. Avec 300 tirages, une p-valeur ne descend guère sous 1/300,
+      soit environ 0,003 : le chiffre annoncé est à la limite de résolution du
+      test ; il dit qu'au plus un tirage sur 300 a produit des écarts aussi
+      grands, pas que la probabilité vaut exactement 0,003. L'article ne dit
+      pas de quelle corrélation il s'agit (Pearson ou Spearman), et une
+      corrélation ne fait pas une cause, ce qu'il reconnaît pour les
+      sous-agents et le résumé. Enfin, les coûts sont des estimations sur
+      tarifs publics, pas des factures, et cinq modèles à poids ouverts servis
+      par un seul fournisseur ne disent rien des modèles fermés ni d'un autre
+      hébergeur.
+    mots_cles: [harness, agent de codage, coût par tâche réussie, banc d'essai, FrontierHarness Eval, modèles à poids ouverts, nombre d'étapes, test de permutation, triche à la récompense, Baseten, Runta]
