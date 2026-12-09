@@ -1225,3 +1225,69 @@ liens:
       par un seul fournisseur ne disent rien des modèles fermés ni d'un autre
       hébergeur.
     mots_cles: [harness, agent de codage, coût par tâche réussie, banc d'essai, FrontierHarness Eval, modèles à poids ouverts, nombre d'étapes, test de permutation, triche à la récompense, Baseten, Runta]
+
+  - url: https://weightspacelabs.ai/theta/
+    titre: "Theta : un « modèle de fondation » des réseaux de neurones, entraîné sur les poids de 50 000 modèles"
+    theme: interpretabilite
+    type: article
+    langue: en
+    ajoute_le: 2026-12-09
+    resume: >-
+      Billet technique de Weight Space Labs, jeune entreprise de Saint-Gall,
+      et de l'université de la ville (Boris Knyazev, Damian Borth et neuf
+      coauteurs), publié le 8 décembre 2026 avec les poids en accès libre,
+      sous licence MIT, et des exemples de code. Theta traite les poids d'un
+      réseau de neurones comme une donnée, au même titre que du texte ou des
+      images. Chaque matrice de poids est découpée ligne par ligne, donc
+      neurone par neurone, en tokens de 256 poids ; le nom et la forme de
+      chaque tenseur, lus par un encodeur de texte, indiquent de quelle
+      couche vient le token. Un autoencodeur variationnel à base de
+      transformeurs, de 3 milliards de paramètres, compresse chaque token en
+      128 nombres puis le décode. Il a appris sans étiquettes, sur 50 000
+      modèles ouverts choisis parmi plus de 3,2 millions sur Hugging Face,
+      soit 170 milliards de tokens, en neuf jours et demi sur huit GPU H100.
+      Trois usages sont testés. Ranger les modèles : le plus proche voisin
+      d'un modèle dans l'espace latent est du même domaine (texte, vision,
+      audio…) dans 94 % des cas. Reconstruire : un ResNet-50 d'ImageNet,
+      compressé d'un facteur 2, retrouve 60,4 % de précision, puis 67,4 % après
+      dix pas d'ajustement dans l'espace latent, contre 76,3 % pour
+      l'original. Entraîner : en déplaçant un petit réseau convolutif de
+      14 666 poids dans l'espace latent plutôt qu'en modifiant ses poids, on
+      atteint 66 % de précision sur CIFAR-10 en 2,8 fois moins de pas
+      qu'avec Adam, alors que Theta n'a jamais appris à optimiser. Les
+      auteurs l'opposent au Weight-Space Programming : un agent, Claude
+      Opus 5.5, chargé d'écrire lui-même les poids du même réseau, a
+      plafonné à 31,8 %, pour un calcul des centaines de fois plus coûteux
+      selon leur estimation.
+    pourquoi: >-
+      Parce qu'il prolonge le Weight-Space Programming, déjà dans ma veille,
+      par l'autre voie : au lieu de faire lire les poids en texte à un LLM,
+      un modèle dédié les apprend comme une donnée. C'est l'idée des
+      autoencodeurs d'images, appliquée aux réseaux eux-mêmes, et une bonne
+      leçon de tokenisation : tout se joue dans un découpage qui garde la
+      structure, ici le neurone. L'apport direct au laboratoire reste
+      faible, puisqu'il ne touche pas aux poids des modèles qu'il appelle.
+      Pour la lecture de statisticienne, chaque chiffre de tête demande sa
+      bonne référence. Les 94 % se comparent moins au hasard (40 %) qu'aux
+      poids bruts : leur simple moyenne trouve déjà le bon domaine dans
+      89,5 % des cas, car les variantes d'un même modèle de base se
+      ressemblent, et le test porte sur des modèles vus à l'entraînement. Le
+      « 2,8 fois moins de pas » s'obtient avec le plus petit Theta, une
+      contrainte de norme ajoutée pour ce seul réseau et un Adam laissé à son
+      taux publié : face à un Adam réglé, qui atteint la cible en 5 804 pas,
+      il tombe à environ 2, et un décodeur aléatoire, qui n'a rien appris,
+      fait déjà aussi bien que cet Adam réglé. Sur les deux autres tâches, le
+      facteur va de 0,97, un peu plus lent qu'Adam, à 1,2. Surtout, ce sont
+      des pas, pas du temps : un pas dans l'espace latent coûte 4 à 6 pas
+      d'Adam avec le plus petit Theta, environ 40 avec le plus gros, et
+      d'après les notes des auteurs, entraîner ce petit réseau par Theta
+      demande dix fois plus de calcul qu'Adam. Enfin, le ResNet-50 est un
+      exemple favorable :
+      reconstruit, le ViT-S d'ImageNet tombe de 79,4 % à 0,8 % de précision,
+      et ne remonte qu'à 30,6 % après ajustement ; ces mesures, comme la
+      comparaison avec l'agent, reposent sur un seul essai. Les auteurs ont
+      le mérite de publier ces tableaux, leurs modèles de test et la
+      référence des poids bruts ; quand ils écrivent que Theta pourrait
+      rendre l'entraînement « pratiquement obsolète », c'est une promesse,
+      pas un résultat.
+    mots_cles: [weight space learning, autoencodeur variationnel, tokenisation des poids, espace latent, optimisation latente, compression, plus proche voisin, Hugging Face, Weight Space Labs]
