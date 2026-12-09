@@ -1085,3 +1085,76 @@ liens:
       vieille de plus de dix ans, menée bien avant le code écrit par des
       agents.
     mots_cles: [relecture de code, revue de code, Microsoft, ICSE, étude empirique, tri de cartes, questionnaire, compréhension du code, transfert de connaissances, intervalle de Wilson]
+
+  - url: https://microsoft.github.io/FreeHand/
+    titre: "Freehand : un harness qui décide le moins possible à la place du modèle, et fait mieux pour moins cher avec les modèles de pointe"
+    theme: architecture-agents
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-09
+    resume: >-
+      Page de présentation de « Freehand: The Bitter Lesson Comes to Agent
+      Harnesses », une prépublication arXiv déposée le 1er décembre 2026 par
+      des chercheurs de Microsoft Research et des universités Jiaotong de
+      Xi'an, du Zhejiang et de Fudan ; le code est ouvert (licence MIT) et
+      encore en version alpha. La thèse reprend la « leçon amère » : le savoir
+      humain intégré d'avance aide au début, mais les méthodes générales
+      finissent par l'emporter. Les harness courants décident beaucoup à la
+      place du modèle, avant même qu'il voie la tâche : le prompt prescrit la
+      démarche, la panoplie d'outils et les délais d'attente fixent sa façon
+      d'agir, et un résumé déclenché à seuil fixe décide de ce qu'il garde en
+      mémoire. Ces réglages aident les modèles faibles mais brident les plus
+      forts : de béquille, le harness devient cage. Freehand tient en une
+      règle : donner au modèle un shell, sa propre mémoire et un compteur, et
+      le laisser décider du reste. Le prompt, d'environ 200 mots, décrit
+      seulement le fonctionnement de l'environnement d'exécution, sans
+      démarche imposée, sans règle de conduite, sans rappel en cours de route.
+      Un seul outil, bash : le modèle fixe le délai de chaque commande et
+      écrit les scripts dont la tâche a besoin. L'historique de la
+      conversation est un fichier qu'il peut modifier pour élaguer ce qui ne
+      sert plus, et après chaque tour, le compteur lui montre la taille du
+      contexte, les tokens (dont la part en cache), le coût et le temps
+      écoulé. Freehand se branche sur les modèles d'OpenAI ou d'Anthropic, ou
+      sur tout serveur qui parle l'API Chat Completions d'OpenAI. Sur cinq
+      domaines et trois familles de modèles de pointe, soit 11 réglages, il
+      bat chaque fois le harness de l'éditeur du modèle (Codex, Claude Code,
+      Gemini CLI) : 5,1 points de plus en moyenne, pour un coût inférieur de
+      49 % ; relancés côte à côte, les autres prennent de 17 à 62 % de temps
+      en plus. Il bat aussi OpenCode, Pi, le harness de DeepSeek et
+      mini-swe-agent, qui n'a que bash mais garde une démarche et des délais
+      fixes. Un cas montre d'où vient l'économie : sur une tâche de
+      Terminal-Bench 4, mini-swe-agent, dont le délai est figé à 30 secondes,
+      passe 334 de ses 403 appels à guetter la fin d'une commande et consomme
+      60,32 millions de tokens (70,77 dollars) ; Freehand attend jusqu'à 24
+      minutes en un seul appel et termine en 42 appels, avec 0,72 million de
+      tokens (2,28 dollars). Mais avec trois modèles moins puissants (GPT-6
+      Sol, Claude Sonnet 5.5, DeepSeek V4.1 Flash), l'ordre s'inverse : sur
+      Terminal-Bench 4, le harness de l'éditeur mène de 5,1 à 6,7 points,
+      quand Freehand mène de 2,5 à 7,6 points avec les modèles de pointe.
+      Freehand n'a ni bac à sable ni demande d'approbation : ses commandes ont
+      tous les droits de l'utilisateur, et le dépôt conseille un conteneur ou
+      une machine virtuelle pour du code dont on n'est pas sûr.
+    pourquoi: >-
+      Parce que c'est le pari inverse de la plupart des harness, et qu'il est
+      mesuré : moins le harness décide, mieux travaille un modèle de pointe.
+      Pour le laboratoire, la leçon tient surtout dans l'inversion : avec des
+      modèles moins puissants, dont un modèle à poids ouverts, les réglages
+      imposés reprennent l'avantage. Or le laboratoire travaille avec les
+      modèles à poids ouverts du SSP Cloud et de l'API Albert. Son cadre
+      (graphe LangGraph, schéma imposé par le serveur, contrôles du code,
+      validation humaine) reste donc justifié tant que notre banc, sur nos
+      tâches et notre serveur, ne montre pas qu'on peut l'alléger : un harness
+      ne se juge qu'avec son modèle. J'en retiens aussi deux idées à essayer :
+      le compteur, qui montre au modèle, à chaque tour, ce que coûte son
+      travail et ce qu'occupe son contexte ; et le délai choisi par le modèle,
+      puisqu'un délai figé peut coûter des centaines d'appels inutiles. Pour
+      la lecture de statisticienne : ce sont les mesures des auteurs, sur leur
+      propre harness, dans une prépublication. Les 5,1 points sont une moyenne
+      d'écarts pris sur des bancs différents, et les 11 réglages ne sont pas
+      équilibrés : cinq bancs pour deux modèles, Terminal-Bench 4 seul pour le
+      troisième. Sur Terminal-Bench 4, chaque écart est une moyenne de cinq
+      passages : un avantage de 2,5 points se lit avec sa dispersion, à
+      chercher dans l'article. Et les cas détaillés illustrent ; rien ne dit
+      qu'ils sont représentatifs. Enfin, sans bac à sable, Freehand ne
+      s'essaie que dans un conteneur.
+    mots_cles: [harness, agent de codage, leçon amère, bash, gestion du contexte, délais, coût, Terminal-Bench, OSWorld, Microsoft Research, open source]
