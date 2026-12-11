@@ -1293,90 +1293,60 @@ liens:
     mots_cles: [weight space learning, autoencodeur variationnel, tokenisation des poids, espace latent, optimisation latente, compression, plus proche voisin, Hugging Face, Weight Space Labs]
 
   - url: https://arxiv.org/abs/2612.10226v1
-    titre: "OntologyBench : une ontologie vérifiée aide les agents de données, pas encore celle qu'ils construisent eux-mêmes"
+    titre: "OntologyBench : décrire les données aide un agent, à condition que la description soit vérifiée"
     theme: evaluation
     type: article scientifique
     langue: en
     ajoute_le: 2026-12-11
     resume: >-
-      Article de 29 pages déposé sur arXiv le 7 décembre 2026 par seize
-      chercheurs de l'université des sciences et technologies de Hong Kong
-      (HKUST) et de l'université baptiste de Hong Kong, avec son code et ses
-      données. Il mesure comment des agents construisent, utilisent et
-      corrigent une « ontologie » : la description structurée qui rend des
-      fichiers bruts interrogeables. Elle compte trois couches, au format
-      ouvert Apache Ossie. La couche sémantique dit comment lire chaque
-      fichier, quelle clé identifie une ligne, par quelles colonnes joindre
-      les tables et comment calculer les indicateurs ; elle donne pour
-      chaque colonne son unité, le sens de ses codes et les valeurs qui
-      signalent une donnée manquante. La couche de correspondance rattache
-      chaque colonne à un concept métier ; la couche ontologique décrit ces
-      concepts, leurs relations, leurs hiérarchies et des contraintes
-      vérifiables. Le banc réunit 109 lots de données, soit 2 748 fichiers
-      bruts tirés de quatre bancs publics, des tableaux de bord d'entreprise
-      aux lacs de données scientifiques et publics, privés de leurs schémas
-      d'origine. La référence part d'un premier jet de Claude Code, relu par
-      des annotateurs sur ses points à risque et contrôlé par 22 368
-      vérifications exécutées sur les fichiers. Elle retrouve les 311
-      réponses attendues, elles-mêmes auditées : parmi les 258 questions que
-      le premier jet ne retrouvait pas, 124 avaient une réponse de référence
-      défectueuse dans le banc d'origine. Trois épreuves. Construire, à
-      partir des seuls fichiers : sur 1 308 constructions, les agents de
-      codage généralistes (Codex, Claude Code) battent les outils dédiés,
-      parce qu'ils écrivent du code pour lire les fichiers et vérifier leurs
-      hypothèses ; le meilleur score plafonne pourtant à 0,59 sur 1, et à
-      0,27 sur les lacs de fichiers hétérogènes. Utiliser : avec la
-      référence, les cinq agents testés gagnent de 8,2 à 13,2 points
-      d'exactitude sur 311 questions, tous significativement ; avec leur
-      propre ontologie, l'écart va de −2,4 à +3,0 points, sans aucun gain
-      significatif. Corriger, à partir des échecs sur des questions
-      d'entraînement : l'exactitude y passe en moyenne de 82,2 à 88,7 %,
-      près des 90,5 % de la référence, mais ne bouge pas sur les questions
-      tenues à l'écart.
+      Article de chercheurs de deux universités de Hong Kong (HKUST et
+      université baptiste), déposé sur arXiv le 7 décembre 2026 avec son
+      code et ses données. Sa question : un agent chargé d'interroger des
+      fichiers bruts répond-il mieux si on lui décrit les données ? Cette
+      description, appelée « ontologie », dit comment lire chaque fichier,
+      quelle clé identifie une ligne, comment joindre les tables, ce que
+      signifient codes et unités, quelles valeurs marquent une donnée
+      manquante, et à quel concept métier renvoie chaque colonne. Le banc
+      réunit 109 lots de données, repris de quatre jeux de test publics et
+      privés de leurs schémas d'origine, ainsi que 311 questions. Trois
+      épreuves. Construire : les agents de codage généralistes (Codex,
+      Claude Code) font mieux que les outils dédiés, parce qu'ils écrivent
+      du code pour vérifier chaque hypothèse sur les fichiers, mais le
+      meilleur plafonne à 0,59 sur 1. Utiliser : une ontologie de référence,
+      rédigée par Claude Code puis relue par des humains et vérifiée sur les
+      fichiers, fait gagner de 8,2 à 13,2 points d'exactitude aux cinq
+      agents testés ; celle que chaque agent a construite lui-même n'apporte
+      aucun gain significatif, de −2,4 à +3,0 points. Corriger : reprendre
+      l'ontologie à partir des erreurs fait gagner en moyenne 6,5 points sur
+      les questions qui ont servi à la corriger, et rien sur des questions
+      nouvelles.
     pourquoi: >-
-      Parce que c'est, en grand, la question de l'assistant du laboratoire :
-      un agent qui interroge des fichiers publics a-t-il besoin qu'on lui
-      décrive les données, et peut-il écrire cette description lui-même ?
-      L'article donne raison au principe « vérifier l'étalon avant de
-      mesurer ». La description contrôlée contre les fichiers aide chaque
-      agent, pour un faible surcoût de calcul. Celle qu'il bâtit seul fait
-      doublon avec l'exploration qu'il mène de toute façon avant de
-      répondre, et peut l'égarer : sur les 185 tentatives où la référence
-      réussit et sa propre ontologie échoue, plus d'un tiers portent sur des
-      questions qu'il réussissait sans aucune ontologie. Une définition trop
-      large des États américains lui fait ainsi compter Porto Rico : un
-      libellé qui omet son champ. Et la référence qui fonctionne suit la
-      règle « le code garantit les chiffres, l'humain le sens » : un premier
-      jet d'IA, contrôlé par le code sur les clés et les jointures, arbitré
-      par des humains sur les unités, les codes et les jointures douteuses.
-      L'article dit aussi où porter l'effort : lire juste chaque fichier,
-      trouver la bonne clé et des jointures exactes compte bien plus qu'une
-      hiérarchie de concepts soignée ; tant que moins de 80 % des jointures
-      déclarées sont justes, l'ontologie fait perdre des points aux
-      meilleurs agents. Pour des données publiques, une partie de cette
-      couche existe déjà : la documentation du producteur, avec ses
-      nomenclatures, ses codes et son champ. Elle compte, car les deux tiers
-      du retard viennent d'un savoir que seule la référence apporte, comme
-      une formule de coût ou une règle de nettoyage. Pour la lecture de
-      statisticienne, quatre remarques. La référence est un plafond, pas un
-      concurrent : écrite avec les schémas d'origine et les questions sous
-      les yeux, puis revue jusqu'à retrouver les 311 réponses, elle mesure
-      ce qu'apporte une description parfaite, vérifiée sur les questions
-      mêmes de l'épreuve, pas ce qu'on peut tirer des seuls fichiers.
-      Ensuite, « non significatif » ne veut pas dire « nul ». Les tests sont
-      les bons, appariés sur les mêmes questions (permutations et McNemar
-      exact, comme au banc du laboratoire), mais chaque configuration n'a
-      tenté chaque question qu'une fois (31 × 311 = 9 641 tentatives) ; en
-      relançant les mêmes agents, les auteurs mesurent un bruit de ±4,4
-      points à 95 % sur 193 questions. Le +3,0 du meilleur cas (p = 0,15) ne
-      s'en distingue pas, et faute d'intervalle de confiance, on ignore
-      quels effets restent plausibles. Puis le seuil de 80 % vient d'un
-      regroupement des tentatives selon la qualité de l'ontologie : c'est
-      une corrélation, et les lots aux jointures ratées sont peut-être aussi
-      les plus durs. Enfin, Claude a écrit le premier jet de la référence :
-      à la construction, l'avance de Claude Code sur Codex passe de 0,048
-      sur les autres lots à 0,042 sur les 40 lots dont les relecteurs ont
-      modifié la structure, dans le sens qu'aurait un biais, mais trop peu
-      pour changer le classement. Les auteurs ont le mérite de publier ces
-      contrôles, leurs errata et leurs données.
-    mots_cles: [ontologie, couche sémantique, métadonnées, lac de données, agents de données, jointures, banc d'essai, transfert négatif, généralisation, test de permutation, McNemar, Apache Ossie, HKUST]
+      Parce qu'il tranche une question de conception de l'assistant du
+      laboratoire : faut-il laisser l'agent décrire lui-même les données
+      publiques qu'il interroge ? Pour l'instant, non. Une description
+      fausse peut faire pire que pas de description : sur les 185 cas où
+      l'ontologie de référence réussit et celle de l'agent échoue, plus d'un
+      tiers sont des questions que l'agent réussissait sans aucune
+      ontologie. Une définition trop large des « États » américains lui fait
+      par exemple compter Porto Rico : une erreur de champ, classique en
+      statistique publique. D'après l'article, ce qui compte, ce sont les
+      fondations : lire correctement chaque fichier, trouver la bonne clé,
+      joindre juste. Une belle hiérarchie de concepts ne rattrape pas des
+      jointures fausses. Pour des données publiques, cette description
+      vérifiée existe souvent déjà : c'est la documentation du producteur,
+      avec son dictionnaire des variables, ses nomenclatures et son champ.
+      C'est elle que l'assistant devra lire, plutôt que de deviner. Pour la
+      lecture de statisticienne, le résultat positif est solide, le résultat
+      négatif l'est moins. Les gains de l'ontologie de référence dépassent
+      largement le bruit (p < 0,001 pour chaque agent), mais cette référence
+      est un plafond : elle a été écrite avec les schémas d'origine et les
+      questions sous les yeux. À l'inverse, « aucun gain significatif » ne
+      veut pas dire « aucun gain » : chaque agent n'a tenté chaque question
+      qu'une fois par condition, et en relançant les mêmes agents, les
+      auteurs mesurent une marge de bruit de ±4,4 points à 95 %, sur 193
+      questions. Sans intervalle de confiance, un effet de quelques points,
+      dans un sens ou dans l'autre, reste possible. Dernière leçon : en
+      relisant les questions que le brouillon de Claude Code ne retrouvait
+      pas, l'équipe a trouvé 124 réponses attendues défectueuses sur 258
+      dans les jeux d'origine. Avant d'accuser l'agent, on vérifie l'étalon.
+    mots_cles: [ontologie, couche sémantique, documentation des données, agents de données, jointures, champ, transfert négatif, significativité, banc d'essai, Claude Code, Codex, HKUST]
