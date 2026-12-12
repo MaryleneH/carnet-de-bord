@@ -1350,3 +1350,62 @@ liens:
       pas, l'équipe a trouvé 124 réponses attendues défectueuses sur 258
       dans les jeux d'origine. Avant d'accuser l'agent, on vérifie l'étalon.
     mots_cles: [ontologie, couche sémantique, documentation des données, agents de données, jointures, champ, transfert négatif, significativité, banc d'essai, Claude Code, Codex, HKUST]
+
+  - url: https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+    titre: "Anatomie d'un harness d'agent : chaque brique compense une limite du modèle"
+    theme: architecture-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-12
+    resume: >-
+      Billet de Vivek Trivedy, publié sur le blog de LangChain le 10 mars
+      2026. Sa définition : un agent, c'est un modèle plus un harness, et le
+      harness, c'est tout ce qui n'est pas le modèle, des consignes système
+      aux « hooks » qui exécutent du code déterministe. Sa méthode : partir
+      d'un comportement voulu que le modèle seul n'a pas, et en déduire la
+      brique qui le produit. Le système de fichiers garde l'état d'une
+      session à l'autre, et git son historique. Bash évite de prévoir un
+      outil par action : le modèle écrit les siens. Le bac à sable isole ce
+      code et donne de quoi vérifier le travail : tests, journaux, captures
+      d'écran. Des fichiers de mémoire comme AGENTS.md et la recherche web
+      apportent ce que les poids ignorent. Contre la baisse de qualité quand
+      le contexte se remplit (« context rot »), le harness résume
+      l'historique, ne garde que le début et la fin des longues sorties
+      d'outils, rangées en entier dans un fichier, et ne charge d'une skill
+      que sa description tant qu'elle ne sert pas. Pour les tâches longues,
+      la « boucle Ralph » intercepte l'arrêt du modèle et relance la
+      consigne dans un contexte neuf, l'état étant relu dans les fichiers.
+      Enfin, les modèles sont désormais post-entraînés avec leur harness, au
+      risque de s'y suradapter. Le meilleur harness n'est pourtant pas
+      forcément celui de l'entraînement : selon l'auteur, Claude Opus 4.6
+      obtient bien moins dans Claude Code que dans d'autres harness sur
+      Terminal-Bench 2.0, et l'agent de LangChain est passé du top 30 au top
+      5 de ce banc en ne changeant que son harness.
+    pourquoi: >-
+      Parce qu'il décrit la démarche du laboratoire : chaque brique ajoutée
+      autour du modèle doit compenser une de ses limites. Presque tout
+      l'assistant est du harness au sens du billet : le graphe LangGraph
+      (une bibliothèque de LangChain), la sauvegarde de chaque étape, le
+      journal des appels, la fiche de faits contre laquelle le code contrôle
+      chaque chiffre, et la pause où l'humain décide de publier. Avec une
+      différence : l'auteur part des limites générales des modèles ; le
+      laboratoire mesure d'abord celles de ses modèles, sur ses tâches, et
+      ne complique le harness que sur preuve. La boucle Ralph, qui relance
+      l'agent depuis l'état sauvegardé, rappelle aussi une règle du
+      laboratoire : une étape refaite ne doit pas refaire son effet. Enfin,
+      le billet donne la réciproque de la conclusion des fiches sur Freehand
+      et sur le coût des harness : un harness se juge avec son modèle, mais
+      un modèle se juge aussi avec son harness, d'autant qu'il est désormais
+      post-entraîné avec lui. Pour la lecture de statisticienne, c'est
+      l'idée à garder : un score de banc mesure un couple modèle-harness.
+      Comparer deux modèles chacun dans son harness, c'est confondre l'effet
+      du modèle et celui du harness : pour les départager, il faut les faire
+      tourner dans le même harness, idéalement le nôtre, sur nos tâches. Les
+      preuves du billet, elles, restent minces. Il ne donne aucun score :
+      l'écart d'Opus 4.6 n'est pas chiffré, et le passage du top 30 au top 5
+      est un rang, annoncé par l'éditeur du harness, sans nombre d'essais ni
+      intervalle. Or un rang ne mesure pas un écart : sur un classement
+      serré, quelques points peuvent faire gagner des dizaines de places.
+      Quant à la suradaptation, elle repose sur un seul exemple. Ce sont des
+      hypothèses à tester, pas des résultats.
+    mots_cles: [harness, ingénierie du harness, système de fichiers, bac à sable, bash, AGENTS.md, context rot, skills, boucle Ralph, post-entraînement, suradaptation, Terminal-Bench, LangChain]
