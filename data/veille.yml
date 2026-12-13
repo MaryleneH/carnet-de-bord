@@ -1409,3 +1409,65 @@ liens:
       Quant à la suradaptation, elle repose sur un seul exemple. Ce sont des
       hypothèses à tester, pas des résultats.
     mots_cles: [harness, ingénierie du harness, système de fichiers, bac à sable, bash, AGENTS.md, context rot, skills, boucle Ralph, post-entraînement, suradaptation, Terminal-Bench, LangChain]
+
+  - url: https://arxiv.org/abs/2610.22242v1
+    titre: "SurvICL : un modèle de fondation qui apprend à corriger la censure sur des données simulées, et devance le modèle de Cox"
+    theme: methodes-statistiques
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-13
+    resume: >-
+      Prépublication arXiv du 15 octobre 2026, d'une équipe de l'Inria de
+      Saclay, de l'EPFL et de Probabl, dont Gaël Varoquaux. L'analyse de
+      survie prédit quand survient un événement (décès, départ d'un client,
+      panne) à partir de données censurées : un patient sorti vivant d'une
+      étude au bout de trois ans dit seulement qu'il a survécu plus de trois
+      ans. Les modèles de fondation tabulaires (TabPFN, TabICL),
+      pré-entraînés sur des jeux simulés, prédisent « en contexte » : on
+      leur montre les données d'apprentissage, sans rien réentraîner. Ils
+      battent déjà les arbres boostés en classification et en régression ;
+      en survie, aucun ne battait encore le modèle de Cox, vieux d'un
+      demi-siècle. SurvICL reprend l'architecture de TabICLv2 et confie la
+      censure au simulateur : pendant le pré-entraînement, il voit des
+      données censurées, mais il est noté sur les vrais temps d'événement,
+      que le simulateur connaît. Il apprend ainsi à corriger la censure
+      lui-même, et une simple régression quantile suffit, sans vraisemblance
+      censurée ni pondération. Les temps simulés suivent un modèle à cotes
+      proportionnelles, où l'effet des variables peut s'effacer avec le
+      temps, ce que le modèle de Cox exclut. Sur 63 jeux réels tenus à
+      l'écart de toute décision de conception, face à 20 méthodes, SurvICL
+      gagne 82,9 % de ses comparaisons deux à deux en score de Brier
+      intégré, contre 71,3 % pour le modèle de Cox, deuxième, et l'écart est
+      significatif. Sur les petits jeux (moins de 1 000 lignes), il passe
+      devant Cox, sans écart significatif ; sur les grands, les arbres
+      boostés restent devant.
+    pourquoi: >-
+      Parce qu'il traite un problème central du statisticien, la censure,
+      avec une idée simple : la confier au simulateur plutôt qu'à la
+      fonction de perte. Pour le laboratoire, la leçon est aussi de méthode.
+      Toutes les décisions de conception (simulateur, cible, version
+      retenue) ont été prises sur 40 jeux de développement, et les résultats
+      viennent de 63 autres, jamais vus : c'est l'esprit de la règle
+      « écrire avant de mesurer », les choix sont figés avant de voir les
+      résultats qui les jugent. Et le deuxième du classement, le modèle de
+      Cox, avec peu de paramètres, rappelle une autre règle : commencer
+      simple, et ne compliquer que si la mesure le justifie. Pour la lecture
+      de statisticienne, l'idée à garder est que les hypothèses n'ont pas
+      disparu : elles ont déménagé dans le simulateur. SurvICL apprend à
+      corriger la censure telle que le simulateur la produit : un arrêt de
+      l'étude, ou un temps tiré indépendamment de l'événement, une fois les
+      variables connues. C'est l'hypothèse classique de censure non
+      informative : si des patients quittent l'étude parce que leur état
+      s'aggrave, ni Cox ni SurvICL ne corrigent le biais. Mais chez Cox,
+      l'hypothèse des risques proportionnels est écrite et se teste ; ici,
+      les hypothèses sont celles du simulateur, implicites, et plus
+      difficiles à vérifier sur un jeu donné. Ensuite, sur les petits jeux,
+      sept sur dix, le cas de la plupart des cohortes cliniques, l'avance
+      sur Cox n'est pas significative, les auteurs le disent : SurvICL y
+      fait jeu égal, sans réglage, ce qui est déjà beaucoup. Et il prédit
+      des courbes de survie, sans estimer d'effet : pour dire de combien une
+      variable change le risque, avec un intervalle de confiance, le modèle
+      de Cox reste l'outil. Enfin, c'est une prépublication, et le code et
+      les poids sont promis « dans quelques semaines » : rien ne se rejoue
+      encore.
+    mots_cles: [analyse de survie, censure, modèle de Cox, modèles de fondation tabulaires, apprentissage en contexte, TabICL, données simulées, régression quantile, cotes proportionnelles, score de Brier, Inria]
