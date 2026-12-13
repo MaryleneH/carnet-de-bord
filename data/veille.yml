@@ -1471,3 +1471,65 @@ liens:
       les poids sont promis « dans quelques semaines » : rien ne se rejoue
       encore.
     mots_cles: [analyse de survie, censure, modèle de Cox, modèles de fondation tabulaires, apprentissage en contexte, TabICL, données simulées, régression quantile, cotes proportionnelles, score de Brier, Inria]
+
+  - url: https://github.com/realhacker/jeveval
+    titre: "Évaluer Jev : cinq dépôts GitHub pour vérifier les probabilités du modèle de décision de TypeSafe"
+    theme: evaluation
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-13
+    resume: |-
+      Cinq dépôts GitHub pour évaluer Jev, le modèle de décision de
+      TypeSafe, qui rend une probabilité pour chaque option déclarée
+      d'avance au lieu de rédiger du texte.
+
+      - [realhacker/jeveval](https://github.com/realhacker/jeveval) : un
+        banc d'essai en Python qui pose à Jev et à des modèles compatibles
+        avec l'API d'OpenAI les mêmes questions fermées de raisonnement
+        (FOLIO, ProofWriter, CLadder…), et mesure exactitude, calibration
+        (ECE sur dix classes, score de Brier), latences, tokens et coût. Les
+        modèles de référence y répondent sans raisonner et déclarent
+        eux-mêmes leurs probabilités. Ni résultats publiés, ni licence.
+      - [willkelly/jev-evaluation](https://github.com/willkelly/jev-evaluation) :
+        une contre-expertise indépendante, sous licence MIT. Neuf
+        expériences et vingt-huit prédictions écrites avant la première
+        requête, 123 805 requêtes, un rapport, un guide d'usage en treize
+        règles et les journaux bruts ; douze prédictions sur vingt-cinq
+        testables ont tenu.
+      - [CMaintz/jev-eval](https://github.com/CMaintz/jev-eval) : un outil,
+        sous licence MIT, qui mesure Jev sur ses propres données étiquetées
+        et recommande le seuil de confiance au-delà duquel décider sans
+        humain, avec un tableau risque-couverture et un contrôle de dérive.
+      - [vinilana/jev-eval-agent](https://github.com/vinilana/jev-eval-agent) :
+        un agent doté de cent outils simulés, où Jev choisit l'outil à la
+        place du modèle de langue ; six tâches, sept modèles, des résultats
+        versionnés, sans licence.
+      - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) : des modèles
+        de décision ouverts, de même API que Jev, construits sur Qwen3.5 et
+        Qwen3.8 et sous licence Apache 2.0, déjà présentés dans la
+        collection [Modèles de décision](/depots/modeles-de-decision.qmd).
+    pourquoi: >-
+      Parce que Jev promet des probabilités calibrées, et que ces dépôts
+      montrent comment le vérifier. La contre-expertise de willkelly
+      applique presque toutes les règles du laboratoire : plan et paris
+      écrits avant la première mesure, vérité donnée par un solveur et
+      jamais par un modèle, requêtes en échec comptées et écartées, jamais
+      remplacées par 0,5, et un script qui vérifie que chaque chiffre du
+      rapport remonte à une mesure. Pour la lecture de statisticienne,
+      l'idée à garder est qu'une calibration ne vaut que là où elle a été
+      mesurée. Jev est bien calibré sur le tri de tickets de support, son
+      domaine (ECE de 0,075), et plus du tout ailleurs : sur des formules
+      logiques aléatoires, il répond toujours « satisfiable ». Une confiance
+      se mesure donc sur ses propres données, comme le fait l'outil de
+      CMaintz, avec deux précautions. Choisir un seuil sur les lignes qui
+      servent à le noter gonfle l'exactitude annoncée : l'outil choisit sur
+      un échantillon bootstrap et note sur les lignes que cet échantillon
+      n'a pas tirées. Et mélanger des cas faciles et difficiles gonfle la
+      séparation : dans le rapport de willkelly, l'AUROC de la confiance
+      vaut 0,878 toutes conditions confondues, 0,699 au sein d'une seule.
+      Enfin, d'après les résultats versionnés de l'agent de vinilana, le
+      coût estimé baisse avec Jev dans les 42 paires modèle-tâche, mais
+      l'agent finit 30 tâches sur 42 au lieu de 41 : un seul essai par
+      paire, et un mode qui réduit aussi le raisonnement du modèle, donc
+      deux effets mêlés.
+    mots_cles: [Jev, TypeSafe, modèle de décision, calibration, ECE, score de Brier, risque-couverture, seuil de confiance, bootstrap, préenregistrement, routage d'outils, Kev]
