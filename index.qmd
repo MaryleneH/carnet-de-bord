@@ -11,6 +11,6 @@ source("R/pages.R", encoding = "UTF-8")
 cat(page_tableau_de_bord(
   charger(),
   titre = "Carnet de bord",
-  intro = "Ce carnet suit le **laboratoire** : un assistant d'étude statistique sourcée, construit en public sur le SSP Cloud et l'API Albert, avec des données publiques."
+  intro = "Dans ce **laboratoire**, je construis un assistant d’étude statistique sourcée avec des données publiques. Je pars d’un EcoDef et des essais sur le SSP Cloud. Je veux pouvoir remonter d’une phrase ou d’un graphique au calcul, puis à la source, et laisser au chargé d’études la décision de publier."
 ))
 ```

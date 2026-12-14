@@ -121,6 +121,12 @@ Une étape relancée doit avoir le même effet qu'une seule exécution : c'est l
 
 [Chapitres 9 et 12 du cours de la séance 3](/cours/seance-03-cours.md#chapitre-9){.lien-cours}
 
+## Quand deux chiffres justes donnent une phrase fausse
+
+Dans l’atelier de **Harness Engineering**, je reprends une erreur du graphe. Le texte rapprochait deux faits dont les champs diffèrent. Comment le code peut-il voir cette relation ? Je propose de la lui faire lire avant la rédaction, sous forme d’identifiants. Le chargé d’études pourra ainsi examiner ensemble la phrase, la comparaison qu’elle suppose et les références qui la justifient.
+
+[Suivre la séance 3 bis](/cours/seance-03bis-cours.md){.lien-cours}
+
 ## Dans ce carnet
 
 Le carnet s'applique la même règle. Aucun nombre n'est écrit à la main dans ses pages : chacun est lu ou calculé dans les fichiers de données (`data/seances.yml`, `data/concepts.csv`, `data/mesures.yml`), et le tableau de bord indique de quel fichier il vient. Les résultats de séance gardent leur source dans le cours, et la validation refuse tout chiffre écrit hors du registre. Un contrôle local vérifie, avant chaque commit, qu'aucun terme confidentiel n'est publié.

@@ -42,6 +42,12 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 4. Ajouter le chapitre du cours, `cours/seance-NN-cours.md`, et la page `seances/seance-NN.qmd`. Le chapitre entre seul dans la barre latérale du cours.
 5. Renseigner `cours: /cours/seance-NN-cours.md` pour la séance dans `data/seances.yml` : elle passe à « rédigé » dans le plan du cours et dans « Où j'en suis ». Si ce champ manque, la validation échoue.
 
+### Ajouter un atelier bis
+
+Un atelier de cours peut prolonger une séance existante sans modifier les jalons, les heures ni le nombre de séances du plan. Voir `labo-03` dans `data/seances.yml`. Son bloc `bis` contient `titre`, `objectif`, `lien` (`/seances/seance-NNbis.qmd`) et `cours` (`/cours/seance-NNbis-cours.md`). La validation vérifie les deux fichiers et applique au texte les règles du registre. Le tableau de bord, la fiche de la séance et le plan affichent les liens.
+
+L’[atelier 3 bis](cours/seance-03bis-cours.md) se rejoue avec `python3 scripts/atelier_03bis.py`, sans serveur ni clé.
+
 ## Ajouter une notion
 
 Un cours de notion est un fichier Markdown déposé dans `notions/`. Son nom reprend le titre, en minuscules, sans accent, avec des tirets (`intervalle-de-wilson.md`) : il fait l'adresse de la page et sa place dans la liste. Son en-tête le décrit :

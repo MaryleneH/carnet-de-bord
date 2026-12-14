@@ -40,6 +40,7 @@ chiffre_hors_registre <- function(texte) {
 textes_libres <- function(s) {
   c(
     s$titre, s$sous_titre, s$objectif, unlist(s$livrables),
+    s$bis$titre, s$bis$objectif,
     vapply(s$commits, function(co) ou_sinon(co$message, ""), character(1)),
     unlist(s$a_cocher),
     unlist(lapply(s$points_en_attente, function(p) c(p$intitule, p$detail))),
@@ -130,6 +131,14 @@ valider_seances <- function(seances, mesures) {
     if (s$numero %in% numeros) arreter_regle(f, ou, "numéro de séance en double")
     numeros <- c(numeros, s$numero)
     if (!is.character(s$titre) || !nzchar(s$titre)) arreter_regle(f, ou, "titre manquant")
+    if (!is.null(s$bis)) {
+      champs <- c("titre", "objectif", "cours", "lien")
+      if (!is.list(s$bis) || is.null(s$cours) ||
+          !all(vapply(s$bis[champs], function(x) is.character(x) && length(x) == 1L &&
+                      !is.na(x) && nzchar(trimws(x)), logical(1)))) {
+        arreter_regle(f, ou, "complément bis incomplet ou sans chapitre principal")
+      }
+    }
     if (!is.null(s$date) && !est_date_valide(s$date)) arreter_regle(f, ou, "date invalide")
     if (s$statut == "fait" && (is.null(s$date) || is.null(s$duree))) {
       arreter_regle(f, ou, "une séance faite a une date et une durée")
@@ -185,6 +194,20 @@ valider_cours <- function(seances, dossier_cours) {
       arreter_regle(f, ou, sprintf("chapitre introuvable : %s", sub("^/", "", attendu)))
     }
     declares <- c(declares, basename(attendu))
+    # Un complément se range juste après son cours, sans numéroter une séance de plus.
+    if (!is.null(s$bis)) {
+      cours_bis <- sprintf("/cours/seance-%02dbis-cours.md", s$numero)
+      lien_bis <- sprintf("/seances/seance-%02dbis.qmd", s$numero)
+      if (!identical(s$bis$cours, cours_bis) || !identical(s$bis$lien, lien_bis)) {
+        arreter_regle(f, ou, "chemin du complément bis incorrect")
+      }
+      for (chemin in c(cours_bis, lien_bis)) {
+        if (!file.exists(file.path(dirname(dossier_cours), sub("^/", "", chemin)))) {
+          arreter_regle(f, ou, sprintf("complément bis introuvable : %s", chemin))
+        }
+      }
+      declares <- c(declares, basename(cours_bis))
+    }
   }
   # Tout fichier du dossier, sauf le plan, est un chapitre.
   chapitres <- setdiff(list.files(dossier_cours, "\\.(md|qmd)$"), c("index.qmd", "index.md"))

@@ -244,3 +244,30 @@ test_that("les règles des concepts restent appliquées", {
   d <- lire_tout(copier_fixture_valide())
   expect_identical(d$concepts$vu_le[[1]], "")
 })
+
+test_that("le complément bis vérifie les textes, le rattachement et les deux fichiers", {
+  d <- lire_tout(dossier_data)
+  s <- Find(function(s) !is.null(s$bis), d$seances)
+  expect_error({
+    x <- s
+    x$bis$objectif <- "Une mesure de 12 unités"
+    valider_seances(list(x), d$mesures)
+  }, "chiffre hors registre")
+  x <- s
+  x$bis$titre <- "Document interne"
+  expect_error(valider_seances(list(x), d$mesures), "Confidentialité")
+  x <- s
+  x$bis$lien <- NULL
+  expect_error(valider_seances(list(x), d$mesures), "complément bis incomplet")
+
+  dir <- copier_fixture_valide()
+  a <- lire_tout(dir)$seances[[1]]
+  a$bis <- s$bis
+  cours <- file.path(dirname(dir), "cours")
+  expect_error(valider_cours(list(a), cours), "chemin du complément bis incorrect")
+  a$bis$cours <- "/cours/seance-01bis-cours.md"
+  a$bis$lien <- "/seances/seance-01bis.qmd"
+  expect_error(valider_cours(list(a), cours), "complément bis introuvable")
+  file.create(file.path(cours, basename(a$bis$cours)))
+  expect_error(valider_cours(list(a), cours), "seance-01bis.qmd")
+})

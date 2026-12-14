@@ -314,6 +314,24 @@ titre_section <- function(titre, apart = NULL) {
   )
 }
 
+# Un atelier bis prolonge sa séance sans ajouter de marche, de durée ni de jalon.
+lien_bis <- function(s, cours = FALSE) {
+  if (is.null(s$bis)) return("")
+  cible <- if (cours) s$bis$cours else s$bis$lien
+  sprintf("[Séance %d bis — %s](%s)\n\n", s$numero, s$bis$titre, cible)
+}
+
+page_bis <- function(d, id) {
+  s <- seance(d, id)
+  b <- s$bis
+  paste0(
+    sprintf("[Séance %d bis · Atelier du laboratoire]{.carte-surtitre}\n\n", s$numero),
+    remplacer_references(b$objectif, d), "\n\n",
+    "::: {.boutons}\n\n[Suivre le cours](", b$cours, "){.bouton} ",
+    "[Relire le chapitre précédent](", s$cours, "){.bouton .bouton-second}\n\n:::\n\n"
+  )
+}
+
 # Avancement du cours, qui s'écrit séance après séance.
 avancement_cours <- function(d) {
   total <- length(seances_labo(d))
@@ -321,7 +339,8 @@ avancement_cours <- function(d) {
   n <- length(redigees)
   suivante <- Filter(function(s) is.null(s$cours), seances_labo(d))
   chapitres <- vapply(redigees, function(s) {
-    sprintf("[Séance %d : %s](%s)", as.integer(s$numero), s$titre, s$cours)
+    principal <- sprintf("[Séance %d : %s](%s)", as.integer(s$numero), s$titre, s$cours)
+    if (is.null(s$bis)) principal else paste0(principal, "\n  - ", trimws(lien_bis(s, cours = TRUE)))
   }, character(1))
   paste0(
     "::: {.carte .carte-cours}\n\n### Cours\n\n",
@@ -435,6 +454,7 @@ vue_ensemble <- function(d) {
     cartes_jalons(d),
     indicateurs(d),
     titre_section("Où j'en suis"),
+    lien_bis(derniere_seance(d)),
     "::: {.duo}\n\n", resume_derniere(d), resume_prochaine(d), ":::\n\n",
     "::: {.duo}\n\n", avancement_cours(d), bloc_points(d), ":::\n\n",
     competences_par_semaine(d),
@@ -453,6 +473,7 @@ etape_frise <- function(s, d) {
     "[", quand, "]{.frise-quand} ", badge(s$statut), "\n\n",
     "[", titre_lien(s), "]{.frise-titre}\n\n",
     if (length(livrables) > 0) paste0("[", paste(livrables, collapse = " · "), "]{.frise-livrables}\n\n") else "",
+    lien_bis(s),
     if (!is.null(s$jalon)) paste0("[Jalon ", s$jalon$id, " : ", s$jalon$critere, "]{.frise-jalon}\n\n") else "",
     ":::\n\n"
   )
@@ -514,6 +535,7 @@ onglet_journal <- function(d) {
       "Fait\n:   ", remplacer_references(ou_sinon(j$fait, "à compléter"), d), "\n\n",
       "Appris\n", definition_liste(appris), "\n\n",
       "Suite\n:   ", remplacer_references(ou_sinon(j$suite, "à compléter"), d), "\n\n",
+      lien_bis(s),
       ":::\n\n"
     )
   }, character(1))
@@ -596,7 +618,8 @@ corps_seance <- function(s, d, niveau = 3) {
     strrep("#", niveau), " ", titre_lien(s), "\n\n",
     "Statut\n:   ", badge(s$statut), "\n\n",
     "Durée\n:   ", duree_texte(s, d), "\n\n",
-    "Livrables\n", definition_liste(livrables_de(s, d)), "\n\n"
+    "Livrables\n", definition_liste(livrables_de(s, d)), "\n\n",
+    lien_bis(s)
   )
 }
 
@@ -672,7 +695,8 @@ page_seance <- function(d, id) {
     "## Résultats {#resultats}\n\n", resultats(d, s),
     "## Commits et points en attente {#cloture}\n\n", cloture(d, s),
     "## Livrable {#livrable}\n\n", liste_md(livrables_de(s, d)), "\n\n",
-    if (!is.null(s$cours)) sprintf("Le détail, chapitre par chapitre, est dans le [cours de la séance](%s).\n\n", s$cours) else ""
+    if (!is.null(s$cours)) sprintf("Le détail, chapitre par chapitre, est dans le [cours de la séance](%s).\n\n", s$cours) else "",
+    lien_bis(s)
   )
 }
 
@@ -692,7 +716,8 @@ plan_du_cours <- function(d) {
         "::: {.frise-etape .", CLASSES_ETAT[[etat]], " role=\"listitem\"}\n\n",
         "[Séance ", as.integer(s$numero), if (!is.null(s$date)) paste0(" · ", date_longue(s$date)) else "",
         "]{.frise-quand} ", badge(etat), "\n\n",
-        "[", titre, "]{.frise-titre}\n\n:::\n\n"
+        "[", titre, "]{.frise-titre}\n\n",
+        lien_bis(s, cours = TRUE), ":::\n\n"
       )
     }, character(1))
     paste0("## Semaine ", w, "\n\n::: {.frise role=\"list\"}\n\n", paste(etapes, collapse = ""), ":::\n\n")
@@ -700,7 +725,7 @@ plan_du_cours <- function(d) {
   paste0(
     "::: {.onglet-etroit}\n\n",
     "Chaque séance du laboratoire ajoute un chapitre à ce cours, rédigé à partir de son ",
-    "fichier de séance. Les séances à venir suivent le plan du laboratoire.\n\n",
+    "fichier de séance. Les ateliers bis prolongent leur chapitre sans changer le décompte.\n\n",
     "[", n, " ", pluriel(n, "séance rédigée", "séances rédigées"), " sur ", length(labo), "]{.niveaux-total}\n\n",
     pastilles(rep("plein", n), length(labo)), "\n\n",
     paste(blocs, collapse = ""),

@@ -215,6 +215,16 @@ seances:
       - "L'`ADR-003` : `docs/adr/0003-graphe-et-enveloppe.md`"
     lien: /seances/seance-03.qmd
     cours: /cours/seance-03-cours.md
+    # Complément de cours, sans durée ni progression attribuées au laboratoire.
+    bis:
+      titre: "Harness Engineering · Du chiffre à la phrase"
+      lien: /seances/seance-03bis.qmd
+      cours: /cours/seance-03bis-cours.md
+      objectif: >-
+        Comment une phrase peut-elle être fausse quand tous ses chiffres sont
+        justes ? Je reprends le cas de l'EcoDef n° 273, je dessine ce qui entoure
+        le modèle et je cherche où arrêter une comparaison trompeuse avant
+        de construire le registre de faits.
     # Journal de la séance, repris du cours (fil rouge et chapitre 14)
     journal:
       fait: >-

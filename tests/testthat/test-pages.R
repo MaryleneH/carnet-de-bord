@@ -165,3 +165,24 @@ test_that("les icônes du site existent, aux bonnes tailles", {
   expect_identical(taille_png(file.path(icones, "favicon-32.png")), c(32, 32))
   expect_identical(taille_png(file.path(icones, "apple-touch-icon.png")), c(180, 180))
 })
+
+test_that("l'atelier bis se lit après son chapitre sans déplacer les jalons", {
+  d <- charger(dossier_data)
+  s <- seance(d, "labo-03")
+  expect_match(page_bis(d, s$id), s$bis$cours, fixed = TRUE)
+  for (page in c(cartes_seances(d), page_seance(d, s$id), onglet_journal(d),
+                 onglet_laboratoire(d))) {
+    expect_match(page, s$bis$lien, fixed = TRUE)
+  }
+  expect_match(avancement_cours(d), "Séance 3 bis", fixed = TRUE)
+  plan <- plan_du_cours(d)
+  position <- function(x) as.integer(regexpr(x, plan, fixed = TRUE))
+  expect_gt(position(s$bis$cours), position(s$cours))
+  expect_lt(position(s$bis$cours), position(seance(d, "labo-04")$titre))
+
+  sans <- d
+  sans$seances <- lapply(d$seances, function(x) { x$bis <- NULL; x })
+  expect_identical(heures_faites(d), heures_faites(sans))
+  expect_identical(escalier(d), escalier(sans))
+  expect_identical(indicateurs(d), indicateurs(sans))
+})
