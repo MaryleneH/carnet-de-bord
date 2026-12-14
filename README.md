@@ -46,7 +46,7 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 
 Un atelier de cours peut prolonger une séance existante sans modifier les jalons, les heures ni le nombre de séances du plan. Voir `labo-03` dans `data/seances.yml`. Son bloc `bis` contient `titre`, `objectif`, `lien` (`/seances/seance-NNbis.qmd`) et `cours` (`/cours/seance-NNbis-cours.md`). La validation vérifie les deux fichiers et applique au texte les règles du registre. Le tableau de bord, la fiche de la séance et le plan affichent les liens.
 
-L’[atelier 3 bis](cours/seance-03bis-cours.md) se rejoue avec `python3 scripts/atelier_03bis.py`, sans serveur ni clé.
+L'[atelier 3 bis](cours/seance-03bis-cours.md) se rejoue avec `python3 scripts/atelier_03bis.py`, sans serveur ni clé.
 
 ## Ajouter une notion
 
