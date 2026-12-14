@@ -296,7 +296,7 @@ Pourquoi la première commande répond-elle « relation documentée » alors que
 
 ### Pièges et bonnes pratiques
 
-**Le test contiendrait-il la réponse ?** Oui, les relations admises sont inscrites à la main pour l'exercice. Nous prouvons que le programme applique un contrat donné. Si la table de référence est fausse, le programme peut approuver une erreur. La séance 4 devra rattacher ces relations aux définitions et au calcul.
+**Le test contiendrait-il la réponse ?** Oui, les relations admises sont inscrites à la main pour l'exercice. Nous prouvons que le programme applique un contrat donné. Si la table de référence est fausse, le programme peut approuver une erreur. Si le registre de la séance 4 accueille ces relations, il faudra les rattacher aux définitions et au calcul.
 
 **Où la phrase pourrait-elle redevenir fausse ?** Après le contrôle, si l'on autorise le modèle à réécrire librement la relation. Pour une part, un gabarit peut produire la proposition quantitative depuis le triplet vérifié. Toute retouche ultérieure doit repasser devant le contrôleur et la personne qui relit.
 
@@ -446,7 +446,7 @@ Que doit faire le système si le modèle tombe en panne entre les deux éditions
 
 - Un [dessin du système et de ses interfaces](https://github.com/MaryleneH/carnet-de-bord/blob/main/docs/atelier-03bis/ARCHITECTURE.md).
 - Un [programme autonome](https://github.com/MaryleneH/carnet-de-bord/blob/main/scripts/atelier_03bis.py) qui donne un verdict et le compare à une attente explicite.
-- Une [décision d'architecture en discussion](https://github.com/MaryleneH/carnet-de-bord/blob/main/docs/atelier-03bis/adr-relations.md), à éprouver au prochain atelier de calcul.
+- Une [décision d'architecture en discussion](https://github.com/MaryleneH/carnet-de-bord/blob/main/docs/atelier-03bis/adr-relations.md), à discuter avant la séance 4.
 
 Ces documents sont des supports du carnet. Ils ne modifient ni le graphe ni les décisions déjà prises dans le laboratoire.
 
@@ -460,9 +460,9 @@ Ces documents sont des supports du carnet. Ils ne modifient ni le graphe ni les 
 
 ### Le passage à la séance 4
 
-Je commencerai par une seule part. Je choisirai une petite table de données publiques ou fictives dont je peux refaire le calcul à la main. Le script produira les deux montants, la part et le lien entre eux. À partir de ces mêmes résultats, je demanderai une phrase à trous et une table de tracé. Je changerai ensuite un seul dénominateur.
+La séance 4 garde son plan. La fiche de faits, saisie à la main, devient un registre produit par du code. Le modèle cite des identifiants, le rendu écrit les valeurs au bon format et le nœud `verifier` devient le contrôleur.
 
-**Critère de fin proposé.** La relation correcte se rend avec les unités prévues. La relation modifiée est refusée avec un motif vérifiable. Le texte et la figure désignent la même version des résultats. Aucune reprise d'un ancien accord ne suffit à approuver la nouvelle version. Le jalon suivant reste la note d'une page.
+L'atelier lui laisse une question ouverte. Ce registre doit-il aussi porter les relations entre faits, à commencer par les parts étudiées ici, `F04`, `F10` et `F15` ? La [décision à discuter](#annexe-b) en pèse le coût. Les tests par mutation restent prévus à la séance 6, et le jalon suivant reste la note d'une page.
 
 ## Annexe A — Glossaire
 

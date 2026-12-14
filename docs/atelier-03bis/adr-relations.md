@@ -26,6 +26,6 @@ Le script vérifie des triplets saisis à la main. Il n'extrait aucune relation 
 
 ## Conséquences et réexamen
 
-Il faut construire et réviser la table de relations avec les définitions statistiques, puis lier chaque décision à une version. Lors de la séance 4, essayer sur un calcul indépendant, avec un cas admissible et une mutation de la base. Avant de généraliser, examiner sur de nouveaux exemples les faux refus et les erreurs qui passent jusqu'à l'épreuve. Si le modèle peut réintroduire une relation libre après contrôle, revoir le rendu.
+Il faut construire et réviser la table de relations avec les définitions statistiques, puis lier chaque décision à une version. Si la décision est retenue, la table rejoint le registre de faits prévu à la séance 4. Les mutations de la base relèvent des tests par mutation de la séance 6. Avant de généraliser, examiner sur de nouveaux exemples les faux refus et les erreurs qui passent jusqu'à l'épreuve. Si le modèle peut réintroduire une relation libre après contrôle, revoir le rendu.
 
 [Retour à la carte d'architecture](ARCHITECTURE.md)
