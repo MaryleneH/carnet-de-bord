@@ -123,7 +123,7 @@ Une étape relancée doit avoir le même effet qu'une seule exécution : c'est l
 
 ## Quand deux chiffres justes donnent une phrase fausse
 
-Dans l’atelier de **Harness Engineering**, je reprends une erreur du graphe. Le texte rapprochait deux faits dont les champs diffèrent. Comment le code peut-il voir cette relation ? Je propose de la lui faire lire avant la rédaction, sous forme d’identifiants. Le chargé d’études pourra ainsi examiner ensemble la phrase, la comparaison qu’elle suppose et les références qui la justifient.
+Dans l'atelier de **Harness Engineering**, je reprends une erreur du graphe. Le texte rapprochait deux faits dont les champs diffèrent. Comment le code peut-il voir cette relation ? Je propose de la lui faire lire avant la rédaction, sous forme d'identifiants. Le chargé d'études pourra ainsi examiner ensemble la phrase, la comparaison qu'elle suppose et les références qui la justifient.
 
 [Suivre la séance 3 bis](/cours/seance-03bis-cours.md){.lien-cours}
 

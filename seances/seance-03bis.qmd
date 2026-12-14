@@ -1,6 +1,6 @@
 ---
 title: "Harness Engineering · Du chiffre à la phrase"
-subtitle: "Atelier de conception autour d’un EcoDef"
+subtitle: "Atelier de conception autour d'un EcoDef"
 toc: true
 toc-depth: 2
 ---
@@ -15,16 +15,16 @@ cat(page_bis(d, s$id))
 
 ## Pourquoi cette pause ?
 
-J’ai commencé par mesurer le modèle, puis par lui faire rédiger un paragraphe. Mon projet va du calcul des indicateurs à la relecture d’une étude illustrée. Avant de coder le registre, je veux savoir ce que le modèle pourra proposer, ce que le programme devra refuser et ce que je devrai encore lire moi-même.
+J'ai commencé par mesurer le modèle, puis par lui faire rédiger un paragraphe. Mon projet va du calcul des indicateurs à la relecture d'une étude illustrée. Avant de coder le registre, je veux savoir ce que le modèle pourra proposer, ce que le programme devra refuser et ce que je devrai encore lire moi-même.
 
 ## À vous de jouer
 
 - Relisez [la phrase qui a passé les contrôles](`r paste0(s$cours, "#chapitre-12")`). Soulignez le mot qui transforme deux faits en une affirmation.
-- Dessinez le trajet d’une phrase entre le registre, la rédaction et la relecture. À quel endroit le programme dispose-t-il des renseignements nécessaires pour la contester ?
-- [Faites l’essai sans modèle](`r paste0(s$bis$cours, "#chapitre-4")`). Changez le dénominateur, puis seulement la version du registre. Prévoyez la réponse du programme avant chaque essai.
+- Dessinez le trajet d'une phrase entre le registre, la rédaction et la relecture. À quel endroit le programme dispose-t-il des renseignements nécessaires pour la contester ?
+- [Faites l'essai sans modèle](`r paste0(s$bis$cours, "#chapitre-4")`). Changez le dénominateur, puis seulement la version du registre. Prévoyez la réponse du programme avant chaque essai.
 
 ## Ce que je prépare pour la suite
 
-Le [schéma d’architecture](`r paste0(s$bis$cours, "#chapitre-5")`) distingue le graphe déjà construit et les étapes encore à développer. La [proposition de décision](`r paste0(s$bis$cours, "#annexe-b")`) précise ce qu’il faudra tester avec le futur registre.
+Le [schéma d'architecture](`r paste0(s$bis$cours, "#chapitre-5")`) distingue le graphe déjà construit et les étapes encore à développer. La [proposition de décision](`r paste0(s$bis$cours, "#annexe-b")`) précise ce qu'il faudra tester avec le futur registre.
 
 **Critère de fin.** Expliquer pourquoi le système peut refuser une relation entre deux faits tout en autorisant le rédacteur à les citer séparément. Montrer ensuite quel changement oblige à redemander une relecture.
