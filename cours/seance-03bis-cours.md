@@ -298,6 +298,8 @@ Pourquoi la première commande répond-elle « relation documentée » alors que
 
 **Où la phrase pourrait-elle redevenir fausse ?** Après le contrôle, si l'on autorise le modèle à réécrire librement la relation. Pour une part, un gabarit peut produire la proposition quantitative depuis le triplet vérifié. Toute retouche ultérieure doit repasser devant le contrôleur et la personne qui relit.
 
+**Le contrat voit-il toute l'erreur de Q2 ?** Non. La [séance 3](/cours/seance-03-cours.md#chapitre-12) l'avait noté : la phrase est fausse deux fois. Avant même la part, « Au sein de ce secteur » range `F11` dans l'industrie, alors qu'il couvre tous les secteurs. C'est une erreur de contexte sur un fait isolé, et aucun triplet ne la décrit. Pour la couvrir, le registre doit porter le champ de chaque fait, et le gabarit écrire lui-même « tous secteurs confondus ». De même, « soit une évolution de +24,0 % [F12] » affirme une autre relation, qui demandera sa propre opération.
+
 > **À retenir.** Le programme ne comprend pas une phrase libre. Il sait examiner une affirmation exprimée dans le petit langage que nous avons choisi. Une opération inconnue doit rester visible pour la personne qui relit.
 
 ### Pour vérifier que vous avez compris
@@ -448,6 +450,7 @@ Ces documents sont des supports du carnet. Ils ne modifient ni le graphe ni les 
 - [ ] Montrer ce que le journal conserve et ce que sauvegarde LangGraph.
 - [ ] Prédire le verdict pour une relation plausible mais non documentée.
 - [ ] Expliquer pourquoi le contrôle peut laisser passer deux phrases séparées tout en bloquant le rapprochement de Q2.
+- [ ] Montrer l'erreur de Q2 que le contrat `part(…)` ne voit pas.
 - [ ] Distinguer une validation de texte et un accord de diffusion.
 
 ### Le passage à la séance 4
