@@ -318,9 +318,6 @@ seances:
       - intitule: Budget de contexte
         detail: une campagne plus longue à la taille donnée par la règle, avant de relever le budget
         statut: en attente
-      - intitule: Accès à Albert
-        detail: relancer `sondes.capacites` et `sondes.limites` avec ses variables
-        statut: en attente
       - intitule: Données de l'EcoDef n° 273
         detail: chercher un fichier plus précis que les chiffres arrondis de la publication
         statut: en attente
