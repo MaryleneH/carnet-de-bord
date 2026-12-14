@@ -22,7 +22,7 @@ La mention d'une part seule suit un autre contrat. Elle exige le libellé et la 
 
 Dans le [script de l'atelier](../../scripts/atelier_03bis.py), le témoin `F09 / F03 → F10` doit arriver à la lecture. Remplacer `F03` par `F01` doit provoquer un refus pour mauvaise base. `F11 / F09 → F15` doit être bloqué car le numérateur de `F15` manque dans la fiche. Une nouvelle version du registre doit entraîner une nouvelle lecture.
 
-Le script vérifie des triplets saisis à la main. Il n'extrait aucune relation d'une phrase libre. Il ne garantit ni le calcul initial, ni la qualité d'une légende, ni l'identité du signataire.
+Le script vérifie des triplets saisis à la main. Il n'extrait aucune relation d'une phrase libre. Il ne garantit ni le calcul initial, ni la qualité d'une légende, ni l'identité de la personne qui donne son accord.
 
 ## Conséquences et réexamen
 

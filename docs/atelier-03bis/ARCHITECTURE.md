@@ -54,7 +54,7 @@ Les reprises sont bornées. Si le défaut concerne la méthode ou la source, on 
 | Relation | Opération, identifiants par rôle, justification, version du registre | Quelle base rend cette part interprétable ? |
 | Verdict | Entrée examinée, version du contrôleur, décision et motif | Peut-on rejouer le contrôle ? |
 | Épreuve | Texte, figures, tableaux, registre utilisé et empreinte du livrable | La figure et la phrase citent-elles la même série ? |
-| Accord | Identité habilitée, date, décision, empreintes et contrôles examinés | Cet accord concerne-t-il toujours cette épreuve ? |
+| Accord | Personne qui décide, date, décision, empreintes et contrôles examinés | Cet accord concerne-t-il toujours cette épreuve ? |
 
 **Exercice de lecture.** Pour `F10`, la proposition est `part(F09, F03, F10)`. La relation vient des définitions de la [fiche](https://maryleneh.github.io/carnet-de-bord/cours/seance-03-cours.html#annexe-a). Les montants affichés sont arrondis. Le fait de reconnaître la relation ne reconstitue pas le calcul d'origine.
 
@@ -63,6 +63,5 @@ Les reprises sont bornées. Si le défaut concerne la méthode ou la source, on 
 - **Modèle.** Conserver les contrats, reprendre le banc sur les questions de référence et examiner les nouvelles sorties.
 - **Source ou traitement.** Produire un nouveau registre, identifier les passages touchés et demander un nouvel accord sur l'épreuve.
 - **Charte.** Refaire le rendu, vérifier les légendes puis faire relire l'épreuve modifiée.
-- **Hébergement.** Isoler le calcul, la journalisation et la diffusion. Seul le service chargé de diffuser reçoit les droits correspondants.
 
 [Proposition de décision](adr-relations.md) · [Exercice Python](../../scripts/atelier_03bis.py)
