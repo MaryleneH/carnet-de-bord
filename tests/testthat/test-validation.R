@@ -246,8 +246,18 @@ test_that("les règles des concepts restent appliquées", {
 })
 
 test_that("le complément bis vérifie les textes, le rattachement et les deux fichiers", {
-  d <- lire_tout(dossier_data)
-  s <- Find(function(s) !is.null(s$bis), d$seances)
+  # La fixture, et non les vraies données : le test ne dépend pas d'un atelier existant.
+  dir <- copier_fixture_valide()
+  d <- lire_tout(dir)
+  s <- d$seances[[1]]
+  s$bis <- list(
+    titre = "Atelier du laboratoire",
+    objectif = "Prolonger la séance sans ajouter de chiffre écrit à la main.",
+    cours = "/cours/seance-01bis-cours.md",
+    lien = "/seances/seance-01bis.qmd"
+  )
+  # Témoin : un complément bien formé passe.
+  expect_no_error(valider_seances(list(s), d$mesures))
   expect_error({
     x <- s
     x$bis$objectif <- "Une mesure de 12 unités"
@@ -260,14 +270,15 @@ test_that("le complément bis vérifie les textes, le rattachement et les deux f
   x$bis$lien <- NULL
   expect_error(valider_seances(list(x), d$mesures), "complément bis incomplet")
 
-  dir <- copier_fixture_valide()
-  a <- lire_tout(dir)$seances[[1]]
-  a$bis <- s$bis
   cours <- file.path(dirname(dir), "cours")
+  a <- s
+  a$bis$cours <- "/cours/seance-03bis-cours.md"
   expect_error(valider_cours(list(a), cours), "chemin du complément bis incorrect")
-  a$bis$cours <- "/cours/seance-01bis-cours.md"
-  a$bis$lien <- "/seances/seance-01bis.qmd"
-  expect_error(valider_cours(list(a), cours), "complément bis introuvable")
-  file.create(file.path(cours, basename(a$bis$cours)))
-  expect_error(valider_cours(list(a), cours), "seance-01bis.qmd")
+  expect_error(valider_cours(list(s), cours), "complément bis introuvable")
+  file.create(file.path(cours, "seance-01bis-cours.md"))
+  expect_error(valider_cours(list(s), cours), "seance-01bis.qmd")
+  # Témoin : avec ses deux fichiers, le complément passe.
+  dir.create(file.path(dirname(dir), "seances"))
+  file.create(file.path(dirname(dir), "seances", "seance-01bis.qmd"))
+  expect_no_error(valider_cours(list(s), cours))
 })
