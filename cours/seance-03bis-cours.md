@@ -156,7 +156,7 @@ Dans le graphe existant, le modèle propose un texte. Le programme choisit la su
 
 **À lire.** [Schluntz et Zhang](#annexe-d) proposent de repérer qui choisit le chemin d'exécution. Le [cas de panne rejoué](/cours/seance-03-cours.md#chapitre-12) permet de situer les deux mémoires sur notre dessin.
 
-## Chapitre 3 — Lire cinq projets à partir d'une même question
+## Chapitre 3 — Lire quatre projets à partir d'une même question
 
 ### Ce que nous avons fait
 
@@ -170,15 +170,13 @@ Une bibliothèque peut rendre un service précis sans imposer l'organisation de 
 
 ### Comment ça marche
 
-**1. Onyxia Agent Bench.** Dans [`run_cell`](https://github.com/micedre/onyxia-agent-bench/blob/main/bench/runner.py#L203-L222), repérez `driver.run` puis `grade_run`. La première fonction fait produire une réponse. La seconde la note. Cherchez ensuite `aggregate`. Elle prend plusieurs observations. Dans mon cas, je voudrais pouvoir soumettre à un nouveau contrôleur les textes déjà conservés, puis comparer ses verdicts à ceux de la relecture.
+**1. OpenCode.** Dans la [présentation des agents](https://github.com/anomalyco/opencode/blob/dev/README.md#agents), comparez `plan` et `build`. Lequel peut modifier les fichiers par défaut ? Dans une étude, proposer une correction de script et l'appliquer au traitement de référence sont deux opérations à autoriser séparément.
 
-**2. OpenCode.** Dans la [présentation des agents](https://github.com/anomalyco/opencode/blob/dev/README.md#agents), comparez `plan` et `build`. Lequel peut modifier les fichiers par défaut ? Dans une étude, proposer une correction de script et l'appliquer au traitement de référence sont deux opérations à autoriser séparément.
+**2. Codex.** Les [instructions de projet](https://github.com/openai/codex/blob/main/docs/agents_md.md) et les [règles d'exécution et d'approbation](https://github.com/openai/codex/blob/main/docs/sandbox.md) répondent à deux questions différentes. Écrire « ne publie jamais » dans des instructions aide le modèle à se comporter. Retirer au processus de rédaction le droit d'écrire sur le serveur de diffusion rend la règle applicable même en cas d'erreur.
 
-**3. Codex.** Les [instructions de projet](https://github.com/openai/codex/blob/main/docs/agents_md.md) et les [règles d'exécution et d'approbation](https://github.com/openai/codex/blob/main/docs/sandbox.md) répondent à deux questions différentes. Écrire « ne publie jamais » dans des instructions aide le modèle à se comporter. Retirer au processus de rédaction le droit d'écrire sur le serveur de diffusion rend la règle applicable même en cas d'erreur.
+**3. LangGraph.** Cherchez [`interrupt`](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py#L976). Le nœud qui reprend après une interruption redémarre du début. Entourez sur votre dessin une opération qui aurait un effet en double si on la plaçait avant la pause. La mise en ligne en serait une.
 
-**4. LangGraph.** Cherchez [`interrupt`](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py#L976). Le nœud qui reprend après une interruption redémarre du début. Entourez sur votre dessin une opération qui aurait un effet en double si on la plaçait avant la pause. La mise en ligne en serait une.
-
-**5. targets.** Lisez les premières lignes de [`tar_make`](https://github.com/ropensci/targets/blob/main/R/tar_make.R). Pour produire un graphique, le problème est de savoir de quel tableau il dépend et si ce tableau a changé. L'outil R gère ce genre de dépendances. On peut conserver dans le graphe de rédaction les reprises et les décisions humaines, et confier à un pipeline de calcul la mise à jour des résultats.
+**4. targets.** Lisez les premières lignes de [`tar_make`](https://github.com/ropensci/targets/blob/main/R/tar_make.R). Pour produire un graphique, le problème est de savoir de quel tableau il dépend et si ce tableau a changé. L'outil R gère ce genre de dépendances. On peut conserver dans le graphe de rédaction les reprises et les décisions humaines, et confier à un pipeline de calcul la mise à jour des résultats.
 
 ### Ce que nous avons observé dans le carnet
 
@@ -350,15 +348,9 @@ Contrôle puis rendu     Figure et tableau
 
 Le dessin montre les objets produits. Le harness intervient sur chaque flèche. Par exemple, il choisit les faits que le modèle peut lire, refuse un triplet inconnu, mémorise le motif et présente la version corrigée à la relecture.
 
-#### Préparer un nouveau projet
-
-Je voudrais décrire une étude une fois. Le gabarit pourrait créer le dépôt de code, les dossiers R, les tests, le fichier qui fixe les versions des bibliothèques et la maquette de la note. Les données restent dans un espace autorisé. Le dépôt contient la façon de les retrouver et de les traiter, dans les limites de diffusion de ces renseignements.
-
-Un service sur Onyxia peut fournir l'environnement de travail. Un dépôt Git conserve le code. Un espace de stockage conserve les versions de données et les sorties qui lui sont destinées. Le site de diffusion reçoit seulement ce qui a été approuvé. Héberger l'environnement de calcul et héberger le document final sont deux décisions différentes.
-
 #### Peut-on faire écrire du code au modèle ?
 
-En développement, je peux lui demander une fonction R, lire la modification proposée, puis la tester sur un exemple dont je connais la réponse. En production, je veux pouvoir désigner la version revue de la fonction et les paramètres choisis. Le lancement suivant reprend cette version. C'est ainsi que la génération du projet peut coexister avec l'objectif de la séance 9, « Calculer sans laisser le modèle coder ».
+En développement, je peux lui demander une fonction R, lire la modification proposée, puis la tester sur un exemple dont je connais la réponse. En production, je veux pouvoir désigner la version revue de la fonction et les paramètres choisis. Le lancement suivant reprend cette version. C'est ainsi que l'aide du modèle en développement peut coexister avec l'objectif de la séance 9, « Calculer sans laisser le modèle coder ».
 
 #### Donner un contrat à chaque passage
 
@@ -366,13 +358,13 @@ En développement, je peux lui demander une fonction R, lire la modification pro
 | Passage | Ce qui circule | Ce qui arrête le passage |
 | --- | --- | --- |
 | Cadrage → calcul | Population, période, source, définition et règle d'arrondi approuvées | Une population reste ambiguë |
-| Calcul → registre | Identifiant, valeur, unité, champ, période, version de source et référence du calcul | Test de calcul en échec ou résultat non diffusable |
+| Calcul → registre | Identifiant, valeur, unité, champ, période, version de source et référence du calcul | Test de calcul en échec |
 | Registre → rédaction | Faits autorisés, définitions utiles et relations documentées | Fait sans source ou non autorisé pour cet usage |
 | Rédaction → rendu | Proposition structurée et identifiants | Relation absente ou unité incompatible |
 | Registre → figure | Table de tracé avec identifiants, séries, périodes et unités | Champ différent de celui de la légende |
 | Épreuve → diffusion | Fichier relu, empreinte, contrôles et décision explicite | Document modifié ou accord absent |
 
-L'empreinte est un résumé calculé à partir du contenu. Elle aide à détecter une modification. La décision signée ou consignée par la personne habilitée apporte une autre information, celle de l'autorisation.
+L'empreinte est un résumé calculé à partir du contenu. Elle aide à détecter une modification. L'accord consigné apporte une autre information : qui a décidé de publier cette version.
 
 ### Ce que nous avons observé
 
@@ -414,7 +406,7 @@ def orienter(proposition, version, accord=None):
     return "accord valable pour cet exemple"
 ```
 
-Pour une étude réelle, ce couple serait trop pauvre. Deux rédactions différentes peuvent exprimer la même relation, et une légende peut changer à texte inchangé. Je propose de conserver avec la décision l'empreinte du registre, celle du document effectivement relu, figures comprises, et la référence des contrôles. Il faudra aussi consigner qui a décidé, quand et avec quelle habilitation.
+Pour une étude réelle, ce couple serait trop pauvre. Deux rédactions différentes peuvent exprimer la même relation, et une légende peut changer à texte inchangé. Je propose de conserver avec la décision l'empreinte du registre, celle du document effectivement relu, figures comprises, et la référence des contrôles. Il faudra aussi consigner qui a décidé, et quand.
 
 ### Ce que nous avons observé
 
@@ -472,7 +464,7 @@ L'atelier lui laisse une question ouverte. Ce registre doit-il aussi porter les 
 
 **État.** Informations dont le programme a besoin pour continuer. Un état peut contenir un brouillon, une anomalie et une décision en attente.
 
-**Gabarit.** Structure à réutiliser. Il peut s'agir d'un projet R à initialiser ou d'une phrase dont le programme renseigne les valeurs.
+**Gabarit.** Structure à réutiliser, par exemple une phrase dont le programme renseigne les valeurs.
 
 **Harness.** Ensemble des mécanismes qui organisent et contrôlent l'exécution autour d'un modèle ou d'un autre système. On précisera toujours l'usage, évaluation ou production.
 
@@ -550,6 +542,6 @@ Dans la séance 2, un ADR servait à conserver le problème, la décision, les p
 - Trivedy, V. (2026). [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness). Billet technique du blog de LangChain. Pour relier chaque composant à une limite concrète du modèle.
 - Kumar, A. [The Latent Harness Model](https://moderndata101.substack.com/p/the-latent-harness-model). Article de réflexion signalé dans la [veille du carnet](/veille/index.qmd). Sa grille de lecture aide à repérer les fonctions déjà présentes dans une plateforme. Elle ne constitue pas un résultat expérimental sur notre assistant.
 - [LangGraph, interruptions](https://docs.langchain.com/oss/python/langgraph/interrupts) et [manuel de targets](https://books.ropensci.org/targets/). Pour comparer l'attente d'une décision et le recalcul d'une dépendance.
-- [Parcours de lecture du chapitre 3](#chapitre-3). Les liens vers le code et les notices des cinq projets sont placés à côté du mécanisme à observer.
+- [Parcours de lecture du chapitre 3](#chapitre-3). Les liens vers le code et les notices des quatre projets sont placés à côté du mécanisme à observer.
 
 [Revenir à la fiche de la séance 3 bis](/seances/seance-03bis.qmd) · [Retrouver le plan du cours](/cours/index.qmd)
