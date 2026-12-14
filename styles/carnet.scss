@@ -449,6 +449,9 @@ footer.footer, footer.footer .nav-footer { background-color: var(--c-fond); }
 .etiquette.etat-a-planifier, .etiquette.etat-prevu { background-color: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--c-plein); }
 
 .boutons p { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+// Hors d'une carte (page d'un atelier bis), les boutons laissent de l'air
+// avant la section suivante.
+.boutons-page { margin-bottom: 2rem; }
 a.bouton {
   display: inline-flex;
   align-items: center;

@@ -327,7 +327,7 @@ page_bis <- function(d, id) {
   paste0(
     sprintf("[Séance %d bis · Atelier du laboratoire]{.carte-surtitre}\n\n", s$numero),
     remplacer_references(b$objectif, d), "\n\n",
-    "::: {.boutons}\n\n[Suivre le cours](", b$cours, "){.bouton} ",
+    "::: {.boutons .boutons-page}\n\n[Suivre le cours](", b$cours, "){.bouton} ",
     "[Relire le chapitre précédent](", s$cours, "){.bouton .bouton-second}\n\n:::\n\n"
   )
 }
