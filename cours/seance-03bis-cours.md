@@ -162,7 +162,7 @@ Dans le graphe existant, le modèle propose un texte. Le programme choisit la su
 
 Je pars d'un problème concret. Demain, je veux changer le modèle qui rédige le texte. Quels composants dois-je réévaluer ? Lesquels devraient continuer à fonctionner ?
 
-Pour chaque dépôt, ouvrez le lien et cherchez un seul mécanisme. Les liens pointent sur des branches vivantes. Les noms de fonctions permettent de retrouver les passages si les lignes se déplacent.
+Pour chaque projet, ouvrez le lien et cherchez un seul mécanisme. Le lien vers le code de LangGraph est épinglé à un commit : ses numéros de ligne restent justes même si le projet évolue. Les autres liens mènent à des pages vivantes, où les noms de fonctions permettent de retrouver les passages.
 
 ### Pourquoi cette étape
 
@@ -172,9 +172,9 @@ Une bibliothèque peut rendre un service précis sans imposer l'organisation de 
 
 **1. OpenCode.** Dans la [présentation des agents](https://github.com/anomalyco/opencode/blob/dev/README.md#agents), comparez `plan` et `build`. Lequel peut modifier les fichiers par défaut ? Dans une étude, proposer une correction de script et l'appliquer au traitement de référence sont deux opérations à autoriser séparément.
 
-**2. Codex.** Les [instructions de projet](https://github.com/openai/codex/blob/main/docs/agents_md.md) et les [règles d'exécution et d'approbation](https://github.com/openai/codex/blob/main/docs/sandbox.md) répondent à deux questions différentes. Écrire « ne publie jamais » dans des instructions aide le modèle à se comporter. Retirer au processus de rédaction le droit d'écrire sur le serveur de diffusion rend la règle applicable même en cas d'erreur.
+**2. Codex.** Les [instructions de projet](https://developers.openai.com/codex/guides/agents-md) et les [règles d'exécution et d'approbation](https://developers.openai.com/codex/security) répondent à deux questions différentes. Écrire « ne publie jamais » dans des instructions aide le modèle à se comporter. Retirer au processus de rédaction le droit d'écrire sur le serveur de diffusion rend la règle applicable même en cas d'erreur.
 
-**3. LangGraph.** Cherchez [`interrupt`](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py#L976). Le nœud qui reprend après une interruption redémarre du début. Entourez sur votre dessin une opération qui aurait un effet en double si on la plaçait avant la pause. La mise en ligne en serait une.
+**3. LangGraph.** Lisez le début de [`interrupt`](https://github.com/langchain-ai/langgraph/blob/5bb7f06ed48dbf032e1d072de27cbcf4f2c6d5a1/libs/langgraph/langgraph/types.py#L976-L991). Le nœud qui reprend après une interruption redémarre du début. Entourez sur votre dessin une opération qui aurait un effet en double si on la plaçait avant la pause. La mise en ligne en serait une.
 
 **4. targets.** Lisez les premières lignes de [`tar_make`](https://github.com/ropensci/targets/blob/main/R/tar_make.R). Pour produire un graphique, le problème est de savoir de quel tableau il dépend et si ce tableau a changé. L'outil R gère ce genre de dépendances. On peut conserver dans le graphe de rédaction les reprises et les décisions humaines, et confier à un pipeline de calcul la mise à jour des résultats.
 
@@ -543,7 +543,7 @@ Dans la séance 2, un ADR servait à conserver le problème, la décision, les p
 
 - Schluntz, E. et Zhang, B. (2024). [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Billet technique sur les chemins choisis par le code ou par le modèle.
 - Trivedy, V. (2026). [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness). Billet technique du blog de LangChain. Pour relier chaque composant à une limite concrète du modèle.
-- Kumar, A. [The Latent Harness Model](https://moderndata101.substack.com/p/the-latent-harness-model). Article de réflexion signalé dans la [veille du carnet](/veille/index.qmd). Sa grille de lecture aide à repérer les fonctions déjà présentes dans une plateforme. Elle ne constitue pas un résultat expérimental sur notre assistant.
+- Kumar, A. (2026). [Latent Harness Model: From Data Platform to Agent Harness](https://moderndata101.substack.com/p/the-latent-harness-model). Article de réflexion signalé dans la [veille du carnet](/veille/index.qmd). Sa grille de lecture aide à repérer les fonctions déjà présentes dans une plateforme. Elle ne constitue pas un résultat expérimental sur notre assistant.
 - [LangGraph, interruptions](https://docs.langchain.com/oss/python/langgraph/interrupts) et [manuel de targets](https://books.ropensci.org/targets/). Pour comparer l'attente d'une décision et le recalcul d'une dépendance.
 - [Parcours de lecture du chapitre 3](#chapitre-3). Les liens vers le code et les notices des quatre projets sont placés à côté du mécanisme à observer.
 
