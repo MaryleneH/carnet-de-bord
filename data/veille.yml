@@ -88,6 +88,14 @@ themes:
       Mesurer ce que savent faire les modèles et les agents : bancs d'essai,
       méthodes de mesure, et leurs limites.
 
+  - id: securite-usages
+    titre: Sécurité et usages malveillants
+    couleur: orange
+    description: >-
+      Quand des modèles servent à tromper ou à nuire : les opérations repérées
+      par les fournisseurs de modèles, comment elles sont détectées et
+      arrêtées, et ce qu'il faut en retenir pour concevoir des agents sûrs.
+
 liens:
   - url: https://a2ui.org/quickstart/step-by-step/
     titre: "A2UI : démarrage pas à pas"
@@ -1533,3 +1541,44 @@ liens:
       paire, et un mode qui réduit aussi le raisonnement du modèle, donc
       deux effets mêlés.
     mots_cles: [Jev, TypeSafe, modèle de décision, calibration, ECE, score de Brier, risque-couverture, seuil de confiance, bootstrap, préenregistrement, routage d'outils, Kev]
+
+  - url: https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+    titre: "Neutraliser l'usage de Claude par une opération de recrutement trompeur pour la guerre de la Russie en Ukraine"
+    theme: securite-usages
+    type: article
+    langue: en
+    ajoute_le: 2026-12-16
+    resume: >-
+      Anthropic, OpenAI et Meta ont chacun repéré et coupé la même opération :
+      une équipe d'au moins 52 personnes, derrière la façade d'une société de
+      logiciels enregistrée à Moscou, recrutait pour l'armée russe des
+      chercheurs d'emploi précaires du Zimbabwe, de la République démocratique
+      du Congo ou de l'Équateur. Publicités sur Facebook et Instagram dans au
+      moins neuf pays, robot conversationnel qui se faisait passer pour un
+      recruteur humain, postes non combattants promis (chauffeur, plombier)
+      avec une prime d'environ 15 000 dollars jamais destinée à être versée en
+      entier : les recrues devaient en fait partir au front. Claude servait
+      d'« arrière-boutique » : un CRM qui notait chaque recrue selon sa
+      « disponibilité au voyage », des scripts en trois langues, des
+      itinéraires de transit qui masquaient la destination, les fiches de
+      paie, et une application qui suivait la position des recrues et lisait
+      leurs SMS. Claude a refusé de falsifier un relevé bancaire ou de
+      fabriquer de fausses lettres de garantie. Un compte signalé en
+      septembre 2026 a mené à un réseau d'au moins 12 comptes. Les registres
+      de l'opération montrent environ 190 entrées dans la filière ce mois-là,
+      et au moins 15 recrues arrivées en Russie.
+    pourquoi: >-
+      Pour sa leçon principale : vue une requête à la fois, presque toute
+      l'activité ressemblait au travail ordinaire d'une petite société de
+      logiciels (un CRM, une application Android à déboguer, des fiches de
+      paie). Le but n'apparaissait qu'en regardant l'ensemble, et les acteurs
+      avaient justement réparti leur travail entre plusieurs comptes et
+      plusieurs équipes. Un contrôle requête par requête ne suffit donc pas :
+      c'est comme une dépendance qu'aucune loi marginale ne montre et que seule
+      la loi jointe révèle. Aucune entreprise ne voyait non plus l'opération
+      entière : il a fallu croiser les traces d'Anthropic, d'OpenAI et de
+      Meta. Je retiens aussi la réponse : de nouvelles méthodes de détection,
+      qui ont déjà fait bannir les comptes recréés, une politique et un
+      circuit de revue dédiés au recrutement trompeur, et des indicateurs
+      partagés avec les autres plateformes.
+    mots_cles: [renseignement sur les menaces, usages malveillants, recrutement trompeur, détection des abus, Claude, CRM, indicateurs de compromission]
