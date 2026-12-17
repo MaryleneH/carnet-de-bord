@@ -70,7 +70,7 @@ Le carnet est public : une notion s'illustre avec les exemples du laboratoire, o
 
 ## Ajouter un lien de veille
 
-Je confie le lien à Claude, qui lit la page, rédige un titre, un résumé et un « pourquoi je le garde », range le lien dans un thème (ou en crée un), puis l'ajoute à `data/veille.yml` :
+Lire la page, rédiger un titre, un résumé et un « pourquoi je le garde », ranger le lien dans un thème (ou en créer un), puis l'ajouter à `data/veille.yml` :
 
 ```yaml
 liens:
