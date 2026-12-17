@@ -364,6 +364,48 @@ est_url_publique <- function(url) {
 # Deux adresses qui ne diffèrent que par l'ancre ou la barre finale sont le même lien.
 cle_url <- function(url) tolower(sub("/+$", "", sub("#.*$", "", url)))
 
+# Ancre d'une fiche sur la page Veille, tirée de son adresse :
+# https://github.com/xzx34/PaperDraw donne lien-github-com-xzx34-paperdraw.
+ancre_lien <- function(url) {
+  x <- gsub("[^a-z0-9]+", "-", tolower(sub("^https://(www\\.)?", "", url)))
+  paste0("lien-", gsub("^-+|-+$", "", x))
+}
+
+# ── Dépôts GitHub présentés par la veille ────────────────────────────────────
+
+# Une fiche dont l'adresse est la page d'un dépôt GitHub présente ce dépôt. Une
+# fiche peut aussi en présenter plusieurs, avec son champ depots : pour chacun,
+# son nom (propriétaire/dépôt) et ce qu'il est (quoi).
+MOTIF_URL_GITHUB <- "^https://github\\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/?$"
+# Pages de GitHub qui ont la forme d'un dépôt sans en être un.
+PAGES_GITHUB <- c(
+  "about", "apps", "collections", "customer-stories", "enterprise", "events",
+  "features", "marketplace", "orgs", "pricing", "readme", "resources",
+  "security", "settings", "solutions", "sponsors", "topics", "trending"
+)
+
+# Nom propriétaire/dépôt de l'adresse d'un dépôt GitHub, ou NULL.
+depot_de_url <- function(url) {
+  if (!is.character(url) || length(url) != 1 || !grepl(MOTIF_URL_GITHUB, url)) return(NULL)
+  nom <- sub(MOTIF_URL_GITHUB, "\\1", url)
+  if (tolower(sub("/.*$", "", nom)) %in% PAGES_GITHUB) NULL else nom
+}
+
+# Les dépôts qu'une fiche présente : son champ depots, sinon le dépôt de son adresse.
+depots_du_lien <- function(l) {
+  if (!is.null(l$depots)) return(l$depots)
+  nom <- depot_de_url(l$url)
+  if (is.null(nom)) list() else list(list(nom = nom))
+}
+
+# Collection de depots.yml qui présente un dépôt (sans tenir compte de la casse), ou NULL.
+collection_du_depot <- function(collections, nom) {
+  for (col in collections) {
+    for (dp in col$depots) if (identical(tolower(dp$nom), tolower(nom))) return(col)
+  }
+  NULL
+}
+
 # Une fiche donne l'adresse d'origine du lien. Un lien copié depuis une
 # messagerie passe souvent par une redirection (google.com/url?q=…, liens
 # « protégés » d'un webmail) qui peut contenir l'adresse du destinataire ; un
@@ -427,6 +469,8 @@ valider_veille <- function(v) {
   }
 
   vus <- character()
+  ancres <- character()
+  depots_vus <- character()
   for (l in v$liens) {
     ou <- sprintf("lien '%s'", ou_sinon(l$url, "?"))
     if (!est_url_publique(l$url)) arreter_regle(f, ou, "adresse https publique attendue")
@@ -434,6 +478,32 @@ valider_veille <- function(v) {
     if (!is.null(defaut)) arreter_regle(f, ou, defaut)
     if (cle_url(l$url) %in% vus) arreter_regle(f, ou, "lien déjà présent")
     vus <- c(vus, cle_url(l$url))
+    # l'ancre de la fiche vient de son adresse : deux adresses ne doivent pas donner la même
+    if (ancre_lien(l$url) %in% ancres) arreter_regle(f, ou, "deux adresses donnent la même ancre de fiche")
+    ancres <- c(ancres, ancre_lien(l$url))
+    if (!is.null(l$depots)) {
+      if (!is.list(l$depots) || length(l$depots) == 0) {
+        arreter_regle(f, ou, "depots : une liste de dépôts, chacun avec nom et quoi")
+      }
+      for (dp in l$depots) {
+        if (!is.list(dp) || !texte_rempli(dp$nom) || !grepl(MOTIF_DEPOT, dp$nom)) {
+          arreter_regle(f, ou, "depots : nom invalide (propriétaire/dépôt)")
+        }
+        if (!texte_rempli(dp$quoi)) arreter_regle(f, ou, sprintf("depots : quoi manquant pour %s", dp$nom))
+      }
+      propre <- depot_de_url(l$url)
+      noms <- tolower(vapply(l$depots, function(dp) dp$nom, character(1)))
+      if (!is.null(propre) && !(tolower(propre) %in% noms)) {
+        arreter_regle(f, ou, sprintf("depots : la fiche mène au dépôt %s, qui doit figurer dans la liste", propre))
+      }
+    }
+    # un dépôt n'est présenté qu'une fois dans toute la veille
+    for (dp in depots_du_lien(l)) {
+      if (tolower(dp$nom) %in% depots_vus) {
+        arreter_regle(f, ou, sprintf("dépôt %s déjà présenté dans la veille", dp$nom))
+      }
+      depots_vus <- c(depots_vus, tolower(dp$nom))
+    }
     if (!is.character(l$titre) || !nzchar(l$titre)) arreter_regle(f, ou, "titre manquant")
     if (!un_parmi(l$theme, ids)) arreter_regle(f, ou, "thème inconnu")
     if (is.null(l$ajoute_le) || !est_date_valide(l$ajoute_le)) arreter_regle(f, ou, "date d'ajout invalide")
@@ -442,7 +512,8 @@ valider_veille <- function(v) {
     }
     if (!un_parmi(l$langue, LANGUES_LIENS)) arreter_regle(f, ou, "langue : fr ou en")
     if (!is.character(l$resume) || !nzchar(l$resume)) arreter_regle(f, ou, "résumé manquant")
-    if (any(grepl("intern", c(l$titre, l$resume, l$pourquoi, l$mots_cles), ignore.case = TRUE))) {
+    quoi <- unlist(lapply(l$depots, function(dp) dp$quoi))
+    if (any(grepl("intern", c(l$titre, l$resume, l$pourquoi, l$mots_cles, quoi), ignore.case = TRUE))) {
       arreter_regle(f, ou, MESSAGE_CONFIDENTIALITE)
     }
   }

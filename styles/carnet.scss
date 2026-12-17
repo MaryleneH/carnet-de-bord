@@ -1201,9 +1201,12 @@ main.content h2.veille-theme-titre::before {
   background-color: var(--c-surface);
   border: 1.5px solid var(--c-bordure);
   border-radius: $rayon;
+  // une fiche visée par son ancre (#lien-…) s'arrête sous la barre de navigation
+  scroll-margin-top: 6rem;
   transition: border-color 0.15s ease;
 }
 .veille-lien:hover { border-color: var(--c-plein); }
+.veille-lien:target { border-color: var(--c-theme); box-shadow: 0 0 0 4px var(--c-fond-doux); }
 
 .veille-lien > p:first-child { margin: 0 0 0.6rem; }
 .veille-meta {
@@ -1253,6 +1256,12 @@ h3.veille-titre a:hover::after { color: var(--c-titre); transform: translate(2px
   font-size: 1.02rem;
   line-height: 1.6;
 }
+// les dépôts présentés par la fiche : leur nom en police de code, puis ce qu'ils sont
+.veille-depots ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.veille-depots li { margin-bottom: 0.55rem; font-size: 0.98rem; line-height: 1.58; }
+.veille-depots li::marker { color: var(--c-theme); }
+.veille-depots li > a:first-child { font-family: $police-code; font-size: 0.88em; font-weight: 600; overflow-wrap: anywhere; }
+.veille-depot-renvoi { color: var(--c-texte-doux); }
 .veille-pourquoi {
   margin: 0 0 1rem;
   padding: 0.9rem 1.1rem;

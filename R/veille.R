@@ -51,9 +51,50 @@ style_theme <- function(t) sprintf("--c-theme: var(--c-%s)", t$couleur)
 
 nombre_liens <- function(n) paste(n, pluriel(n, "lien"))
 
+# Un texte qui finit par un point, sauf s'il porte déjà sa ponctuation finale.
+ponctuer <- function(x) if (grepl("[.!?…]$", x)) x else paste0(x, ".")
+
+# ── Dépôts GitHub d'une fiche ────────────────────────────────────────────────
+
+# Ce qu'est un dépôt présenté par une fiche : son texte quoi ; à défaut (la
+# fiche mène au dépôt), le titre de la fiche, sans le nom du dépôt en tête
+# (« PaperDraw : plusieurs modèles… » donne « plusieurs modèles… »).
+quoi_depot <- function(dp, l) {
+  if (!is.null(dp$quoi)) return(dp$quoi)
+  nom <- sub("^[^/]*/", "", dp$nom)
+  titre <- l$titre
+  if (startsWith(tolower(titre), tolower(nom))) {
+    reste <- substring(titre, nchar(nom) + 1)
+    if (grepl("^[\\s\u00a0]*:", reste, perl = TRUE)) titre <- sub("^[\\s\u00a0]*:[\\s\u00a0]*", "", reste, perl = TRUE)
+  }
+  titre
+}
+
+# Une fiche qui présente plusieurs dépôts, ou un autre que celui de son
+# adresse, les liste sous son résumé. Un dépôt présent dans une collection
+# renvoie à sa fiche détaillée.
+liste_depots <- function(l, collections) {
+  dd <- depots_du_lien(l)
+  propre <- depot_de_url(l$url)
+  if (length(dd) == 0) return("")
+  if (length(dd) == 1 && !is.null(propre) && identical(tolower(dd[[1]]$nom), tolower(propre))) return("")
+  items <- vapply(dd, function(dp) {
+    col <- collection_du_depot(collections, dp$nom)
+    renvoi <- if (is.null(col)) "" else sprintf(
+      " [Fiche détaillée dans la collection [%s](%s#%s).]{.veille-depot-renvoi}",
+      echapper_md(col$titre), lien_collection(col), ancre_depot(dp$nom)
+    )
+    sprintf(
+      "- [%s](https://github.com/%s){hreflang=\"en\"} : %s%s",
+      echapper_md(dp$nom), dp$nom, ponctuer(quoi_depot(dp, l)), renvoi
+    )
+  }, character(1))
+  paste0("::: {.veille-depots}\n\n", paste(items, collapse = "\n"), "\n\n:::\n\n")
+}
+
 # ── Fiche d'un lien ──────────────────────────────────────────────────────────
 
-fiche_lien <- function(l, t) {
+fiche_lien <- function(l, t, collections = list()) {
   meta <- c(
     sprintf("[%s]{.veille-domaine}", domaine(l$url)),
     sprintf("[%s]{.veille-type}", majuscule(l$type)),
@@ -68,10 +109,10 @@ fiche_lien <- function(l, t) {
     paste(sprintf("[%s]{.veille-mot}", echapper_md(l$mots_cles)), collapse = " ")
   } else ""
   paste0(
-    "::: {.veille-lien data-theme=\"", t$id, "\"}\n\n",
+    "::: {.veille-lien #", ancre_lien(l$url), " data-theme=\"", t$id, "\"}\n\n",
     "[", paste(meta, collapse = " "), "]{.veille-meta}\n\n",
     "### ", lien, " {.veille-titre}\n\n",
-    "::: {.veille-resume}\n\n", l$resume, "\n\n:::\n\n",
+    "::: {.veille-resume}\n\n", l$resume, "\n\n", liste_depots(l, collections), ":::\n\n",
     if (!is.null(l$pourquoi)) {
       paste0("::: {.veille-pourquoi}\n\n[Pourquoi je le garde]{.veille-pourquoi-titre} ", l$pourquoi, "\n\n:::\n\n")
     } else "",
@@ -83,12 +124,12 @@ fiche_lien <- function(l, t) {
   )
 }
 
-section_theme <- function(t) {
+section_theme <- function(t, collections = list()) {
   paste0(
     "::: {.veille-theme #theme-", t$id, " data-theme=\"", t$id, "\" style=\"", style_theme(t), "\"}\n\n",
     "## ", echapper_md(t$titre), " [", nombre_liens(length(t$liens)), "]{.veille-compte} {#titre-", t$id, " .veille-theme-titre}\n\n",
     if (!is.null(t$description)) paste0("[", t$description, "]{.veille-theme-description}\n\n") else "",
-    paste(vapply(t$liens, fiche_lien, character(1), t = t), collapse = ""),
+    paste(vapply(t$liens, fiche_lien, character(1), t = t, collections = collections), collapse = ""),
     ":::\n\n"
   )
 }
@@ -195,7 +236,7 @@ page_veille <- function(d) {
     outils_veille(themes, total),
     "::: {.veille-liste}\n\n",
     "```{=html}\n<p class=\"veille-statut\" id=\"veille-statut\" role=\"status\"></p>\n```\n\n",
-    paste(vapply(themes, section_theme, character(1)), collapse = ""),
+    paste(vapply(themes, section_theme, character(1), collections = d$depots$collections), collapse = ""),
     source_fichier("data/veille.yml"), "\n\n",
     ":::\n\n",
     ":::\n\n"
