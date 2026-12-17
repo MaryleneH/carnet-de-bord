@@ -234,6 +234,36 @@ test_that("une fiche de veille donne l'adresse d'origine du lien", {
   expect_null(defaut_adresse("https://arxiv.org/abs/2611.06500"))
 })
 
+test_that("une fiche de veille présente ses dépôts GitHub, chacun une seule fois", {
+  avec_depots <- function(url, depots) {
+    modifier_yaml(copier_fixture_valide(), "veille.yml", function(x) {
+      x$liens[[1]]$url <- url
+      x$liens[[1]]$depots <- depots
+      x
+    })
+  }
+  deux <- list(list(nom = "proprio/outil", quoi = "un outil d'essai"), list(nom = "proprio/banc", quoi = "un banc d'essai"))
+  expect_invisible(valider_tout(avec_depots("https://github.com/proprio/outil", deux)))
+  # la fiche mène à un dépôt : il fait partie de ceux qu'elle présente
+  expect_error(valider_tout(avec_depots("https://github.com/proprio/autre", deux)), "doit figurer dans la liste")
+  expect_error(valider_tout(avec_depots("https://example.org/ancien", list())), "une liste de dépôts")
+  expect_error(valider_tout(avec_depots("https://example.org/ancien", list(list(nom = "sans-proprietaire", quoi = "un outil")))), "nom invalide")
+  expect_error(valider_tout(avec_depots("https://example.org/ancien", list(list(nom = "proprio/outil")))), "quoi manquant")
+  expect_error(valider_tout(avec_depots("https://example.org/ancien", list(list(nom = "proprio/outil", quoi = "un outil interne")))), "Confidentialité")
+  # un dépôt présenté par la liste d'une fiche et par l'adresse d'une autre, à la casse près
+  dir <- modifier_yaml(avec_depots("https://example.org/ancien", deux), "veille.yml", function(x) {
+    x$liens[[2]]$url <- "https://github.com/Proprio/Banc"
+    x
+  })
+  expect_error(valider_tout(dir), "dépôt Proprio/Banc déjà présenté dans la veille", fixed = TRUE)
+  # deux adresses distinctes qui donneraient la même ancre de fiche
+  dir <- modifier_yaml(copier_fixture_valide(), "veille.yml", function(x) {
+    x$liens[[2]]$url <- "https://example.org/ancien-"
+    x
+  })
+  expect_error(valider_tout(dir), "même ancre")
+})
+
 test_that("les règles des concepts restent appliquées", {
   dir <- copier_fixture_valide()
   concepts <- readr::read_csv(file.path(dir, "concepts.csv"), col_types = readr::cols(.default = "c"), na = character())

@@ -8,6 +8,14 @@
 #     résumé ; « pourquoi » et les mots-clés sont facultatifs ;
 #   - l'adresse est celle d'origine : ni redirection (lien copié depuis une
 #     messagerie), ni lien raccourci, ni paramètre de suivi (utm_…) ;
+#   - deux adresses ne donnent pas la même ancre de fiche (#lien-…, tirée de
+#     l'adresse) ;
+#   - dépôts GitHub : une fiche dont l'adresse est la page d'un dépôt présente
+#     ce dépôt ; une fiche peut en présenter plusieurs avec le champ depots
+#     (pour chacun, nom propriétaire/dépôt et quoi, ce qu'il est), où figure
+#     alors le dépôt de son adresse. Un dépôt n'est présenté qu'une fois dans
+#     la veille ; s'il figure dans une collection de depots.yml, la fiche
+#     renvoie à sa fiche détaillée ;
 #   - confidentialité : aucun texte ne mentionne d'autre projet.
 #
 # Les thèmes s'affichent dans cet ordre ; un thème sans lien n'apparaît pas.
@@ -1486,36 +1494,42 @@ liens:
     type: dépôt
     langue: en
     ajoute_le: 2026-12-13
-    resume: |-
+    resume: >-
       Cinq dépôts GitHub pour évaluer Jev, le modèle de décision de
       TypeSafe, qui rend une probabilité pour chaque option déclarée
       d'avance au lieu de rédiger du texte.
-
-      - [realhacker/jeveval](https://github.com/realhacker/jeveval) : un
-        banc d'essai en Python qui pose à Jev et à des modèles compatibles
-        avec l'API d'OpenAI les mêmes questions fermées de raisonnement
-        (FOLIO, ProofWriter, CLadder…), et mesure exactitude, calibration
-        (ECE sur dix classes, score de Brier), latences, tokens et coût. Les
-        modèles de référence y répondent sans raisonner et déclarent
-        eux-mêmes leurs probabilités. Ni résultats publiés, ni licence.
-      - [willkelly/jev-evaluation](https://github.com/willkelly/jev-evaluation) :
-        une contre-expertise indépendante, sous licence MIT. Neuf
-        expériences et vingt-huit prédictions écrites avant la première
-        requête, 123 805 requêtes, un rapport, un guide d'usage en treize
-        règles et les journaux bruts ; douze prédictions sur vingt-cinq
-        testables ont tenu.
-      - [CMaintz/jev-eval](https://github.com/CMaintz/jev-eval) : un outil,
-        sous licence MIT, qui mesure Jev sur ses propres données étiquetées
-        et recommande le seuil de confiance au-delà duquel décider sans
-        humain, avec un tableau risque-couverture et un contrôle de dérive.
-      - [vinilana/jev-eval-agent](https://github.com/vinilana/jev-eval-agent) :
-        un agent doté de cent outils simulés, où Jev choisit l'outil à la
-        place du modèle de langue ; six tâches, sept modèles, des résultats
-        versionnés, sans licence.
-      - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) : des modèles
-        de décision ouverts, de même API que Jev, construits sur Qwen3.5 et
-        Qwen3.8 et sous licence Apache 2.0, déjà présentés dans la
-        collection [Modèles de décision](/depots/modeles-de-decision.qmd).
+    depots:
+      - nom: realhacker/jeveval
+        quoi: >-
+          un banc d'essai en Python qui pose à Jev et à des modèles
+          compatibles avec l'API d'OpenAI les mêmes questions fermées de
+          raisonnement (FOLIO, ProofWriter, CLadder…), et mesure exactitude,
+          calibration (ECE sur dix classes, score de Brier), latences, tokens
+          et coût. Les modèles de référence y répondent sans raisonner et
+          déclarent eux-mêmes leurs probabilités. Ni résultats publiés, ni
+          licence.
+      - nom: willkelly/jev-evaluation
+        quoi: >-
+          une contre-expertise indépendante, sous licence MIT. Neuf
+          expériences et vingt-huit prédictions écrites avant la première
+          requête, 123 805 requêtes, un rapport, un guide d'usage en treize
+          règles et les journaux bruts ; douze prédictions sur vingt-cinq
+          testables ont tenu.
+      - nom: CMaintz/jev-eval
+        quoi: >-
+          un outil, sous licence MIT, qui mesure Jev sur ses propres données
+          étiquetées et recommande le seuil de confiance au-delà duquel
+          décider sans humain, avec un tableau risque-couverture et un
+          contrôle de dérive.
+      - nom: vinilana/jev-eval-agent
+        quoi: >-
+          un agent doté de cent outils simulés, où Jev choisit l'outil à la
+          place du modèle de langue ; six tâches, sept modèles, des résultats
+          versionnés, sans licence.
+      - nom: jaredpalmer/kev
+        quoi: >-
+          des modèles de décision ouverts, de même API que Jev, construits sur
+          Qwen3.5 et Qwen3.8 et sous licence Apache 2.0.
     pourquoi: >-
       Parce que Jev promet des probabilités calibrées, et que ces dépôts
       montrent comment le vérifier. La contre-expertise de willkelly
