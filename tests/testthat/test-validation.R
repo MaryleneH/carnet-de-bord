@@ -242,8 +242,17 @@ test_that("une fiche de veille présente ses dépôts GitHub, chacun une seule f
       x
     })
   }
+  # la page des dépôts repérés en veille, dans le dossier depots/ du mini projet
+  avec_page_reperes <- function(dir) {
+    dir.create(file.path(dirname(dir), "depots"), showWarnings = FALSE)
+    writeLines(c("---", "title: \"Repérés en veille\"", "order: 1", "---"),
+               file.path(dirname(dir), "depots", "veille.qmd"), useBytes = TRUE)
+    dir
+  }
   deux <- list(list(nom = "proprio/outil", quoi = "un outil d'essai"), list(nom = "proprio/banc", quoi = "un banc d'essai"))
-  expect_invisible(valider_tout(avec_depots("https://github.com/proprio/outil", deux)))
+  expect_invisible(valider_tout(avec_page_reperes(avec_depots("https://github.com/proprio/outil", deux))))
+  # sans collection pour eux, ces dépôts demandent la page des dépôts repérés
+  expect_error(valider_tout(avec_depots("https://github.com/proprio/outil", deux)), "demande la page depots/veille.qmd")
   # la fiche mène à un dépôt : il fait partie de ceux qu'elle présente
   expect_error(valider_tout(avec_depots("https://github.com/proprio/autre", deux)), "doit figurer dans la liste")
   expect_error(valider_tout(avec_depots("https://example.org/ancien", list())), "une liste de dépôts")

@@ -92,6 +92,18 @@ liste_depots <- function(l, collections) {
   paste0("::: {.veille-depots}\n\n", paste(items, collapse = "\n"), "\n\n:::\n\n")
 }
 
+# Où retrouver les dépôts d'une fiche dans la rubrique Dépôts : sur la page des
+# dépôts repérés en veille, au premier dépôt qu'aucune collection ne présente ;
+# sinon, à la fiche détaillée du premier dépôt, dans sa collection.
+renvoi_depots <- function(l, collections) {
+  dd <- depots_du_lien(l)
+  if (length(dd) == 0) return(NULL)
+  for (dp in dd) {
+    if (is.null(collection_du_depot(collections, dp$nom))) return(paste0(LIEN_REPERES, "#", ancre_depot(dp$nom)))
+  }
+  paste0(lien_collection(collection_du_depot(collections, dd[[1]]$nom)), "#", ancre_depot(dd[[1]]$nom))
+}
+
 # ── Fiche d'un lien ──────────────────────────────────────────────────────────
 
 fiche_lien <- function(l, t, collections = list()) {
@@ -108,6 +120,7 @@ fiche_lien <- function(l, t, collections = list()) {
   mots <- if (length(l$mots_cles) > 0) {
     paste(sprintf("[%s]{.veille-mot}", echapper_md(l$mots_cles)), collapse = " ")
   } else ""
+  renvoi <- renvoi_depots(l, collections)
   paste0(
     "::: {.veille-lien #", ancre_lien(l$url), " data-theme=\"", t$id, "\"}\n\n",
     "[", paste(meta, collapse = " "), "]{.veille-meta}\n\n",
@@ -118,7 +131,9 @@ fiche_lien <- function(l, t, collections = list()) {
     } else "",
     "::: {.veille-pied}\n\n",
     if (nzchar(mots)) paste0("[", mots, "]{.veille-mots} ") else "",
-    sprintf("[Ajouté le %s]{.veille-date}", date_longue(l$ajoute_le)), "\n\n",
+    sprintf("[Ajouté le %s]{.veille-date}", date_longue(l$ajoute_le)),
+    if (!is.null(renvoi)) sprintf(" [Voir dans Dépôts](%s){.veille-vers-depots}", renvoi) else "",
+    "\n\n",
     ":::\n\n",
     ":::\n\n"
   )

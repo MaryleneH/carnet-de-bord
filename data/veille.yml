@@ -15,7 +15,8 @@
 #     (pour chacun, nom propriétaire/dépôt et quoi, ce qu'il est), où figure
 #     alors le dépôt de son adresse. Un dépôt n'est présenté qu'une fois dans
 #     la veille ; s'il figure dans une collection de depots.yml, la fiche
-#     renvoie à sa fiche détaillée ;
+#     renvoie à sa fiche détaillée, sinon il figure sur la page « Repérés en
+#     veille » de la rubrique Dépôts (depots/veille.qmd) ;
 #   - confidentialité : aucun texte ne mentionne d'autre projet.
 #
 # Les thèmes s'affichent dans cet ordre ; un thème sans lien n'apparaît pas.

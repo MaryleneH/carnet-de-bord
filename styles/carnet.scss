@@ -1301,6 +1301,22 @@ h3.veille-titre a:hover::after { color: var(--c-titre); transform: translate(2px
   font-size: 0.82rem;
   color: var(--c-texte-doux);
 }
+// renvoi vers la rubrique Dépôts, pour une fiche qui présente des dépôts GitHub
+a.veille-vers-depots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--c-titre);
+  text-decoration: none;
+  background-color: var(--c-fond-doux);
+  border-radius: $pilule;
+  transition: background-color 0.15s ease;
+}
+a.veille-vers-depots::after { content: "→"; content: "→" / ""; }
+a.veille-vers-depots:hover { color: var(--c-titre); background-color: var(--c-marche); }
 .veille-liste > p:last-child { margin-top: 2.5rem; }
 
 @media (min-width: 992px) {
@@ -1607,6 +1623,101 @@ a.depot-bouton {
 a.depot-bouton::after { content: "↗"; content: "↗" / ""; }
 a.depot-bouton:hover { color: var(--c-sur-plein); transform: translateY(-2px); }
 
+// Dépôts repérés en veille. Sur le sommaire, leur carte suit les collections,
+// à la couleur du carnet ; ses puces nomment les thèmes de veille.
+.depots-puce-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $police-texte;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.depots-puce-theme::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--c-theme);
+}
+
+// Leur page : un lien par thème, puis chaque thème de veille, avec sa couleur
+// (--c-theme, posée par R), et une fiche courte par dépôt.
+.reperes-sommaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+.reperes-sommaire li { margin: 0; }
+.reperes-sommaire a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0.35rem 1rem;
+  font-size: 0.94rem;
+  color: var(--c-texte);
+  text-decoration: none;
+  background-color: var(--c-surface);
+  border: 1.5px solid var(--c-bordure);
+  border-radius: $pilule;
+  transition: border-color 0.15s ease;
+}
+.reperes-sommaire a::before {
+  content: "";
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background-color: var(--c-theme);
+}
+.reperes-sommaire a:hover { color: var(--c-texte); border-color: var(--c-theme); }
+.reperes-sommaire-compte { font-size: 0.84rem; font-variant-numeric: tabular-nums; color: var(--c-texte-doux); }
+
+.reperes-theme { scroll-margin-top: 6rem; }
+.reperes-theme + .reperes-theme { margin-top: 2.75rem; }
+main.content .reperes-theme h2.veille-theme-titre { margin-bottom: 1rem; }
+
+.repere {
+  margin: 0 0 1rem;
+  padding: 1.3rem 1.55rem 1.2rem;
+  background-color: var(--c-surface);
+  border: 1.5px solid var(--c-bordure);
+  border-radius: $rayon;
+  scroll-margin-top: 6rem;
+  transition: border-color 0.2s ease;
+}
+.repere:hover { border-color: var(--c-theme); }
+.repere:target { border-color: var(--c-theme); box-shadow: 0 0 0 4px var(--c-theme-teinte); }
+.repere > p:first-child { margin: 0 0 0.1rem; }
+main.content h3.repere-nom {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.repere-quoi p { margin: 0 0 1rem; font-size: 1rem; line-height: 1.58; }
+.repere-pied p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0; }
+.repere-infos { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.repere-date { font-size: 0.84rem; color: var(--c-texte-doux); }
+a.repere-fiche {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--c-theme-texte);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+a.repere-fiche::after { content: " →"; content: " →" / ""; }
+a.repere-fiche:hover { color: var(--c-theme-texte); text-decoration-color: currentColor; }
+
 @media (prefers-reduced-motion: reduce) {
   .depots-carte, .depots-carte::before, .depots-tuile, .depots-appel::after, a.depot-bouton { transition: none; }
   .depots-carte:hover, .depots-carte:focus-within, a.depot-bouton:hover { transform: none; }
@@ -1621,6 +1732,8 @@ a.depot-bouton:hover { color: var(--c-sur-plein); transform: translateY(-2px); }
   .depot { padding: 1.2rem 1.15rem 1.1rem; border-radius: 1.35rem; }
   main.content h2.depot-nom { font-size: 1.35rem; }
   a.depot-bouton { margin-left: 0; }
+  .repere { padding: 1.15rem 1.15rem 1.1rem; border-radius: 1.35rem; }
+  main.content h3.repere-nom { font-size: 1.25rem; }
 }
 
 // ── Écrans moyens et téléphone ─────────────────────────────────────────────
