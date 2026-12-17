@@ -312,7 +312,7 @@ Les paris, confrontés aux résultats (les taux sont détaillés aux chapitres 8
 | 5, outil | — | 50 % ; 100 % | 100 % ; 100 % |
 | 6, embeddings | — | 100 % | 100 % (20/20) |
 
-Ma plus grande surprise : la consigne seule, à 0 % en lecture stricte, là où j'attendais 90 %. Mes paris sur les consignes étaient meilleurs que ceux de Claude ; les siens sur la stabilité et sur l'outil étaient faux.
+Ma plus grande surprise : la consigne seule, à 0 % en lecture stricte, là où j'attendais 90 %. Claude, qui pariait 10 %, avait mieux prévu ce résultat. Mon pari n'était proche qu'en lecture tolérante : une fois retirée la clôture Markdown qui l'entourait, le JSON était correct 50 fois sur 50. Sur le cas 1, ses paris étaient plus proches du résultat que les miens trois fois sur quatre ; sur les consignes du cas 2, c'étaient les miens. Sur la stabilité et sur l'outil, ses paris sous-estimaient le modèle.
 
 ### Pièges et bonnes pratiques
 
