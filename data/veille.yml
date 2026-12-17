@@ -1582,3 +1582,48 @@ liens:
       circuit de revue dédiés au recrutement trompeur, et des indicateurs
       partagés avec les autres plateformes.
     mots_cles: [renseignement sur les menaces, usages malveillants, recrutement trompeur, détection des abus, Claude, CRM, indicateurs de compromission]
+
+  - url: https://github.com/xzx34/PaperDraw
+    titre: "PaperDraw : plusieurs modèles dessinent les figures d'un article, un humain choisit"
+    theme: architecture-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-17
+    resume: >-
+      Un harness, piloté par un agent comme Claude Code ou Codex, pour
+      dessiner les figures et les tableaux d'un article de recherche écrit en
+      LaTeX : la figure 1, les figures et tableaux d'expériences, l'annexe. La
+      conversation principale ne dessine pas : elle échange avec l'auteur,
+      distribue les tâches, montre les images et transmet les remarques sans
+      les traduire en chiffres ni en règles figées. Planification, dessin,
+      relecture et installation sont confiés à des appels indépendants, qui
+      ne reçoivent chacun que le matériel de leur tâche. Quatre « artistes »
+      dessinent la figure 1 en parallèle, idéalement issus de deux familles de
+      modèles pour varier les premières versions ; l'auteur les compare côte
+      à côte et en garde une. Des figures de référence fixent le niveau
+      d'exigence, et les préférences esthétiques sont écrites en texte brut,
+      dans des guides que chacun peut adapter. Les figures et tableaux
+      d'expériences du corps du texte sont planifiés ensemble : une
+      conclusion chacun, des types de graphiques qui ne se répètent pas. Deux
+      modèles et un script relisent ensuite l'image retenue au regard de
+      l'article et des données. Dans l'exemple du README, la figure 1 de
+      « Attention Is All You Need » redessinée, les quatre premières versions
+      ont pris de 4 à 20 minutes chacune, pour environ 8,7 millions de tokens
+      en entrée et 200 000 en sortie au total, contexte relu compris. Licence
+      Apache 2.0 ; une dépendance, PyMuPDF, est sous licence AGPL.
+    pourquoi: >-
+      Pour son architecture, lisible et transposable : une conversation
+      principale qui organise sans dessiner, et garde ainsi un contexte léger
+      au fil des nombreuses retouches, et des appels indépendants nourris du
+      seul matériel de leur tâche. Pour son partage des rôles, ensuite : le
+      jugement esthétique revient à l'humain, la vérification des faits à deux
+      modèles et à un script qui confrontent l'image aux données. C'est la
+      règle du laboratoire : le code garantit les chiffres, l'humain garantit
+      le sens. Statisticienne, je garde deux principes pour les graphiques
+      d'une étude : une figure pour une conclusion, et des graphiques conçus
+      comme un ensemble plutôt qu'un par un. Je note aussi une précaution :
+      les artistes lisent le manuscrit et les données, alors l'agent nomme
+      les services de modèles utilisés et demande l'accord de l'auteur avant
+      le premier appel. Et un coût : comparer quatre esquisses se paie
+      surtout en contexte relu.
+    mots_cles: [harness, figures scientifiques, LaTeX, agents en parallèle, contexte, relecture, jugement humain, Claude Code, Codex]
