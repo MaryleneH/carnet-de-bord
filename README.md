@@ -14,9 +14,9 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 | Notions | `notions/` | un cours par notion, à relire sans refaire toute une séance : le sommaire (`notions/index.qmd`) montre une carte par cours, et chaque cours a sa page, avec barre latérale et navigation d'une notion à l'autre |
 | Méthode | `methode.qmd` | les principes du laboratoire, cités du cours |
 | Veille | `veille/` | les liens de ma veille, rangés par thème, chacun avec un résumé et la raison de le garder ; recherche (sans tenir compte des accents) et filtre par thème |
-| Dépôts | `depots/` | des collections de dépôts GitHub pour apprendre un sujet, chacune reprise de la liste d'un article : le sommaire (`depots/index.qmd`) montre une carte par collection, et chaque collection a sa page, avec pour chaque dépôt ce que c'est, en quoi il m'est utile et ce que j'en retiens |
+| Dépôts | `depots/` | des collections de dépôts GitHub pour apprendre un sujet, chacune reprise de la liste d'un article : le sommaire (`depots/index.qmd`) montre une carte par collection, et chaque collection a sa page, avec pour chaque dépôt ce que c'est, en quoi il m'est utile et ce que j'en retiens. Une dernière carte mène à la page **Repérés en veille** (`depots/veille.qmd`) : les dépôts que présentent mes fiches de veille sans qu'une collection les présente déjà, rangés par thème de veille, chacun relié à sa fiche de veille |
 
-- **Données** : `data/seances.yml` (séances et journal), `data/mesures.yml` (résultats et durées des séances, chacun avec sa source dans le cours), `data/concepts.csv` (suivi des compétences : vu, pratiqué, maîtrisé), `data/veille.yml` (thèmes et liens de la veille) et `data/depots.yml` (collections de dépôts).
+- **Données** : `data/seances.yml` (séances et journal), `data/mesures.yml` (résultats et durées des séances, chacun avec sa source dans le cours), `data/concepts.csv` (suivi des compétences : vu, pratiqué, maîtrisé), `data/veille.yml` (thèmes et liens de la veille, avec les dépôts GitHub que présentent ses fiches) et `data/depots.yml` (collections de dépôts).
 - **Rendu des pages** : `R/pages.R` lit ces données, calcule les indicateurs et produit le contenu des pages. Les notions n'ont pas de fichier de données : `R/notions.R` lit l'en-tête de chaque cours du dossier `notions/`.
 - **Mise en forme** : un seul fichier, `styles/carnet.scss` (variables en tête, thèmes clair et sombre). Le thème, « Ascension », tient en trois couleurs : un indigo pour les titres, un corail pour ce qui est fait, des lilas pour les fonds et les marches. Polices Bricolage Grotesque (titres) et DM Sans (texte), auto-hébergées dans `styles/polices/` avec le texte de leur licence (OFL). Aucun CDN, aucune police distante.
 - **Icône du site** : `icones/favicon.svg`, une création originale aux couleurs du thème : un escalier qui monte vers un jalon, comme celui du tableau de bord. Son fond s'éclaircit en thème sombre. La même icône sert de marque devant le titre, dans la barre de navigation. `scripts/icones.sh` en tire deux PNG de repli (nécessite `rsvg-convert`) : `favicon-32.png`, pour les navigateurs qui n'affichent pas une icône SVG, et `apple-touch-icon.png`, pour l'écran d'accueil d'un téléphone. À relancer après toute modification du SVG.
@@ -31,8 +31,8 @@ Adresse du site : `https://maryleneh.github.io/carnet-de-bord/`
 - **Cohérence** : statuts autorisés, dates valides, une séance faite a une date et une durée en heures.
 - **Cours** : chaque chapitre du dossier `cours/` est déclaré par sa séance (champ `cours` de `seances.yml`) sous le nom `cours/seance-NN-cours.md`, et chaque chapitre déclaré existe. La barre latérale, qui lit le dossier, et le plan du cours, qui lit `seances.yml`, disent donc toujours la même chose.
 - **Notions** : chaque fichier du dossier `notions/`, sauf le sommaire, est le cours d'une notion. Son nom s'écrit en minuscules sans accent, avec chiffres et tirets, et ne sert qu'à une page ; son en-tête donne un titre et une date d'ajout valide ; ni le titre ni le sous-titre ne mentionnent d'autre projet.
-- **Dépôts** : chaque collection a un identifiant, un titre, un sous-titre, un résumé, une couleur de la palette, un pictogramme (`langage`, `decision`, `api`, `deploiement`, `hebergement`) et sa source (titre, adresse https publique, auteur, site, date). Chaque dépôt a son nom `propriétaire/dépôt`, l'adresse `https://github.com/propriétaire/dépôt` et trois textes : ce que c'est, en quoi il m'est utile, ce que j'en retiens. Chaque collection a sa page, `depots/<identifiant>.qmd`, au même titre, avec un champ `order` égal à son rang dans le fichier ; aucune page n'existe sans collection. Aucun texte ne mentionne d'autre projet.
-- **Veille** : chaque lien a une adresse https publique (ni adresse IP, ni nom de réseau privé), unique et d'origine (ni redirection, ni lien raccourci, ni paramètre de suivi comme `utm_source`), un titre, un thème déclaré, une date d'ajout, un type, une langue (`fr` ou `en`) et un résumé ; aucun texte ne mentionne d'autre projet.
+- **Dépôts** : chaque collection a un identifiant, un titre, un sous-titre, un résumé, une couleur de la palette, un pictogramme (`langage`, `decision`, `api`, `deploiement`, `hebergement`) et sa source (titre, adresse https publique, auteur, site, date). Chaque dépôt a son nom `propriétaire/dépôt`, l'adresse `https://github.com/propriétaire/dépôt` et trois textes : ce que c'est, en quoi il m'est utile, ce que j'en retiens. Chaque collection a sa page, `depots/<identifiant>.qmd`, au même titre, avec un champ `order` égal à son rang dans le fichier ; aucune page n'existe sans collection, sauf `depots/veille.qmd`. L'identifiant `veille` est réservé à cette page des dépôts repérés en veille : titre « Repérés en veille », `order` supérieur au nombre de collections ; elle est exigée dès qu'un dépôt de la veille n'est dans aucune collection. Aucun texte ne mentionne d'autre projet.
+- **Veille** : chaque lien a une adresse https publique (ni adresse IP, ni nom de réseau privé), unique et d'origine (ni redirection, ni lien raccourci, ni paramètre de suivi comme `utm_source`), un titre, un thème déclaré, une date d'ajout, un type, une langue (`fr` ou `en`) et un résumé ; aucun texte ne mentionne d'autre projet. Chaque fiche a son ancre (`#lien-…`), tirée de son adresse, et deux adresses ne donnent pas la même. Un dépôt GitHub n'est présenté qu'une fois dans toute la veille ; une fiche dont l'adresse est un dépôt et qui en liste plusieurs (champ `depots`) compte le sien parmi eux.
 
 ## Ajouter une séance
 
@@ -92,6 +92,22 @@ Un lien copié depuis une messagerie passe souvent par une redirection (`https:/
 
 Un thème se déclare dans `themes` (identifiant, titre, description et, au choix, une couleur de la palette : bleu, orange, vert, violet, gris). Les thèmes s'affichent dans l'ordre du fichier, un thème sans lien n'apparaît pas, et les liens les plus récents viennent en premier. Quand un thème dépasse une douzaine de liens, mieux vaut le scinder.
 
+### Un lien qui présente des dépôts GitHub
+
+Une fiche dont l'adresse est la page d'un dépôt (`https://github.com/propriétaire/dépôt`) présente ce dépôt, sans rien ajouter : sur la page **Repérés en veille**, il est décrit par le titre de la fiche, sans le nom du dépôt en tête. Une fiche qui présente plusieurs dépôts, ou un autre que celui de son adresse, les liste dans le champ `depots`, à la suite de son résumé :
+
+```yaml
+    depots:
+      - nom: willkelly/jev-evaluation
+        quoi: >-
+          une contre-expertise indépendante, sous licence MIT.
+```
+
+`quoi` dit ce qu'est le dépôt, en commençant par une minuscule : la fiche de veille l'affiche après le nom du dépôt, la page des dépôts repérés en tête de sa fiche, avec une majuscule. Le reste se fait seul :
+
+- un dépôt qu'aucune collection ne présente entre dans la page **Repérés en veille**, sous le thème de sa fiche, avec un lien vers elle ; la fiche de veille y mène par « Voir dans Dépôts » ;
+- un dépôt déjà présenté dans une collection n'y est pas repris : la fiche de veille renvoie à sa fiche détaillée, qui signale en retour « Cité dans ma veille ».
+
 ## Ajouter une collection de dépôts
 
 1. Ajouter la collection à `data/depots.yml`, à la place voulue :
@@ -122,7 +138,7 @@ Un thème se déclare dans `themes` (identifiant, titre, description et, au choi
            mots_cles: [api, gabarit]  # facultatif
    ```
 
-2. Créer sa page, `depots/<id>.qmd`, en copiant celle d'une autre collection : changer son titre, son `order` (le rang de la collection dans le fichier) et l'identifiant passé à `page_collection()`. La page entre seule dans la barre latérale, à son rang.
+2. Créer sa page, `depots/<id>.qmd`, en copiant celle d'une autre collection : changer son titre, son `order` (le rang de la collection dans le fichier) et l'identifiant passé à `page_collection()`. La page entre seule dans la barre latérale, à son rang ; celle des dépôts repérés en veille reste la dernière (son `order` vaut 100). Un dépôt que la veille présentait déjà quitte d'elle-même la page **Repérés en veille** pour sa collection.
 
 Chaque texte s'écrit à partir du README du dépôt, jamais de mémoire.
 
