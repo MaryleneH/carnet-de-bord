@@ -256,13 +256,18 @@ valider_notions <- function(notions) {
 
 ICONES_DEPOTS <- c("langage", "decision", "api", "deploiement", "hebergement")
 MOTIF_DEPOT <- "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+# La page des dépôts repérés en veille, rangée après les collections : son
+# identifiant ne peut pas servir à une collection.
+ID_REPERES <- "veille"
+TITRE_REPERES <- "Repérés en veille"
 
 texte_rempli <- function(x) is.character(x) && length(x) == 1 && nzchar(trimws(x))
 
 # Une collection reprend la liste d'un article, cité comme source ; chaque dépôt
 # a son adresse GitHub et trois textes : ce que c'est, en quoi il m'est utile, ce
 # que j'en retiens. Chaque collection a sa page, depots/<id>.qmd, au même titre,
-# rangée par son champ order au rang de la collection dans le fichier.
+# rangée par son champ order au rang de la collection dans le fichier. Seule
+# autre page du dossier : celle des dépôts repérés en veille, après les collections.
 valider_depots <- function(dep) {
   f <- "depots.yml"
   ids <- character()
@@ -271,6 +276,9 @@ valider_depots <- function(dep) {
     ou <- sprintf("collection '%s'", ou_sinon(col$id, i))
     if (!texte_rempli(col$id) || !grepl(MOTIF_ID, col$id)) {
       arreter_regle(f, ou, "identifiant manquant ou invalide (minuscules, chiffres et tirets)")
+    }
+    if (identical(col$id, ID_REPERES)) {
+      arreter_regle(f, ou, sprintf("identifiant réservé à la page « %s »", TITRE_REPERES))
     }
     if (col$id %in% ids) arreter_regle(f, ou, "identifiant en double")
     ids <- c(ids, col$id)
@@ -332,9 +340,42 @@ valider_depots <- function(dep) {
       arreter_regle(paste0("depots/", page), "en-tête", sprintf("order doit valoir %d, le rang de la collection dans depots.yml", i))
     }
   }
-  orphelines <- setdiff(fichiers, paste0(ids, ".qmd"))
+  # la page des dépôts repérés en veille : son titre, et un rang après toutes les collections
+  page_reperes <- paste0(ID_REPERES, ".qmd")
+  k <- match(page_reperes, fichiers)
+  if (!is.na(k)) {
+    p <- dep$pages[[k]]
+    chemin <- paste0("depots/", page_reperes)
+    if (!identical(p$titre, TITRE_REPERES)) {
+      arreter_regle(chemin, "en-tête", sprintf("le titre doit être « %s »", TITRE_REPERES))
+    }
+    ordre <- suppressWarnings(as.integer(p$ordre))
+    if (length(ordre) != 1 || is.na(ordre) || ordre <= length(dep$collections)) {
+      arreter_regle(chemin, "en-tête", sprintf(
+        "order doit dépasser %d, le nombre de collections : la page vient après elles", length(dep$collections)
+      ))
+    }
+  }
+  orphelines <- setdiff(fichiers, c(paste0(ids, ".qmd"), page_reperes))
   if (length(orphelines) > 0) {
     arreter_regle(paste0("depots/", orphelines[[1]]), "page", "aucune collection de depots.yml ne lui correspond")
+  }
+}
+
+# Les fiches de veille renvoient les dépôts qu'aucune collection ne présente à
+# la page des dépôts repérés : elle doit exister dès qu'il y en a un.
+valider_reperes <- function(veille, dep) {
+  hors <- character()
+  for (l in veille$liens) {
+    for (dp in depots_du_lien(l)) {
+      if (is.null(collection_du_depot(dep$collections, dp$nom))) hors <- c(hors, dp$nom)
+    }
+  }
+  fichiers <- vapply(dep$pages, function(p) p$fichier, character(1))
+  if (length(hors) > 0 && !(paste0(ID_REPERES, ".qmd") %in% fichiers)) {
+    arreter_regle("veille.yml", sprintf("dépôt %s", hors[[1]]), sprintf(
+      "un dépôt hors collection demande la page depots/%s.qmd (« %s »)", ID_REPERES, TITRE_REPERES
+    ))
   }
 }
 
@@ -571,5 +612,6 @@ valider_tout <- function(dossier = "data") {
   valider_veille(d$veille)
   valider_notions(d$notions)
   valider_depots(d$depots)
+  valider_reperes(d$veille, d$depots)
   invisible(d)
 }

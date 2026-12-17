@@ -42,7 +42,8 @@ website:
       contents:
         - auto: "notions"
     # Barre latérale des dépôts : le sommaire (depots/index.qmd), puis une page
-    # par collection, dans l'ordre de data/depots.yml (champ order de chaque page).
+    # par collection, dans l'ordre de data/depots.yml (champ order de chaque page),
+    # et enfin la page des dépôts repérés en veille (depots/veille.qmd).
     - id: depots
       title: "Dépôts"
       contents:

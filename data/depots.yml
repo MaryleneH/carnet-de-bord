@@ -11,6 +11,10 @@
 #     et trois textes : titre (ce que c'est), utile et retenir ;
 #   - chaque collection a sa page depots/<id>.qmd, au même titre, dont le champ
 #     order vaut son rang dans ce fichier ;
+#   - l'identifiant veille est réservé : depots/veille.qmd est la page des
+#     dépôts repérés en veille, tirée de data/veille.yml, qui ne reprend pas
+#     les dépôts déjà présentés ici. Son champ order dépasse le nombre de
+#     collections ;
 #   - confidentialité : aucun texte ne mentionne d'autre projet.
 
 collections:

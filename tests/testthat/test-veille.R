@@ -82,9 +82,17 @@ test_that("une fiche porte son ancre et liste les dépôts GitHub qu'elle prése
   expect_match(page, "- [proprio/banc](https://github.com/proprio/banc){hreflang=\"en\"} : un banc d'essai. ", fixed = TRUE)
   # un dépôt présent dans une collection renvoie à sa fiche détaillée
   expect_match(page, "[Fiche détaillée dans la collection [Essais](/depots/essais.qmd#depot-proprio-banc).]", fixed = TRUE)
+  # le pied de la fiche mène au premier dépôt hors collection, sur la page des dépôts repérés
+  expect_match(page, "[Voir dans Dépôts](/depots/veille.qmd#depot-proprio-outil){.veille-vers-depots}", fixed = TRUE)
+  expect_identical(lengths(regmatches(page, gregexpr("veille-vers-depots", page, fixed = TRUE))), 1L)
   # la fiche qui ne présente que le dépôt de son adresse n'a pas de liste
   d$veille$liens[[1]]$depots <- NULL
-  expect_false(grepl("veille-depots", page_veille(d), fixed = TRUE))
+  page <- page_veille(d)
+  expect_false(grepl("veille-depots", page, fixed = TRUE))
+  expect_match(page, "[Voir dans Dépôts](/depots/veille.qmd#depot-proprio-outil)", fixed = TRUE)
+  # quand une collection présente tous ses dépôts, la fiche mène à la fiche détaillée du premier
+  d$depots$collections[[1]]$depots <- list(list(nom = "proprio/outil"))
+  expect_match(page_veille(d), "[Voir dans Dépôts](/depots/essais.qmd#depot-proprio-outil)", fixed = TRUE)
 })
 
 test_that("on reconnaît le dépôt d'une adresse GitHub, et ce qu'il est", {

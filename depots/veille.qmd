@@ -1,0 +1,14 @@
+---
+title: "Repérés en veille"
+# après toutes les collections : order doit dépasser leur nombre dans data/depots.yml
+order: 100
+# pas de <section> autour des titres : les fiches gardent un balisage simple
+section-divs: false
+link-external-newwindow: true
+---
+
+```{r}
+#| output: asis
+source("R/pages.R", encoding = "UTF-8")
+cat(page_reperes(charger()))
+```
