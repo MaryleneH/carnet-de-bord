@@ -106,6 +106,16 @@ test_that("le sommaire de la rubrique ajoute la carte des dépôts repérés apr
   expect_false(grepl("en veille]", page, fixed = TRUE))
 })
 
+test_that("la fiche d'un dépôt que la veille présente aussi renvoie à la fiche de veille", {
+  d <- list(veille = veille_essai(), depots = projet_depots(list(collection_essai("essai", "Essai", 2))))
+  page <- page_collection(d, "essai")
+  expect_match(page, "[Cité dans ma veille]{.depot-veille-titre} [Deux bancs : comparer des modèles](/veille/index.qmd#lien-example-org-bancs)", fixed = TRUE)
+  # seul proprio/depot-1 est dans la veille : un seul renvoi, dans sa fiche
+  expect_identical(lengths(regmatches(page, gregexpr("{.depot-veille}", page, fixed = TRUE))), 1L)
+  expect_lt(regexpr("{.depot #depot-proprio-depot-1}", page, fixed = TRUE), regexpr("{.depot-veille}", page, fixed = TRUE))
+  expect_lt(regexpr("{.depot-veille}", page, fixed = TRUE), regexpr("{.depot #depot-proprio-depot-2}", page, fixed = TRUE))
+})
+
 test_that("la page des dépôts repérés vient après les collections, sous son titre", {
   cols <- list(collection_essai("un", "Un"), collection_essai("deux", "Deux"))
   pages <- list(list(id = "un", titre = "Un", ordre = 1), list(id = "deux", titre = "Deux", ordre = 2))
@@ -209,8 +219,9 @@ test_that("chaque dépôt de la veille se retrouve dans la rubrique, et sa fiche
         expect_match(reperes, paste0("::: {.repere #", ancre_depot(dp$nom), "}"), fixed = TRUE, info = dp$nom)
         expect_match(reperes, paste0("](/veille/index.qmd#", ancre_lien(l$url), ")"), fixed = TRUE, info = dp$nom)
       } else {
-        # dans une collection : la fiche de veille mène à sa fiche détaillée
+        # dans une collection : la fiche de veille mène à sa fiche détaillée, et celle-ci revient à la veille
         expect_match(veille, paste0("](", lien_collection(col), "#", ancre_depot(dp$nom), ")"), fixed = TRUE, info = dp$nom)
+        expect_match(page_collection(d, col$id), paste0("](/veille/index.qmd#", ancre_lien(l$url), ")"), fixed = TRUE, info = dp$nom)
       }
     }
   }

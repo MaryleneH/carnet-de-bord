@@ -153,9 +153,25 @@ page_depots <- function(d) {
 
 ancre_depot <- function(nom) paste0("depot-", gsub("[^a-z0-9]+", "-", tolower(nom)))
 
-fiche_depot <- function(dp, rang) {
+# La fiche de veille qui présente aussi un dépôt (une au plus), ou NULL.
+fiche_veille_du_depot <- function(veille, nom) {
+  for (l in veille$liens) {
+    for (dp in depots_du_lien(l)) if (identical(tolower(dp$nom), tolower(nom))) return(l)
+  }
+  NULL
+}
+
+# Une fiche de dépôt ; cite est la fiche de veille qui le présente aussi, s'il y en a une.
+fiche_depot <- function(dp, rang, cite = NULL) {
   mots <- if (length(dp$mots_cles) > 0) {
     paste0("[", paste(sprintf("[%s]{.depot-mot}", echapper_md(unlist(dp$mots_cles))), collapse = " "), "]{.depot-mots} ")
+  } else ""
+  veille <- if (!is.null(cite)) {
+    paste0(
+      "::: {.depot-veille}\n\n",
+      "[Cité dans ma veille]{.depot-veille-titre} [", echapper_md(cite$titre), "](/veille/index.qmd#", ancre_lien(cite$url), ")\n\n",
+      ":::\n\n"
+    )
   } else ""
   paste0(
     "::: {.depot #", ancre_depot(dp$nom), "}\n\n",
@@ -166,6 +182,7 @@ fiche_depot <- function(dp, rang) {
     "::: {.depot-volet .depot-utile}\n\n[En quoi il m'est utile]{.depot-volet-titre} ", dp$utile, "\n\n:::\n\n",
     "::: {.depot-volet .depot-retenir}\n\n[Ce que j'en retiens]{.depot-volet-titre} ", dp$retenir, "\n\n:::\n\n",
     ":::\n\n",
+    veille,
     "::: {.depot-pied}\n\n",
     mots,
     "[[Ouvrir sur GitHub]{.depot-bouton-texte}[ (s'ouvre dans un nouvel onglet)]{.visually-hidden}](",
@@ -200,7 +217,9 @@ page_collection <- function(d, id) {
     ":::\n\n",
     ":::\n\n"
   )
-  fiches <- vapply(seq_along(col$depots), function(i) fiche_depot(col$depots[[i]], i), character(1))
+  fiches <- vapply(seq_along(col$depots), function(i) {
+    fiche_depot(col$depots[[i]], i, fiche_veille_du_depot(d$veille, col$depots[[i]]$nom))
+  }, character(1))
   paste0(
     "::: {.depots-collection style=\"", style_collection(col), "\"}\n\n",
     entete,
