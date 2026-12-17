@@ -1642,3 +1642,58 @@ liens:
       le premier appel. Et un coût : comparer quatre esquisses se paie
       surtout en contexte relu.
     mots_cles: [harness, figures scientifiques, LaTeX, agents en parallèle, contexte, relecture, jugement humain, Claude Code, Codex]
+
+  - url: https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai
+    titre: "Unity Ontology : un même contexte métier, gouverné comme les données, pour tous les agents"
+    theme: contexte-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-17
+    resume: >-
+      Billet de Databricks (Matei Zaharia, Patrick Wendell, Raj Gossain,
+      Richard Tomlinson et Ken Wong, 16 décembre 2026) qui annonce Unity
+      Ontology, le nouveau nom de Genie Ontology, désormais intégrée au
+      catalogue Unity Catalog. Le constat : ce qui manque aux agents n'est
+      plus l'intelligence du modèle, mais le contexte métier. Selon le
+      Databricks AI Index, publié par l'éditeur, 75 % des entreprises
+      utilisent déjà au moins deux modèles d'IA ou environnements d'agents,
+      et ce contexte s'éparpille dans les consignes, les compétences
+      (skills), les mémoires et les modèles sémantiques de chacun :
+      « client actif » finit défini différemment selon l'agent, et une
+      correction faite à un endroit n'atteint pas les autres. L'ontologie
+      réunit des définitions gouvernées (domaines, pages, vues de
+      métriques) et des fragments appris automatiquement des données et de
+      leurs usages ; un classement, OntoRank, donne la priorité aux
+      définitions gouvernées. Tout agent compatible MCP peut y chercher du
+      contexte, signaler ce qui lui a servi et proposer une page en
+      brouillon, qu'un responsable du domaine relit avant de la publier. Les
+      fragments appris héritent des droits des données dont ils viennent : si
+      un utilisateur perd l'accès à une table, ses agents ne voient plus le
+      contexte qui en dérive. Chaque élément de contexte garde sa source. Les
+      définitions se gèrent aussi comme du code (dépôt versionné, pull
+      requests) et s'importent ou s'exportent en formats ouverts (RDF, OWL) ;
+      une première version open source est publiée sur une branche d'Unity
+      Catalog OSS. Chiffre annoncé : sur un banc d'essai de questions métier
+      conçu avec la société Turing, 91 % de bonnes réponses pour Genie, contre
+      45 % et 58 % pour deux agents de pointe, avec moins de la moitié des
+      tokens.
+    pourquoi: >-
+      Parce qu'il pose, à l'échelle d'une entreprise, le problème que le
+      laboratoire règle à la sienne : écrire une définition une seule fois, à
+      un seul endroit, et pouvoir remonter de chaque réponse à sa source. Le
+      laboratoire le fait avec sa fiche de faits et ses identifiants, Unity
+      Ontology avec des vues de métriques et des pages gouvernées. Le partage
+      des rôles est le même : l'agent propose une définition en brouillon, un
+      responsable du domaine la relit et la publie. Et gérer ces définitions
+      comme du code, relues par pull request, c'est déjà la pratique de ce
+      carnet. Pour la lecture de statisticienne, le chiffre phare est à
+      prendre avec prudence. Le banc d'essai a été conçu par l'éditeur avec un
+      partenaire ; le billet ne nomme pas les deux agents concurrents et ne
+      donne ni le nombre de questions ni d'intervalle. Surtout, la comparaison
+      n'isole pas l'effet de l'ontologie : rien n'indique que les concurrents
+      disposaient du même contexte. Il faudrait le même agent, avec et sans
+      l'ontologie, sur les mêmes questions : un plan apparié. Je retiens aussi
+      un risque : un fragment appris sans relecture peut propager une erreur à
+      tous les agents à la fois, d'où l'intérêt de faire passer les
+      définitions relues avant le reste.
+    mots_cles: [ontologie, contexte métier, couche sémantique, gouvernance, provenance, MCP, vues de métriques, relecture humaine, plan apparié]
