@@ -105,6 +105,14 @@ themes:
       par les fournisseurs de modèles, comment elles sont détectées et
       arrêtées, et ce qu'il faut en retenir pour concevoir des agents sûrs.
 
+  - id: travail-avec-ia
+    titre: Travailler avec l'IA
+    couleur: bleu
+    description: >-
+      Ce que l'IA change pour les personnes qui travaillent avec elle : le
+      rythme du travail, la charge mentale de qui relit et supervise les
+      agents, l'organisation des équipes.
+
 liens:
   - url: https://a2ui.org/quickstart/step-by-step/
     titre: "A2UI : démarrage pas à pas"
@@ -1697,3 +1705,69 @@ liens:
       tous les agents à la fois, d'où l'intérêt de faire passer les
       définitions relues avant le reste.
     mots_cles: [ontologie, contexte métier, couche sémantique, gouvernance, provenance, MCP, vues de métriques, relecture humaine, plan apparié]
+
+  - url: https://www.halfserious.com/blogue/contraction-du-travail-ia-fatigue-mentale
+    titre: "Contraction du travail : l'IA efface l'attente entre les étapes, et avec elle le temps de réflexion"
+    theme: travail-avec-ia
+    type: article
+    langue: fr
+    ajoute_le: 2026-12-18
+    resume: >-
+      Billet de Sébastien Hémond, directeur des opérations de HalfSerious,
+      publié le 17 décembre 2026. Il y a un an, monter une modélisation
+      financière complexe avec un cabinet de conseil lui prenait un mois ;
+      il fait aujourd'hui le même exercice seul avec l'IA, en deux à trois
+      heures, mais en sort « brûlé raide ». Il appelle « contraction du
+      travail » la disparition, grâce à l'IA, du temps d'attente entre les
+      étapes d'un projet : le temps passé à interagir reste à peu près le
+      même, c'est le délai entre les allers-retours qui fond. Or le cabinet
+      n'était pas lent : ce délai était aussi son temps de réflexion, celui
+      où l'idée mûrissait pendant qu'il faisait autre chose. Il cite une
+      étude du Boston Consulting Group, publiée en mars 2026 dans la Harvard
+      Business Review, qui a sondé 1 488 travailleurs américains à temps
+      plein. Elle nomme « AI brain fry » (le cerveau grillé par l'IA) une
+      fatigue mentale causée par l'utilisation ou la supervision excessive
+      d'outils d'IA, au-delà de notre capacité cognitive. Selon elle, 14 %
+      des répondants qui utilisent l'IA disent l'avoir vécue ; les plus
+      exposés jonglent avec plusieurs outils ou supervisent plusieurs
+      agents : les adoptants précoces, les plus enthousiastes. Parmi ceux
+      qui en souffrent, 34 % ont l'intention de quitter leur emploi, contre
+      25 % chez les autres. Ce n'est pas un burnout : c'est une fatigue
+      cognitive, pas une détresse physique et émotionnelle chronique. Sa
+      parade : terminer un bloc de travail, puis le laisser reposer au moins
+      une nuit avant d'y revenir, un délai cette fois choisi. Contracter le
+      travail sans donner aux gens les moyens de s'adapter mène selon lui
+      droit dans le mur : « ce gain de vitesse, on va le payer en humains ».
+      Enfin, augmenter une seule personne coupe surtout des coûts ; c'est en
+      augmentant une organisation entière qu'on crée de la valeur, là où se
+      posent la coordination et l'organisation du travail quand tout le
+      monde avance dix fois plus vite.
+    pourquoi: >-
+      Parce qu'il met un nom sur un coût que cachent les gains de vitesse,
+      et que le laboratoire y est exposé : s'il ramène une étude de
+      plusieurs semaines à un après-midi, il supprime aussi le temps où je
+      prends du recul sur les résultats. Et la fatigue que décrit l'étude
+      citée vient de l'usage des outils, mais aussi de leur supervision :
+      c'est le rôle que le laboratoire garde à l'humain, relire et valider
+      ce que produit l'agent. J'en retiens trois choses pour le laboratoire.
+      Ne pas valider une étude le jour où elle est produite, mais la relire
+      à froid le lendemain : le délai choisi de l'auteur. Rendre la
+      relecture moins coûteuse : montrer la source de chaque chiffre et ce
+      qui a changé, et laisser aux contrôles automatiques tout ce qui peut
+      l'être. Et garder peu d'outils et d'agents à surveiller à la fois :
+      selon Fortune et The Register, qui rendent compte de la même étude, la
+      productivité déclarée baisse au-delà de trois outils. Pour la lecture
+      de statisticienne, c'est un témoignage, publié par une entreprise qui
+      conclut sur une offre de services, et appuyé sur un sondage aux
+      réponses déclaratives. L'écart de 34 % contre 25 % décrit une
+      association, pas un effet : ceux qui disent vivre cette fatigue
+      diffèrent sans doute des autres par leur poste ou leur charge de
+      travail, qui pèsent aussi sur l'envie de partir, et le lien peut jouer
+      dans les deux sens ; une intention de départ n'est d'ailleurs pas un
+      départ. Même dans le cas le plus favorable, un tirage aléatoire simple
+      où les 14 % porteraient sur les 1 488 répondants, soit environ 208
+      personnes, cet écart de 9 points aurait un intervalle de confiance à
+      95 % d'environ 2 à 16 points. Le billet ne donne ni le mode de
+      recrutement des répondants ni de marge d'erreur : pour citer ces
+      chiffres, il faut remonter à l'étude elle-même.
+    mots_cles: [contraction du travail, charge cognitive, fatigue mentale, AI brain fry, supervision d'agents, relecture à froid, organisation du travail, sondage déclaratif, association et causalité, intervalle de confiance]
