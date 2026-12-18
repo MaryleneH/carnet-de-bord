@@ -293,14 +293,14 @@ Ce qui m'a débloquée, c'est l'exemple du taux de réponse d'une enquête, puis
 - **le commit date le pari** et prouve qu'il précède les mesures ;
 - **ce qui instruit, c'est l'écart** entre ce que j'attendais et ce qui arrive.
 
-J'ai écrit mes paris pour les cas 1 et 2, puis demandé ceux de Claude pour les six cas. Ils figurent dans le plan, chacun sous le nom de son auteur.
+J'ai écrit mes paris pour les cas 1 et 2, puis demandé ceux de l'IA qui m'accompagne pour les six cas. Ils figurent dans le plan, chacun sous le nom de son auteur.
 
 ### Ce que nous avons observé
 
 Les paris, confrontés aux résultats (les taux sont détaillés aux chapitres 8 à 13) :
 
 <!-- largeurs: 22,20,26,32 -->
-| Cas | Mon pari | Pari de Claude | Résultat |
+| Cas | Mon pari | Pari de l'IA | Résultat |
 | --- | --- | --- | --- |
 | 1, schéma imposé | 90 % | 100 % | 100 % (50/50) |
 | 1, mode JSON | 100 % | 96 % | 100 % (50/50) |
@@ -312,7 +312,7 @@ Les paris, confrontés aux résultats (les taux sont détaillés aux chapitres 8
 | 5, outil | — | 50 % ; 100 % | 100 % ; 100 % |
 | 6, embeddings | — | 100 % | 100 % (20/20) |
 
-Ma plus grande surprise : la consigne seule, à 0 % en lecture stricte, là où j'attendais 90 %. Claude, qui pariait 10 %, avait mieux prévu ce résultat. Mon pari n'était proche qu'en lecture tolérante : une fois retirée la clôture Markdown qui l'entourait, le JSON était correct 50 fois sur 50. Sur le cas 1, ses paris étaient plus proches du résultat que les miens trois fois sur quatre ; sur les consignes du cas 2, c'étaient les miens. Sur la stabilité et sur l'outil, ses paris sous-estimaient le modèle.
+Ma plus grande surprise : la consigne seule, à 0 % en lecture stricte, là où j'attendais 90 %. L'IA, qui pariait 10 %, avait mieux prévu ce résultat. Mon pari n'était proche qu'en lecture tolérante : une fois retirée la clôture Markdown qui l'entourait, le JSON était correct 50 fois sur 50. Sur le cas 1, ses paris étaient plus proches du résultat que les miens trois fois sur quatre ; sur les consignes du cas 2, c'étaient les miens. Sur la stabilité et sur l'outil, ses paris sous-estimaient le modèle.
 
 ### Pièges et bonnes pratiques
 

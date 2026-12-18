@@ -308,7 +308,7 @@ La correction de F11 a eu un effet visible plus tard : dans les paragraphes réd
 Trois gestes, dans cet ordre, avant le premier appel au modèle :
 
 1. **Compléter la section du cas 7** dans `banc/PLAN.md` : le nom de la campagne, `2026-11-24-gemma4-26b-moe-ecodef`, le serveur, le modèle, et la mention de la fiche vérifiée.
-2. **Écrire mes paris**, puis lire ceux de Claude, écrits la veille.
+2. **Écrire mes paris**, puis lire ceux de l'IA qui m'accompagne, écrits la veille.
 3. **Commiter le tout**, après avoir vérifié que la clé n'y figurait pas : commit `24a9ba2`, « docs: plan du cas 7 (consignes EcoDef) et prédictions ».
 
 Les règles de décision étaient déjà écrites : une consigne respectée moins de 19 fois sur 20 est confiée au code ; la décision sur la langue des consignes est confirmée si le français ne fait pas nettement moins bien que l'anglais ; les faits peuvent arriver par un outil si la fidélité y reste à 19 sur 20 au moins ; plus d'une réponse coupée par condition impose un écart déclaré.
@@ -327,7 +327,7 @@ Les règles de décision étaient déjà écrites : une consigne respectée moin
 
 > **Formule.** Avec des taux p₁ à p₆ indépendants, le taux de réussite simultanée vaut p₁ × p₂ × … × p₆. Six consignes à 18/20 donnent 0,9⁶ ≈ 0,53, soit environ 11 sur 20.
 
-Avec mes taux (18, 20, 20, 20, 17 et 19 sur 20), le produit donnait environ 14,5 sur 20 ; j'avais parié 16. Parier au-dessus du produit, c'est parier que les échecs se concentrent sur les mêmes réponses. Claude, avec des taux plus bas, obtenait un produit d'environ 25 %, soit 5 sur 20, et pariait 6, pour la même raison : les échecs se concentreraient sur les sujets à quatre chiffres.
+Avec mes taux (18, 20, 20, 20, 17 et 19 sur 20), le produit donnait environ 14,5 sur 20 ; j'avais parié 16. Parier au-dessus du produit, c'est parier que les échecs se concentrent sur les mêmes réponses. L'IA, avec des taux plus bas, obtenait un produit d'environ 25 %, soit 5 sur 20, et pariait 6, pour la même raison : les échecs se concentreraient sur les sujets à quatre chiffres.
 
 **Ce qu'est un écart « net ».** Le test exact de McNemar compare deux conditions sur les mêmes sujets en ne regardant que les paires discordantes.
 
@@ -336,7 +336,7 @@ Avec mes taux (18, 20, 20, 20, 17 et 19 sur 20), le produit donnait environ 14,5
 ### Ce que nous avons observé
 
 <!-- largeurs: 28,24,24,24 -->
-| Mesure (condition `fiche`) | Mon pari | Pari de Claude | Résultat (chapitre 6) |
+| Mesure (condition `fiche`) | Mon pari | Pari de l'IA | Résultat (chapitre 6) |
 | --- | --- | --- | --- |
 | Aucun chiffre hors de la fiche | 18/20 | 17/20 | 20/20 |
 | Un identifiant après chaque chiffre | 20/20 | 13/20 | 20/20 |
@@ -346,7 +346,7 @@ Avec mes taux (18, 20, 20, 20, 17 et 19 sur 20), le produit donnait environ 14,5
 | Ligne de source | 19/20 | 17/20 | 20/20 |
 | Les six à la fois | 16/20 | 6/20 | 20/20 |
 
-Pour les comparaisons, nous pariions tous deux qu'il n'y aurait pas d'écart net, ni avec l'outil, ni avec l'anglais, et aucune réponse coupée. Mes paris étaient bien plus proches du résultat que ceux de Claude, sans raison écrite pour la plupart : « par intuition ».
+Pour les comparaisons, nous pariions toutes deux qu'il n'y aurait pas d'écart net, ni avec l'outil, ni avec l'anglais, et aucune réponse coupée. Mes paris étaient bien plus proches du résultat que ceux de l'IA, sans raison écrite pour la plupart : « par intuition ».
 
 ### La question posée pendant la séance
 
@@ -386,7 +386,7 @@ LLM_JOURNAL=/tmp/repetition7/appels.jsonl \
 python3 -m banc --campagne repetition --cas ecodef --sortie /tmp/repetition7
 ```
 
-Soixante essais, soixante appels, en une seconde. Le tableau obtenu était identique, au chiffre près, à celui que Claude avait obtenu de son côté avec la même fiche corrigée.
+Soixante essais, soixante appels, en une seconde. Le tableau obtenu était identique, au chiffre près, à celui que l'IA avait obtenu de son côté avec la même fiche corrigée.
 
 **La campagne.** Après trois vérifications (la cible, la présence de la clé, le commit du plan en dernier), le banc a lancé les 60 appels réels :
 
@@ -410,7 +410,7 @@ Résultat : « 60 essais ; 60 appels envoyés en 58 s », et soixante lignes « 
 
 **Des variables qui ne valent que pour une commande.** Placées devant la commande, les variables ne s'appliquent qu'à elle : la vraie clé ne part pas vers le faux serveur, et les faux appels ne touchent pas le journal du dépôt.
 
-**Une doublure reproductible.** Le faux serveur ne tire pas ses fautes au hasard : il calcule l'empreinte SHA-256 du message reçu, et en déduit la faute éventuelle. Le même message produit donc toujours la même réponse. C'est ce qui a permis de comparer deux environnements : si le tableau de ma répétition différait de celui de Claude, ma fiche différait de la sienne.
+**Une doublure reproductible.** Le faux serveur ne tire pas ses fautes au hasard : il calcule l'empreinte SHA-256 du message reçu, et en déduit la faute éventuelle. Le même message produit donc toujours la même réponse. C'est ce qui a permis de comparer deux environnements : si le tableau de ma répétition différait de celui de l'IA, ma fiche différait de la sienne.
 
 **Ce que veut dire « réussi ».** Dans le journal du banc, « réussi » signifie : les six consignes respectées, et une réponse rédigée en français. « Envoyé » signifie que l'appel est parti au serveur ; « relu », qu'il a été lu dans le journal.
 
@@ -487,7 +487,7 @@ Vingt réussites sur vingt disent donc seulement que le taux d'échec est probab
 
 ### Ce que nous avons observé
 
-L'explication est une hypothèse, et elle se teste : refaire le cas avec une fiche aux valeurs non formatées, sans signe et en millions d'euros, et voir si les taux chutent. Elle explique aussi pourquoi mes paris étaient plus justes que ceux de Claude : Claude imaginait un modèle qui rédige en prose française naturelle (« en hausse de 9,4 % », « 25,1 milliards d'euros ») ; le modèle a recopié.
+L'explication est une hypothèse, et elle se teste : refaire le cas avec une fiche aux valeurs non formatées, sans signe et en millions d'euros, et voir si les taux chutent. Elle explique aussi pourquoi mes paris étaient plus justes que ceux de l'IA : elle imaginait un modèle qui rédige en prose française naturelle (« en hausse de 9,4 % », « 25,1 milliards d'euros ») ; le modèle a recopié.
 
 C'est de nouveau une question de validité, celle que j'avais soulevée au jour 2 à propos du cas des consignes : le test mesure-t-il ce que l'on croit mesurer ? Ici, il mesure le respect de consignes de forme quand l'entrée montre déjà la forme attendue. C'est utile, et c'est un argument pour la suite : si la forme vient de la fiche, autant que ce soit le code qui l'écrive.
 
@@ -1472,7 +1472,7 @@ Les deux contrôles ont donné le résultat attendu. Le `README.md` a reçu la d
 
 Onze commits sur la branche `jour-3`, puis le commit de fusion `19446e4`, qui a bien deux parents. Leur liste, avec leurs messages, est à l'annexe C.
 
-Le premier `git push origin jour-3` a échoué sur l'ambiguïté ; `git push origin tag jour-3` a réussi : « * [new tag] jour-3 -> jour-3 ». Une commande de vérification de Claude, `git rev-parse --short` avec deux révisions, a aussi échoué (« fatal: Needed a single revision »), sans conséquence : `--short` n'accepte qu'une révision à la fois, et `git ls-remote` faisait la même vérification.
+Le premier `git push origin jour-3` a échoué sur l'ambiguïté ; `git push origin tag jour-3` a réussi : « * [new tag] jour-3 -> jour-3 ». Une commande de vérification de l'IA, `git rev-parse --short` avec deux révisions, a aussi échoué (« fatal: Needed a single revision »), sans conséquence : `--short` n'accepte qu'une révision à la fois, et `git ls-remote` faisait la même vérification.
 
 Après la clôture, en préparant ce cours, nous avons trouvé un dernier défaut : le dessin de `docs/graphe.md` ne s'affiche pas sur GitHub (chapitre 10). Son correctif ouvrira le jour 4.
 
@@ -1641,7 +1641,7 @@ Source : EcoDef Statistiques n° 273, janvier 2026. Valeurs recopiées de la pub
 ### Les paris et les résultats
 
 <!-- largeurs: 34,22,22,22 -->
-| Prédiction | Mon pari | Pari de Claude | Résultat |
+| Prédiction | Mon pari | Pari de l'IA | Résultat |
 | --- | --- | --- | --- |
 | Fidélité en `fiche` | 18/20 | 17/20 | 20/20 |
 | Identifiants en `fiche` | 20/20 | 13/20 | 20/20 |
@@ -1654,7 +1654,7 @@ Source : EcoDef Statistiques n° 273, janvier 2026. Valeurs recopiées de la pub
 | `anglais` contre `fiche` | pas d'écart net | pas d'écart net | aucune paire discordante |
 | Réponses coupées | aucune | aucune | aucune |
 
-**Ce que les écarts apprennent.** Mes paris étaient plus proches du résultat, sans raison écrite pour la plupart. Ceux de Claude imaginaient un modèle qui rédige en prose française naturelle ; le modèle a recopié une fiche déjà formatée. Le produit des taux, sous indépendance, donnait environ 14,5 sur 20 pour mes paris et 5 sur 20 pour ceux de Claude. Nous avions tous deux parié au-dessus, en supposant des échecs concentrés sur les mêmes réponses. Il n'y a eu aucun échec.
+**Ce que les écarts apprennent.** Mes paris étaient plus proches du résultat, sans raison écrite pour la plupart. Ceux de l'IA imaginaient un modèle qui rédige en prose française naturelle ; le modèle a recopié une fiche déjà formatée. Le produit des taux, sous indépendance, donnait environ 14,5 sur 20 pour mes paris et 5 sur 20 pour ceux de l'IA. Nous avions toutes deux parié au-dessus, en supposant des échecs concentrés sur les mêmes réponses. Il n'y a eu aucun échec.
 
 ## Annexe B — Incidents, erreurs et correctifs
 
@@ -1672,7 +1672,7 @@ Source : EcoDef Statistiques n° 273, janvier 2026. Valeurs recopiées de la pub
 | 25/11, bloc 7 | « Le fil q1-premier existe déjà » | Fil lancé plus tôt | `etat`, `historique`, puis `decider` |
 | 25/11, bloc 8 | La sortie de Q2 introuvable | Elle porte le nom du fil, `panne-q2.md`, et n'existe qu'après validation | `etat`, puis réaffichage du texte |
 | 25/11, bloc 9 | « src refspec jour-3 matches more than one » | Une branche et une étiquette de même nom | `git push origin tag jour-3` |
-| 25/11, bloc 9 | « fatal: Needed a single revision » | `git rev-parse --short` avec deux révisions, dans une commande de Claude | Sans conséquence |
+| 25/11, bloc 9 | « fatal: Needed a single revision » | `git rev-parse --short` avec deux révisions, dans une commande de l'IA | Sans conséquence |
 | Après la séance | Le dessin de `docs/graphe.md` ne s'affiche pas sur GitHub | Codes invisibles du terminal de VS Code, capturés par `{ … } > fichier` | Correctif ci-dessous |
 
 ### Les erreurs du programme, corrigées pendant la séance

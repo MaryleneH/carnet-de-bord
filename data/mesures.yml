@@ -319,7 +319,7 @@ tableaux:
   - id: cas-ecodef-paris
     titre: Les paris, écrits avant la mesure
     source: {seance: 3, partie: annexe A}
-    colonnes: [Mesure en condition `fiche`, Mon pari, Pari de Claude, Résultat]
+    colonnes: [Mesure en condition `fiche`, Mon pari, Pari de l'IA, Résultat]
     lignes:
       - ["Aucun chiffre hors de la fiche", "18/20", "17/20", "20/20"]
       - ["Un identifiant après chaque chiffre", "20/20", "13/20", "20/20"]
@@ -328,7 +328,7 @@ tableaux:
       - ["Texte brut", "17/20", "19/20", "20/20"]
       - ["Ligne de source", "19/20", "17/20", "20/20"]
       - ["Les six à la fois", "16/20", "6/20", "20/20"]
-    note: "Mes paris, écrits par intuition, étaient les plus proches du résultat. Ceux de Claude supposaient un modèle qui rédige en prose libre ; le modèle a recopié la fiche."
+    note: "Mes paris, écrits par intuition, étaient les plus proches du résultat. Ceux de l'IA supposaient un modèle qui rédige en prose libre ; le modèle a recopié la fiche."
 
   - id: cas-ecodef-repetition
     titre: La répétition contre le faux serveur
