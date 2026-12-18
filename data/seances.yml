@@ -334,7 +334,7 @@ seances:
     numero: 4
     semaine: 1
     titre: Poser le cœur de la garantie sans modèle
-    statut: à planifier
+    statut: prévu
     objectif: >-
       Transformer la fiche de faits, saisie à la main, en registre de faits
       produit par du code : identifiant, valeur, unité, source et script de
@@ -344,6 +344,8 @@ seances:
     livrables:
       - Registre de faits
       - Rendu et contrôleur
+    # Première partie rédigée (blocs 0 à 6) ; la seconde suivra les blocs 7 à 10.
+    cours: /cours/seance-04-cours.md
   - {id: labo-05, projet: labo, numero: 5, semaine: 1, statut: prévu,
      titre: Traverser les neuf étapes,
      livrables: [Graphe complet, "Note d'une page en `.docx`"],
