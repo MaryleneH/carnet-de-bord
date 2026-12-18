@@ -1,6 +1,7 @@
 ---
-title: "Veille"
-subtitle: "Les liens que je garde, rangés par thème"
+# l'en-tête, titre compris, est dessiné par la page (R/veille.R), comme celui du
+# tableau de bord : pagetitle ne donne que le titre de l'onglet
+pagetitle: "Veille"
 page-layout: full
 # pas de <section> autour des titres : les fiches gardent un balisage simple
 section-divs: false
