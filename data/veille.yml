@@ -1845,3 +1845,83 @@ liens:
       celle-ci est gonflée par un déroulé de plus de 2,8 millions de tokens
       et que l'article ne donne pas de médiane.
     mots_cles: [harness, auto-amélioration, évolution modulaire, vérification avant l'arrêt, surapprentissage, isolement de l'évaluateur, coût en tokens, SWE-bench Lite, intervalle de Wilson, test de McNemar]
+
+  - url: https://cynkra.com/blog/2026-12-14-vendoring-one-commit-at-a-time/
+    titre: "Un commit amont à la fois : comment les paquets R duckdb et igraph suivent leur cœur C et C++"
+    theme: agents-de-codage
+    type: article
+    langue: en
+    ajoute_le: 2026-12-18
+    resume: >-
+      Billet de David Schoch, Maëlle Salmon et Kirill Müller (cynkra), publié
+      le 14 décembre 2026, premier d'une série de trois. Les paquets R duckdb
+      et igraph embarquent chacun une copie complète de la bibliothèque qu'ils
+      interfacent, ce qu'on appelle le vendoring : environ 4 200 fichiers pour
+      la bibliothèque C++ de DuckDB, 1 300 pour la bibliothèque C d'igraph. Le
+      paquet se compile ainsi partout sans bibliothèque installée, comme
+      l'attend le CRAN, la compilation est reproductible, et l'on peut
+      corriger le code C ou C++ là où R en a besoin. Ces corrections ne sont
+      jamais faites à la main dans la copie : chacune est un patch, rangé dans
+      un dossier numéroté, réappliqué à chaque mise à jour, proposé en amont
+      et retiré dès que l'amont l'a intégré. La plupart servent à respecter
+      les règles du CRAN (pas d'appel à exit(), rien sur stderr) ; d'autres
+      corrigent de vrais défauts, comme une chaîne copiée avant d'être
+      entièrement écrite, repérée par valgrind dans DuckDB. Surtout, la copie
+      avance d'un commit amont à la fois : si un test casse, on sait quel
+      changement en est la cause, et son message l'explique souvent. Depuis
+      mars 2024, duckdb compte ainsi environ 5 500 commits de ce type ; il en
+      a fallu 442 pour faire passer igraph de la version C 0.10.17 à la 1.0.1,
+      puis aux commits amont qui ont suivi. Les règles : un commit amont par
+      commit, ceux qui ne touchent pas la copie étant listés dans le suivant ;
+      chaque commit passe seul tous les tests, un correctif étant fondu dans
+      le commit qu'il répare pour que git bisect reste fiable ; hors fichiers
+      régénérés, le diff montre exactement ce qui a changé côté R. Quand
+      quelque chose casse, on corrige dans cet ordre : un patch, les
+      définitions du générateur de code, le code R, les instantanés de tests
+      après vérification, et seulement en dernier recours les tests eux-mêmes,
+      avec un commentaire qui renvoie au commit amont responsable. Les commits
+      sont préparés sur une pile rejouée dans un dépôt dérivé (fork), et une
+      branche main-green n'avance que sur des commits qui ont passé ; les
+      versions publiées sur le CRAN partent de branches à part. L'essentiel du
+      travail courant est fait par un agent de codage qui suit une procédure
+      écrite, les gestes difficiles à défaire restant aux mainteneurs : ce
+      sera l'objet du deuxième billet.
+    depots:
+      - nom: duckdb/duckdb-r
+        quoi: >-
+          le paquet R de DuckDB, qui embarque une copie des sources C++ de la
+          base (environ 4 200 fichiers, dans src/duckdb/) et la fait avancer
+          d'un commit amont à la fois depuis mars 2024. Ses patchs vivent dans
+          un dossier numéroté ; la branche de développement et chaque ligne de
+          versions maintenue ont leur pile de commits et leur branche
+          « -green », publiée sur R-universe
+      - nom: igraph/rigraph
+        quoi: >-
+          le paquet R d'igraph, bibliothèque C d'analyse de réseaux, qui
+          embarque sa copie de la bibliothèque (environ 1 300 fichiers, dans
+          src/vendor/cigraph/). Une grande part de son code d'interface est
+          générée par stimulus, un script Python, à partir des définitions de
+          fonctions livrées avec les sources : chaque commit amont régénère
+          donc aussi du code R, vérifié par les tests
+    pourquoi: >-
+      Parce que c'est une discipline de traçabilité, celle du laboratoire
+      appliquée au code : un changement à la fois, pour attribuer chaque écart
+      à sa cause, comme le laboratoire rattache chaque chiffre à sa source.
+      Elle se transpose aux données publiques dont dépend une étude : garder
+      une copie des fichiers sources, ne jamais la corriger à la main, ranger
+      chaque correction dans un script à part, rejoué à chaque mise à jour et
+      signalé au producteur, et faire avancer la copie une version à la fois,
+      chaque fois contrôlée. Je retiens aussi l'ordre des corrections, où
+      modifier un test vient en dernier et toujours avec sa raison, et le
+      partage des rôles que je veux pour le laboratoire : l'agent fait le
+      travail courant en suivant une procédure écrite, l'humain garde les
+      gestes qu'on ne peut pas défaire. Pour la lecture de statisticienne, la
+      règle « chaque commit est vert » a une raison mathématique : git bisect
+      cherche le commit fautif par dichotomie, en coupant l'historique en deux
+      à chaque test, si bien que treize tests suffisent au pire parmi les
+      5 500 commits de duckdb. Mais la dichotomie suppose un seul passage du
+      vert au rouge : un commit rouge qui n'est pas la régression peut
+      l'arrêter sur un faux coupable. Le billet ne chiffre pas encore ce que
+      coûte la méthode (temps de calcul, part des commits à corriger) ; la
+      suite est annoncée.
+    mots_cles: [vendoring, paquets R, CRAN, DuckDB, igraph, patchs, intégration continue, git bisect, dichotomie, agent de codage, traçabilité]
