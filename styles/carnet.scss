@@ -184,6 +184,7 @@ $plage-latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+0
   --c-teinte-vert: #{rgba($clair-vert, 0.12)};
   --c-teinte-gris: #{rgba($clair-gris, 0.14)};
   --c-teinte-violet: #{rgba($clair-violet, 0.10)};
+  --c-surligne: #{rgba($clair-accent, 0.3)};
   --bs-body-bg: var(--c-fond);
   --bs-body-color: var(--c-texte);
   --bs-border-color: var(--c-bordure);
@@ -226,6 +227,7 @@ $plage-latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+0
     --c-teinte-vert: #{rgba($sombre-vert, 0.13)};
     --c-teinte-gris: #{rgba($sombre-gris, 0.13)};
     --c-teinte-violet: #{rgba($sombre-violet, 0.13)};
+    --c-surligne: #{rgba($sombre-accent, 0.34)};
   }
 }
 
@@ -1046,34 +1048,174 @@ main code.sourceCode > span, main code.sourceCode span:not([class]) { color: var
 .nav-page a, .nav-page .nav-page-text, .nav-page .bi { color: var(--c-lien); }
 
 // ── Veille ─────────────────────────────────────────────────────────────────
-// Une bibliothèque de liens : recherche et thèmes à gauche (colonne collante
-// sur ordinateur, pilules défilantes sur téléphone), fiches à droite.
+// Une bibliothèque de liens, sur le principe « vue d'ensemble d'abord,
+// détails à la demande » : le dernier ajout à la une ; la recherche et les
+// thèmes dans une colonne collante ; au-dessus des fiches, le format, la
+// langue, le classement et l'affichage. veille/filtre.js pose .veille-active
+// et replie chaque fiche sur son titre et le début de son résumé ; sans lui,
+// la page reste une liste complète, toutes fiches ouvertes.
 
-.veille-chiffres {
-  display: block;
-  margin: -0.4rem 0 2.5rem;
-  font-size: 0.94rem;
-  color: var(--c-texte-doux);
-}
+// En-tête
+.veille-hero { margin-bottom: 3.75rem; }
+// dans la pastille (une boîte flex), l'écart remplace les espaces autour du point médian
+.veille-chiffres { column-gap: 0.4em; }
 .veille-chiffre { white-space: nowrap; }
 
+// Le dernier ajout, à la une : une carte sombre, éclairée par la couleur de
+// son thème. Toute la carte mène à sa fiche.
+.veille-une {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 17.5rem;
+  padding: 1.6rem 1.75rem;
+  border-radius: $rayon;
+  background-color: var(--c-phare);
+  color: var(--c-sur-phare);
+  box-shadow: 0 30px 60px -34px rgba(23, 26, 58, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+// le halo de la couleur du thème, dans le coin
+.veille-une::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -55%;
+  right: -35%;
+  width: 95%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c-theme), transparent);
+  opacity: 0.6;
+  transition: transform 0.5s ease;
+}
+.veille-une:hover { transform: translateY(-3px); box-shadow: 0 36px 70px -34px rgba(23, 26, 58, 0.8); }
+.veille-une:hover::before { transform: scale(1.12); }
+.veille-une p { margin: 0; }
+// l'icône du format, en filigrane
+.veille-une-icone {
+  position: absolute;
+  z-index: -1;
+  right: 1.4rem;
+  bottom: 1.2rem;
+  width: 7.5rem;
+  height: 7.5rem;
+  color: var(--c-sur-phare);
+  opacity: 0.1;
+}
+.veille-une-icone svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.veille-une .veille-une-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.veille-une-surtitre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--c-phare-doux);
+}
+.veille-une-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.65rem;
+  border-radius: $pilule;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.veille-une-theme::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--c-theme);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+.veille-une .veille-une-titre {
+  margin-top: auto;
+  font-family: $police-titre;
+  font-size: clamp(1.5rem, 1.05rem + 1.1vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+a.veille-une-lien, a.veille-une-lien:hover { color: inherit; text-decoration: none; }
+a.veille-une-lien::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+.veille-une:hover .veille-une-lien {
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+}
+// le contour de focus se dessine dans la carte, en blanc sur le fond sombre
+main a.veille-une-lien:focus-visible { outline: none; }
+main a.veille-une-lien:focus-visible::after { outline: 3px solid var(--c-sur-phare); outline-offset: -7px; }
+.veille-une-meta { font-size: 0.92rem; color: var(--c-phare-doux); }
+.veille-une .veille-une-action {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.45rem 0 1.15rem;
+  border-radius: $pilule;
+  background-color: var(--c-accent);
+  color: var(--c-sur-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.veille-une-fleche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--c-sur-accent);
+  color: var(--c-accent);
+  transition: transform 0.2s ease;
+}
+.veille-une:hover .veille-une-fleche { transform: translateX(3px); }
+
+// Deux colonnes sur ordinateur : les outils, puis la liste
 .veille {
   display: grid;
   // minmax(0, …) : la rangée de pilules défile au lieu d'élargir la page
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
-
 .veille-outils { min-width: 0; }
+.veille-liste { min-width: 0; scroll-margin-top: 6rem; }
 
 .veille-etiquette {
   display: block;
   margin: 0 0 0.6rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--c-texte-doux);
 }
 
+// Recherche
 .veille-recherche { margin-bottom: 2rem; }
 .veille-champ { position: relative; }
 .veille-loupe {
@@ -1092,37 +1234,89 @@ main code.sourceCode > span, main code.sourceCode span:not([class]) { color: var
 #veille-recherche {
   width: 100%;
   height: 3rem;
-  padding: 0 1rem 0 2.75rem;
+  padding: 0 2.9rem 0 2.75rem;
   font-family: $police-texte;
   font-size: 0.97rem;
   color: var(--c-texte);
   background-color: var(--c-surface);
   border: 1.5px solid var(--c-bordure-champ);
   border-radius: $pilule;
-  transition: border-color 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 #veille-recherche::placeholder { color: var(--c-texte-doux); opacity: 1; }
-#veille-recherche:hover, #veille-recherche:focus { border-color: var(--c-plein); }
+// le bouton « Effacer la recherche » remplace celui du navigateur
+#veille-recherche::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+#veille-recherche:hover { border-color: var(--c-plein); }
+#veille-recherche:focus { border-color: var(--c-plein); box-shadow: 0 0 0 4px var(--c-fond-doux); }
 #veille-recherche:focus-visible { border-radius: $pilule; }
-
-.veille-filtres { display: flex; flex-direction: column; gap: 0.25rem; }
-.veille-filtre {
+// le raccourci « / », rappelé tant que le champ attend
+.veille-raccourci {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  transform: translateY(-50%);
+  font-family: $police-code;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--c-texte-doux);
+  background-color: var(--c-fond-doux);
+  border: 1px solid var(--c-bordure);
+  border-radius: 0.45rem;
+  box-shadow: none;
+  pointer-events: none;
+}
+#veille-recherche:focus ~ .veille-raccourci,
+#veille-recherche:not(:placeholder-shown) ~ .veille-raccourci { display: none; }
+.veille-effacer {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  transform: translateY(-50%);
+  color: var(--c-texte-doux);
+  background-color: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.veille-effacer:hover { color: var(--c-titre); background-color: var(--c-fond-doux); }
+.veille-effacer svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+// Thèmes : une pastille, un nom, un nombre de liens et une jauge, qui suit
+// la recherche et les filtres (veille/filtre.js)
+.veille-filtres { display: flex; flex-direction: column; gap: 0.15rem; }
+.veille-filtre {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "pastille nom compte" ". barre barre";
+  align-items: center;
+  column-gap: 0.7rem;
   width: 100%;
   min-height: 44px;
-  padding: 0.5rem 0.95rem;
+  padding: 0.5rem 0.85rem 0.45rem;
   font-family: $police-texte;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.3;
   text-align: left;
   color: var(--c-texte);
   background-color: transparent;
   border: 1.5px solid transparent;
-  border-radius: $pilule;
+  border-radius: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .veille-filtre:hover { background-color: var(--c-fond-doux); }
 .veille-filtre[aria-pressed="true"] {
@@ -1130,8 +1324,10 @@ main code.sourceCode > span, main code.sourceCode span:not([class]) { color: var
   color: var(--c-titre);
   background-color: var(--c-surface);
   border-color: var(--c-plein);
+  box-shadow: 0 8px 20px -14px rgba(23, 26, 58, 0.5);
 }
 .veille-pastille {
+  grid-area: pastille;
   flex: none;
   width: 0.7rem;
   height: 0.7rem;
@@ -1142,25 +1338,180 @@ main code.sourceCode > span, main code.sourceCode span:not([class]) { color: var
   background-color: transparent;
   box-shadow: inset 0 0 0 1.5px var(--c-texte-doux);
 }
-.veille-filtre-nom { flex: 1; }
+.veille-filtre-nom { grid-area: nom; }
 .veille-filtre-compte {
-  font-size: 0.84rem;
-  font-weight: 500;
+  grid-area: compte;
+  font-size: 0.82rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--c-texte-doux);
 }
+.veille-filtre-barre {
+  grid-area: barre;
+  display: block;
+  height: 3px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-radius: $pilule;
+  background-color: var(--c-fond-doux);
+}
+.veille-filtre-barre > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--c-theme);
+  transition: width 0.35s ease;
+}
+// un thème sans lien pour la recherche en cours
+.veille-filtre.est-vide .veille-filtre-nom { color: var(--c-texte-doux); }
+.veille-filtre.est-vide .veille-pastille { opacity: 0.35; }
 
-.veille-liste { min-width: 0; max-width: 48rem; }
-.veille-statut {
-  margin: 0 0 1.25rem;
-  font-size: 0.94rem;
+// En-tête de la liste : le nombre de liens, les réglages, les filtres actifs.
+// Sur ordinateur et tablette, en deux rangées séparées d'un trait : le format,
+// la langue et le classement ; puis le nombre de liens, les filtres actifs et
+// l'affichage. Sur téléphone, les réglages passent derrière un bouton.
+.veille-tete-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0 0 2rem;
+}
+.veille-choix { display: flex; flex-direction: column; min-width: 0; }
+.veille-choix .veille-etiquette { margin-bottom: 0.45rem; }
+.veille-select-cadre { position: relative; display: block; }
+.veille-select-cadre::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--c-texte-doux);
+  border-bottom: 2px solid var(--c-texte-doux);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.veille-select {
+  min-height: 2.75rem;
+  padding: 0 2.6rem 0 1.05rem;
+  font-family: $police-texte;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--c-titre);
+  background-color: var(--c-surface);
+  border: 1.5px solid var(--c-bordure-champ);
+  border-radius: $pilule;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease;
+}
+.veille-select:hover { border-color: var(--c-plein); }
+.veille-select:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+// boutons segmentés : la bordure transparente agrandit la cible sans grossir la pastille
+.veille-segments { display: inline-flex; border-radius: $pilule; background-color: var(--c-fond-doux); }
+.veille-segment {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-family: $police-texte;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
   color: var(--c-texte-doux);
+  background-color: transparent;
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-radius: $pilule;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.veille-segment:hover { color: var(--c-titre); }
+.veille-segment[aria-pressed="true"] {
+  color: var(--c-titre);
+  background-color: var(--c-surface);
+  box-shadow: inset 0 0 0 1px var(--c-bordure);
+}
+.veille-statut {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-titre);
 }
 .veille-statut:empty { display: none; }
+.veille-actifs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.veille-actif {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0 0.55rem 0 0.9rem;
+  font-family: $police-texte;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--c-sur-plein);
+  background-color: var(--c-plein);
+  border: 0;
+  border-radius: $pilule;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.veille-actif:hover { opacity: 0.88; }
+.veille-actif-type { font-weight: 500; opacity: 0.78; }
+.veille-actif svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.veille-actif-theme::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--c-theme);
+  box-shadow: 0 0 0 2px var(--c-sur-plein);
+}
+.veille-tout-effacer {
+  min-height: 2.35rem;
+  padding: 0 0.5rem;
+  font-family: $police-texte;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--c-titre);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+// « Filtrer et classer » : sur téléphone seulement (plus bas)
+.veille-affiner { display: none; }
 
-// Thèmes
-.veille-theme + .veille-theme { margin-top: 3.5rem; }
-main.content h2.veille-theme-titre {
+@media (min-width: 768px) {
+  .veille-tete-liste { align-items: flex-end; column-gap: 1.25rem; }
+  // les réglages se rangent directement dans l'en-tête de liste
+  .veille-barre { display: contents; }
+  .veille-choix-liste, .veille-choix-tri { order: 1; }
+  .veille-choix-tri { margin-left: auto; }
+  .veille-active .veille-tete-liste::before {
+    content: "";
+    order: 2;
+    flex: 1 1 100%;
+    height: 1.5px;
+    margin: 0.35rem 0 0.1rem;
+    background-color: var(--c-bordure);
+  }
+  .veille-statut { order: 3; align-self: center; }
+  .veille-choix-affichage { order: 4; flex-direction: row; align-items: center; gap: 0.75rem; margin-left: auto; }
+  .veille-choix-affichage .veille-etiquette { margin: 0; }
+  // les filtres actifs, sur leur propre rangée : l'affichage ne bouge pas
+  .veille-actifs { order: 5; flex: 1 1 100%; }
+}
+
+// Groupes : un thème, ou un mois quand la liste est classée par date
+.veille-theme, .veille-mois { scroll-margin-top: 6rem; }
+.veille-theme + .veille-theme, .veille-mois + .veille-mois { margin-top: 3.25rem; }
+main.content h2.veille-theme-titre, main.content h2.veille-mois-titre {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
@@ -1168,6 +1519,7 @@ main.content h2.veille-theme-titre {
   font-size: 1.9rem;
   letter-spacing: -0.025em;
 }
+main.content h2.veille-mois-titre { margin-bottom: 1.1rem; }
 main.content h2.veille-theme-titre::before {
   content: "";
   flex: none;
@@ -1184,50 +1536,128 @@ main.content h2.veille-theme-titre::before {
   font-weight: 500;
   letter-spacing: 0;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: var(--c-texte-doux);
 }
 .veille-theme-description {
   display: block;
+  max-width: 44rem;
   margin: 0.25rem 0 1.25rem;
   font-size: 1.02rem;
   line-height: 1.5;
   color: var(--c-texte-doux);
 }
 
-// Fiches
+// Fiches : l'icône du format à gauche ; à droite, la description, le titre,
+// puis le résumé et les détails ; le bouton qui les ouvre, en haut à droite.
 .veille-lien {
-  margin: 0 0 1rem;
-  padding: 1.5rem 1.6rem 1.35rem;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icone meta    bouton"
+    "icone titre   bouton"
+    ".     extrait extrait"
+    ".     resume  resume"
+    ".     details details";
+  column-gap: 1.1rem;
+  margin: 0 0 0.75rem;
+  padding: 1.25rem 1.35rem 1.3rem 1.25rem;
   background-color: var(--c-surface);
   border: 1.5px solid var(--c-bordure);
-  border-radius: $rayon;
+  border-radius: 1.35rem;
   // une fiche visée par son ancre (#lien-…) s'arrête sous la barre de navigation
   scroll-margin-top: 6rem;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-.veille-lien:hover { border-color: var(--c-plein); }
-.veille-lien:target { border-color: var(--c-theme); box-shadow: 0 0 0 4px var(--c-fond-doux); }
-
-.veille-lien > p:first-child { margin: 0 0 0.6rem; }
+.veille-lien:target { border-color: var(--c-theme); box-shadow: 0 0 0 4px var(--c-theme-teinte); }
+.veille-icone {
+  grid-area: icone;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  color: var(--c-theme-texte);
+  background-color: var(--c-theme-teinte);
+}
+.veille-icone svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+// Le point médian ouvre chaque élément, dans une marge que le paragraphe rogne :
+// quand la ligne se coupe, celui qui commencerait la ligne suivante disparaît,
+// et aucune ligne ne finit sur un point.
+.veille-lien > p:first-of-type { grid-area: meta; margin: 0.1rem 0 0.3rem; overflow: hidden; }
 .veille-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.55rem;
-  font-size: 0.84rem;
+  row-gap: 0.2rem;
+  margin-left: -1.1rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--c-texte-doux);
 }
-// le point médian finit l'élément : une ligne coupée ne commence jamais par lui
-.veille-meta > span:not(:last-child)::after { content: "·"; margin-left: 0.55rem; }
-.veille-domaine { font-weight: 700; color: var(--c-titre); }
+// chaque élément tient sur une ligne, son point avec lui ; trop long pour
+// l'écran (un nom de site, un thème), il s'abrège
+.veille-meta > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.veille-meta > span:not(.veille-carte-theme)::before {
+  content: "·";
+  content: "·" / "";
+  display: inline-block;
+  width: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--c-texte-doux);
+}
+// après la pastille du thème (liste classée par date), un simple espace : le
+// point reste en place, invisible, pour qu'un retour à la ligne le rogne encore
+.veille-tri-date .veille-meta > .veille-carte-theme + span::before { visibility: hidden; }
+.veille-type { font-weight: 700; color: var(--c-theme-texte); }
+.veille-domaine { font-weight: 600; color: var(--c-texte); }
+// le thème de la fiche ne se montre que dans la liste classée par date
+.veille-carte-theme { display: none; }
+.veille-tri-date .veille-carte-theme {
+  display: block;
+  // compense la marge rognée de la ligne
+  margin-left: 1.1rem;
+  padding: 0.1rem 0.6rem 0.1rem 0.5rem;
+  border-radius: $pilule;
+  color: var(--c-theme-texte);
+  background-color: var(--c-theme-teinte);
+  font-weight: 700;
+}
+.veille-carte-theme::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.4rem;
+  vertical-align: 0.06em;
+  border-radius: 50%;
+  background-color: var(--c-theme);
+}
 
 main.content h3.veille-titre {
-  margin: 0 0 0.6rem;
-  font-size: 1.45rem;
+  grid-area: titre;
+  margin: 0;
+  font-size: 1.28rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
 }
 h3.veille-titre a {
   color: var(--c-titre);
@@ -1251,63 +1681,124 @@ h3.veille-titre a::after {
 }
 h3.veille-titre a:hover::after { color: var(--c-titre); transform: translate(2px, -2px); }
 
-.veille-resume p {
-  margin: 0 0 0.9rem;
-  font-size: 1.02rem;
-  line-height: 1.6;
+// le bouton qui ouvre ou referme une fiche (ajouté par veille/filtre.js)
+.veille-deplier {
+  grid-area: bouton;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.3rem -0.4rem 0 0.6rem;
+  padding: 0;
+  color: var(--c-texte-doux);
+  background-color: transparent;
+  border: 1.5px solid var(--c-bordure);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
+.veille-deplier svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.veille-lien:hover .veille-deplier, .veille-deplier:hover { color: var(--c-titre); border-color: var(--c-plein); }
+.veille-deplier[aria-expanded="true"] { color: var(--c-sur-plein); background-color: var(--c-plein); border-color: var(--c-plein); }
+.veille-lien:hover .veille-deplier[aria-expanded="true"] { color: var(--c-sur-plein); }
+.veille-deplier[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.veille-resume { grid-area: resume; margin-top: 0.6rem; }
+.veille-resume p { max-width: 46rem; margin: 0 0 0.85rem; font-size: 1rem; line-height: 1.62; }
+.veille-resume > :last-child, .veille-resume p:last-child { margin-bottom: 0; }
 // les dépôts présentés par la fiche : leur nom en police de code, puis ce qu'ils sont
-.veille-depots ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.veille-depots ul { max-width: 46rem; margin: 0.85rem 0 0; padding-left: 1.2rem; }
 .veille-depots li { margin-bottom: 0.55rem; font-size: 0.98rem; line-height: 1.58; }
+.veille-depots li:last-child { margin-bottom: 0; }
 .veille-depots li::marker { color: var(--c-theme); }
 .veille-depots li > a:first-child { font-family: $police-code; font-size: 0.88em; font-weight: 600; overflow-wrap: anywhere; }
 .veille-depot-renvoi { color: var(--c-texte-doux); }
+
+.veille-details { grid-area: details; margin-top: 1.15rem; }
 .veille-pourquoi {
-  margin: 0 0 1rem;
-  padding: 0.9rem 1.1rem;
+  max-width: 46rem;
+  margin: 0 0 1.1rem;
+  padding: 0.95rem 1.15rem 1rem;
   border-radius: $rayon-moyen;
-  background-color: var(--c-fond-doux);
+  background-color: var(--c-theme-teinte);
 }
-.veille-pourquoi p {
-  margin: 0;
-  font-size: 0.97rem;
-  line-height: 1.58;
-}
+.veille-pourquoi:last-child { margin-bottom: 0; }
+.veille-pourquoi p { margin: 0; font-size: 0.97rem; line-height: 1.6; }
 .veille-pourquoi-titre {
   display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--c-titre);
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-theme-texte);
 }
 .veille-pied p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.6rem 1rem;
   margin: 0;
 }
 .veille-mots { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .veille-mot {
-  padding: 0.12rem 0.65rem;
+  padding: 0.15rem 0.65rem;
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--c-texte-doux);
   border: 1.5px solid var(--c-bordure);
   border-radius: $pilule;
 }
-.veille-date {
-  margin-left: auto;
-  font-size: 0.82rem;
-  color: var(--c-texte-doux);
+// un mot-clé que d'autres fiches partagent : un filtre, avec son nombre de liens
+button.veille-mot-partage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.3rem 0.15rem 0.65rem;
+  font-family: $police-texte;
+  font-weight: 600;
+  color: var(--c-titre);
+  background-color: var(--c-surface);
+  border-color: var(--c-bordure-champ);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+button.veille-mot-partage:hover { border-color: var(--c-plein); background-color: var(--c-fond-doux); }
+.veille-mot-nombre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: $pilule;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-texte-doux);
+  background-color: var(--c-fond-doux);
+}
+button.veille-mot-partage[aria-pressed="true"] { color: var(--c-sur-plein); background-color: var(--c-plein); border-color: var(--c-plein); }
+button.veille-mot-partage[aria-pressed="true"] .veille-mot-nombre { color: inherit; background-color: rgba(255, 255, 255, 0.22); }
 // renvoi vers la rubrique Dépôts, pour une fiche qui présente des dépôts GitHub
 a.veille-vers-depots {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.8rem;
-  font-size: 0.82rem;
+  margin-left: auto;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--c-titre);
   text-decoration: none;
@@ -1319,13 +1810,148 @@ a.veille-vers-depots::after { content: "→"; content: "→" / ""; }
 a.veille-vers-depots:hover { color: var(--c-titre); background-color: var(--c-marche); }
 .veille-liste > p:last-child { margin-top: 2.5rem; }
 
+// Recherche : l'extrait qui explique pourquoi une fiche repliée répond, et
+// les termes trouvés, surlignés (CSS Custom Highlight API ; <mark> dans l'extrait)
+.veille-extrait {
+  grid-area: extrait;
+  max-width: 46rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--c-texte-doux);
+}
+.veille-extrait-source {
+  margin-right: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-theme-texte);
+}
+mark.veille-marque {
+  padding: 0 0.08em;
+  border-radius: 0.2em;
+  color: inherit;
+  background-color: var(--c-surligne);
+}
+::highlight(veille) { background-color: var(--c-surligne); }
+
+// Fiches repliées (veille/filtre.js) : le titre et, en « Aperçus », deux
+// lignes de résumé ; en « Titres », le titre seul ; un clic les ouvre.
+.veille-active {
+  .veille-lien:not(.est-ouverte) {
+    cursor: pointer;
+    .veille-details { display: none; }
+    .veille-resume > :not(:first-child) { display: none; }
+  }
+  .veille-lien:not(.est-ouverte):hover {
+    border-color: var(--c-bordure-champ);
+    box-shadow: 0 16px 34px -24px rgba(23, 26, 58, 0.5);
+  }
+  &.veille-vue-apercus .veille-lien:not(.est-ouverte) .veille-resume p:first-child {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    color: var(--c-texte-doux);
+  }
+  // « Titres » : une liste serrée, un trait fin entre deux fiches (leurs bords
+  // se superposent ; un pixel entier, pour qu'ils tombent l'un sur l'autre) ;
+  // une fiche ouverte redevient une carte
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    margin-bottom: -1px;
+    padding: 0.85rem 0.6rem 0.9rem;
+    background-color: transparent;
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte):hover {
+    background-color: var(--c-surface);
+    border-color: var(--c-bordure);
+    box-shadow: none;
+  }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) .veille-icone {
+    align-self: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem;
+  }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) .veille-icone svg { width: 1.15rem; height: 1.15rem; }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) .veille-deplier { align-self: center; margin-top: 0; }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) .veille-resume { display: none; }
+  &.veille-vue-titres .veille-lien:not(.est-ouverte) h3.veille-titre { font-size: 1.1rem; }
+  &.veille-vue-titres .veille-lien.est-ouverte { margin: 0.75rem 0; }
+  // pendant une recherche, l'extrait remplace l'aperçu du résumé
+  .veille-lien.a-extrait:not(.est-ouverte) .veille-resume { display: none; }
+  .veille-lien.est-ouverte .veille-extrait { display: none; }
+  .veille-lien.est-ouverte .veille-details { animation: veille-apparait 0.25s ease both; }
+}
+@keyframes veille-apparait {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+// Aucun résultat
+.veille-vide {
+  margin: 0 0 2rem;
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  border: 1.5px dashed var(--c-bordure-champ);
+  border-radius: $rayon;
+}
+.veille-vide p { max-width: 30rem; margin: 0 auto; }
+.veille-vide .veille-vide-titre {
+  font-family: $police-titre;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--c-titre);
+}
+.veille-vide .veille-vide-texte { margin-top: 0.4rem; color: var(--c-texte-doux); }
+.veille-vide-bouton {
+  min-height: 46px;
+  margin-top: 1.35rem;
+  padding: 0 1.4rem;
+  font-family: $police-texte;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--c-sur-plein);
+  background-color: var(--c-plein);
+  border: 2px solid var(--c-plein);
+  border-radius: $pilule;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.veille-vide-bouton:hover { opacity: 0.88; }
+
+@media (prefers-reduced-motion: reduce) {
+  .veille-une:hover, .veille-une:hover::before, .veille-une:hover .veille-une-fleche { transform: none; }
+}
+
 @media (min-width: 992px) {
   .veille.veille-active { grid-template-columns: 16.5rem minmax(0, 1fr); gap: 3.5rem; }
-  .veille-outils { position: sticky; top: 6.5rem; align-self: start; }
+  // la colonne des outils reste à l'écran ; trop longue, elle défile seule
+  .veille-outils {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+    max-height: calc(100vh - 7.5rem);
+    margin: -4px;
+    // place pour le contour de focus, que le défilement rognerait
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-bordure) transparent;
+  }
 }
 
 @media (max-width: 991.98px) {
+  .veille { gap: 1.5rem; }
   .veille-recherche { margin-bottom: 1.25rem; }
+  .veille-raccourci { display: none; }
   // les thèmes deviennent une rangée de pilules qui défile
   .veille-filtres {
     flex-direction: row;
@@ -1348,13 +1974,104 @@ a.veille-vers-depots:hover { color: var(--c-titre); background-color: var(--c-ma
     white-space: nowrap;
   }
   .veille-filtre {
+    display: inline-flex;
     flex: none;
+    gap: 0.55rem;
     width: auto;
     border-color: var(--c-bordure);
+    border-radius: $pilule;
     background-color: var(--c-surface);
     scroll-snap-align: start;
   }
-  .veille-filtre-nom { flex: none; white-space: nowrap; }
+  .veille-filtre-nom { white-space: nowrap; }
+  .veille-filtre-barre { display: none; }
+}
+
+// Téléphone : les réglages derrière « Filtrer et classer »
+@media (max-width: 767.98px) {
+  .veille-affiner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+    padding: 0 1rem 0 0.85rem;
+    font-family: $police-texte;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--c-titre);
+    background-color: var(--c-surface);
+    border: 1.5px solid var(--c-bordure-champ);
+    border-radius: $pilule;
+    cursor: pointer;
+  }
+  .veille-affiner[aria-expanded="true"] { background-color: var(--c-fond-doux); border-color: var(--c-plein); }
+  .veille-affiner-icone { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .veille-affiner-nombre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: $pilule;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--c-sur-accent);
+    background-color: var(--c-accent);
+  }
+  .veille-active:not(.veille-reglages-ouverts) .veille-barre { display: none; }
+  .veille-barre {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.1rem 1.2rem;
+    border: 1.5px solid var(--c-bordure);
+    border-radius: $rayon-moyen;
+    background-color: var(--c-surface);
+  }
+  .veille-choix { flex: 1 1 100%; }
+  .veille-select { width: 100%; }
+  .veille-segments { display: flex; }
+  .veille-segment { flex: 1 1 0; padding: 0 0.5rem; }
+  .veille-actifs { flex: 1 1 100%; }
+}
+
+@media (max-width: 575.98px) {
+  .veille-une { min-height: 0; padding: 1.35rem 1.3rem; border-radius: 1.35rem; }
+  .veille-une-icone { right: 1rem; bottom: 1rem; width: 5.5rem; height: 5.5rem; }
+  main.content h2.veille-theme-titre { font-size: 1.55rem; }
+  main.content h2.veille-mois-titre { font-size: 1.45rem; }
+  // l'icône et la description sur la même ligne, le titre dessous, sur toute la largeur
+  .veille-lien {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icone   meta    bouton"
+      "titre   titre   titre"
+      "extrait extrait extrait"
+      "resume  resume  resume"
+      "details details details";
+    column-gap: 0.75rem;
+    padding: 1rem 1.05rem 1.1rem;
+    border-radius: 1.2rem;
+  }
+  .veille-icone { align-self: center; width: 2.25rem; height: 2.25rem; border-radius: 0.7rem; }
+  .veille-icone svg { width: 1.15rem; height: 1.15rem; }
+  .veille-lien > p:first-of-type { align-self: center; margin: 0; }
+  main.content h3.veille-titre { margin-top: 0.6rem; font-size: 1.15rem; }
+  .veille-deplier { align-self: center; margin: 0 -0.3rem 0 0.25rem; }
+  .veille-active.veille-vue-titres .veille-lien:not(.est-ouverte) { padding: 0.8rem 0.35rem 0.85rem; }
+  .veille-active.veille-vue-titres .veille-lien:not(.est-ouverte) h3.veille-titre { font-size: 1.08rem; }
+  a.veille-vers-depots { margin-left: 0; }
+}
+
+@media print {
+  .veille-outils, .veille-tete-liste, .veille-deplier, .veille-extrait, .veille-vide { display: none !important; }
+  .veille-active .veille-lien .veille-details,
+  .veille-active .veille-lien .veille-resume,
+  .veille-active .veille-lien .veille-resume > * { display: block !important; }
+  .veille-lien { break-inside: avoid; }
 }
 
 // ── Notions ────────────────────────────────────────────────────────────────
@@ -1775,7 +2492,4 @@ a.repere-fiche:hover { color: var(--c-theme-texte); text-decoration-color: curre
   .rang .pip { width: 1.3rem; height: 1.3rem; border-radius: 0.45rem; }
   .carte dl, .seance-entete dl { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .carte dt, .seance-entete dt { padding-top: 0.35rem; }
-  main.content h2.veille-theme-titre { font-size: 1.55rem; }
-  main.content h3.veille-titre { font-size: 1.25rem; }
-  .veille-lien { padding: 1.2rem 1.15rem 1.1rem; border-radius: 1.35rem; }
 }
