@@ -1925,3 +1925,67 @@ liens:
       coûte la méthode (temps de calcul, part des commits à corriger) ; la
       suite est annoncée.
     mots_cles: [vendoring, paquets R, CRAN, DuckDB, igraph, patchs, intégration continue, git bisect, dichotomie, agent de codage, traçabilité]
+
+  - url: https://github.com/shanraisshan/claude-code-best-practice
+    titre: "claude-code-best-practice : le mode d'emploi d'un agent de codage, sourcé et tenu à jour par l'agent lui-même"
+    theme: agents-de-codage
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-18
+    resume: >-
+      Recueil communautaire de bonnes pratiques pour Claude Code, l'agent de
+      codage d'Anthropic, ouvert par Shayan Rais le 31 octobre 2025, sous
+      licence MIT ; ce n'est pas une documentation officielle. Son auteur
+      conseille de le lire « comme un cours » : apprendre les briques de
+      l'outil (sous-agents, commandes, skills, hooks, fichiers d'instructions
+      et de mémoire, paramètres) pour assembler son propre flux de travail. Le
+      cœur en est un tableau de 84 astuces en seize rubriques, du contexte à
+      la revue de code, chacune avec sa source : la documentation, un message
+      ou une vidéo de l'équipe qui développe l'outil ou de membres de la
+      communauté ; une dizaine viennent de l'auteur. S'y ajoutent un exemple
+      complet de l'enchaînement commande, agent, skill, une comparaison d'une
+      douzaine de méthodes de la communauté, qui suivent toutes, selon lui,
+      le même cycle (recherche, plan, exécution, revue, livraison), une liste
+      de questions ouvertes (pourquoi l'agent ignore-t-il encore des
+      consignes, même écrites en majuscules ?) et une dizaine de rapports,
+      dont l'un sur les baisses de qualité ressenties d'un jour à l'autre
+      alors que les poids du modèle ne changent pas. Le dépôt est désormais
+      tenu par l'agent lui-même : jusqu'en mai 2026, l'auteur signait presque
+      tous les commits ; depuis septembre, 1 141 sur 1 152 sont signés par
+      l'agent, dont 259 par des routines programmées. Presque chaque jour,
+      l'agent confronte le recueil aux nouveautés de l'outil et rafraîchit
+      étoiles et tableaux, à raison d'une dizaine de commits, en partie parce
+      que le dépôt impose un commit par fichier modifié. L'auteur tient des
+      dépôts jumeaux pour Codex et Gemini CLI.
+    pourquoi: >-
+      Parce qu'il rassemble, sources à l'appui, ce que l'équipe d'un agent de
+      codage et ses utilisateurs ont appris, et que l'essentiel vaut au-delà
+      de l'outil. J'en retiens deux règles pour le laboratoire. Ce qui doit
+      toujours se produire passe par le harness, pas par une consigne : une
+      règle écrite reste un conseil que le modèle peut ignorer, alors qu'un
+      hook ou une règle d'autorisation s'applique quoi qu'il arrive ; c'est le
+      principe du laboratoire, le code garantit les chiffres. Et les contextes
+      se séparent : un sous-agent lit les sources et ne rend que sa
+      conclusion, avec ses références, et un autre contexte relit le travail,
+      car un agent repère les erreurs d'un autre, même avec le même modèle.
+      Une réserve : le dépôt demande à l'agent de le tenir pour la source qui
+      fait autorité, la documentation officielle ne venant qu'à défaut ; je
+      garde l'ordre inverse, la source primaire d'abord. Pour la lecture de
+      statisticienne, sourcé ne veut pas dire mesuré : presque aucune astuce
+      ne repose sur une comparaison, les rares chiffres, comme 84 % de
+      demandes d'autorisation en moins avec le bac à sable, sont donnés sans
+      leur protocole, et les étoiles mesurent la popularité. Le rapport sur
+      les baisses de qualité part d'une bonne intuition : avec des variations
+      de 8 à 14 % d'un jour à l'autre, selon Scale AI, on ne juge pas un écart
+      de 5 % sur sa seule expérience. Mais il en déduit qu'un test A/B ne le
+      verrait pas, alors que ses deux versions tournent en même temps : la
+      part commune des variations s'annule dans la différence, et comptent
+      alors la dispersion dans la période et le nombre de requêtes. C'est une
+      comparaison avant-après qui confondrait l'écart et le jour. De même, les
+      500 questions par tâche de l'étude de Stanford et Berkeley sur GPT-4,
+      qu'il juge trop peu nombreuses, suffisent pour un tel écart : à 97,6 %
+      puis 2,4 % de bonnes réponses, les intervalles de confiance à 95 % vont
+      de 95,9 à 98,6 % et de 1,4 à 4,1 %. Le problème tient à ce que
+      mesuraient ces questions fermées, la façon de deviner plus que
+      l'aptitude au calcul, comme il le note d'ailleurs.
+    mots_cles: [agent de codage, Claude Code, bonnes pratiques, harness, hooks, sous-agents, gestion du contexte, test A/B, erreur d'échantillonnage, validité de construit]
