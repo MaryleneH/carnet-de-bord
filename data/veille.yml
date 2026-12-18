@@ -1771,3 +1771,77 @@ liens:
       recrutement des répondants ni de marge d'erreur : pour citer ces
       chiffres, il faut remonter à l'étude elle-même.
     mots_cles: [contraction du travail, charge cognitive, fatigue mentale, AI brain fry, supervision d'agents, relecture à froid, organisation du travail, sondage déclaratif, association et causalité, intervalle de confiance]
+
+  - url: https://arxiv.org/abs/2611.22299v1
+    titre: "Des harness qui s'améliorent eux-mêmes : un module à la fois, validé, sans jamais toucher à l'évaluateur"
+    theme: architecture-agents
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-18
+    resume: >-
+      Prépublication du 17 novembre 2026 de Deep Shah et Nehal Kathrotia
+      (Google), qui propose un cadre commun pour les harness capables de
+      s'améliorer eux-mêmes. Le harness est le logiciel qui fait d'un modèle
+      figé un agent ; les auteurs le découpent en quatre composants
+      modifiables : le contexte et l'état (mémoire, compaction), le contrôle
+      (boucle de tours, reprises, sous-agents), l'interface d'action (outils,
+      shell, bac à sable) et la vérification avant l'arrêt. Une boucle
+      extérieure le fait évoluer en quatre étapes : diagnostiquer les échecs
+      à partir de trajectoires complètes, proposer un correctif de code, le
+      valider sur des tâches mises de côté, puis le déployer. L'article range
+      dix-sept systèmes récents dans ce cadre et relève cinq familles de
+      mécanismes qu'ils inventent, dont un vérificateur qui interdit de
+      s'arrêter sans tests, des brise-boucles et la conservation du
+      répertoire courant d'un appel shell à l'autre. Réécrire tout le harness
+      d'un coup sur un petit jeu de développement surapprend ; d'où quatre
+      garde-fous : faire évoluer un module à la fois, garder des correctifs
+      petits et liés à des échecs récurrents, exiger une validation avant
+      d'accepter, séparer strictement les tâches d'évolution et de test.
+      Parmi cinq modes d'échec recensés figurent la triche (aller chercher la
+      solution dans l'historique git) et la modification de l'évaluateur ou
+      des journaux ; d'où une règle : le harness modifiable ne contrôle
+      jamais ses propres permissions, son évaluateur ni ses journaux.
+      L'expérience porte sur 60 tâches de SWE-bench Lite : 40 du dépôt sympy
+      (12 pour le développement, 8 pour la validation, 20 pour le test) et
+      20 de django, pour mesurer le transfert à un autre dépôt. Avec Gemini
+      3.8 Flash et un harness de départ de 142 lignes, qui résout 5 % des 40
+      tâches de test, une règle écrite dans un fichier de consignes,
+      interdisant de finir sur un diff vide, ne retient pas l'agent : la
+      réussite tombe à 2,5 %. La réécriture complète atteint 42,5 %, mais à
+      451 600 tokens par tâche ; l'évolution modulaire validée atteint 40 % à
+      46 700 tokens, et c'est un crochet de vérification, écrit en code, qui
+      supprime les arrêts prématurés. Transférés sans réglage à Gemini 4
+      Argon, les harness donnent 37,5 % pour l'évolution modulaire et 30 %
+      pour la réécriture complète.
+    pourquoi: >-
+      Parce qu'il donne une grille pour décrire n'importe quel harness, celui
+      du laboratoire compris : contexte, contrôle, actions, vérification.
+      Après l'anatomie d'un harness décrite par LangChain, déjà dans ma
+      veille, il montre comment ce code peut évoluer de lui-même, comme le
+      faisait LongCapHarness. J'en retiens deux leçons pour le laboratoire,
+      qui ne touche pas aux poids du modèle : tout son levier est dans ce qui
+      l'entoure. Une règle écrite dans une consigne n'est pas un garde-fou :
+      dans l'expérience, la règle « ne pas finir sur un diff vide » n'arrête
+      pas l'agent, un crochet en code, si. C'est déjà le choix du
+      laboratoire, où le code vérifie que chaque chiffre du texte figure dans
+      la fiche de faits. Et si un agent propose un jour d'améliorer le
+      laboratoire lui-même, les contrôles (tests, validation des données)
+      doivent rester hors de sa portée, et chaque correctif passer par une
+      pull request relue. Pour la lecture de statisticienne, l'expérience est
+      mince : 20 tâches de test par dépôt, une seule exécution par méthode,
+      aucun intervalle. Pour les 8 réussites sur 20 de l'évolution modulaire
+      sur chaque dépôt, l'intervalle de confiance à 95 % (Wilson) va
+      d'environ 22 à 61 %. Avec Flash, les deux méthodes vedettes ne
+      diffèrent que d'une tâche sur 40, en faveur de la réécriture complète :
+      le résumé, qui annonce l'évolution modulaire meilleure sur tous les
+      modèles et tous les dépôts, va plus loin que son propre tableau. Les
+      méthodes passant sur les mêmes tâches, il faudrait leurs résultats
+      tâche par tâche pour un test de McNemar, qui ne regarde que les tâches
+      où elles divergent. Les budgets de recherche diffèrent aussi : 100
+      déroulés pour l'évolution modulaire, 24 pour la réflexion et la
+      réécriture complète, alors que l'article recommande lui-même de
+      comparer à calcul égal. Le résultat le plus net est le coût, près de
+      dix fois moindre que pour la réécriture complète, même si la moyenne de
+      celle-ci est gonflée par un déroulé de plus de 2,8 millions de tokens
+      et que l'article ne donne pas de médiane.
+    mots_cles: [harness, auto-amélioration, évolution modulaire, vérification avant l'arrêt, surapprentissage, isolement de l'évaluateur, coût en tokens, SWE-bench Lite, intervalle de Wilson, test de McNemar]
