@@ -1989,3 +1989,82 @@ liens:
       mesuraient ces questions fermées, la façon de deviner plus que
       l'aptitude au calcul, comme il le note d'ailleurs.
     mots_cles: [agent de codage, Claude Code, bonnes pratiques, harness, hooks, sous-agents, gestion du contexte, test A/B, erreur d'échantillonnage, validité de construit]
+
+  - url: https://shopify.engineering/rust
+    titre: "Réécrire en Rust le moteur des boutiques Shopify en 90 jours : la boucle de vérification d'abord, les agents ensuite"
+    theme: agents-de-codage
+    type: article
+    langue: en
+    ajoute_le: 2026-12-19
+    resume: >-
+      Billet de Logan Martel sur le blog technique de Shopify, publié le
+      8 décembre 2026. Le Storefront Renderer, l'application qui affiche les
+      pages de millions de boutiques (5,5 % des sites web, selon Shopify),
+      était écrit en Ruby ; une petite équipe l'a réécrit en Rust en douze
+      semaines, avant le Black Friday, avec une flotte d'agents de codage. Le
+      critère de justesse : rendre, octet pour octet, la même page que
+      l'ancien moteur pour la même requête et le même état, car vingt ans de
+      thèmes dépendent de chaque détail observable (la loi de Hyrum).
+      L'équipe a donc construit la boucle de vérification avant le code : des
+      spécifications en JSON, indépendantes du langage, qui décrivent une
+      requête de bout en bout et la réponse attendue sur un jeu de données
+      fixe. La moitié vient des tests d'intégration en Ruby, convertis par
+      programme puis réduits avec l'aide d'agents, chaque vérification
+      gardant le fichier et la ligne de son assertion d'origine ; l'autre
+      moitié, des écarts relevés en rejouant des requêtes de production sur
+      les deux moteurs, que des agents transforment en spécifications,
+      gardées seulement si Ruby les passe et Rust non. Une spécification que
+      Rust ne passe pas encore porte une marque d'échec attendu ; si elle se
+      met à passer, la suite échoue tant que la marque reste. Chaque agent
+      prend une spécification en échec, écrit le code jusqu'à la faire
+      passer, puis ouvre une pull request, vérifiée contre toutes les
+      spécifications déjà vertes et relue par un autre agent. Les agents se
+      coordonnent sur un simple tableau de messages, où chaque tâche annonce
+      les spécifications qu'elle doit faire passer et les fichiers qu'elle va
+      toucher. Comme une spécification peut passer sur un code mal conçu (un
+      agent réécrivait par exemple une fonction qui existait déjà), un
+      contrôleur ajoute des règles fixes et des questions fermées posées à un
+      petit modèle de classification. Les humains ont gardé l'architecture,
+      l'infrastructure, les arbitrages risqués et l'amélioration des
+      garde-fous. La bascule s'est faite pas à pas, chemin par chemin et
+      boutique par boutique, chaque étape réversible, les deux moteurs
+      tournant côte à côte. Bilan annoncé : près de 20 000 pull requests
+      fusionnées, plus de 34 000 spécifications, un temps de réponse médian
+      en baisse de 48 %, deux fois moins de processeur, et 80 milliards de
+      requêtes le jour du Black Friday, sans incident selon l'auteur. Récit
+      de l'entreprise, sans évaluation indépendante ; ni le coût en calcul
+      des agents ni le nombre d'ingénieurs ne sont donnés.
+    pourquoi: >-
+      Parce que c'est, à grande échelle, la règle du laboratoire : on
+      construit d'abord ce qui juge, ensuite ce qui produit. Avant de laisser
+      les agents écrire, l'équipe a fixé un oracle, l'ancien moteur, dont
+      chaque comportement est saisi dans une spécification exécutable, avec
+      la source de chaque vérification ; c'est lui, et non une relecture, qui
+      dit si un changement est juste. Pour une étude, l'équivalent serait un
+      jeu de résultats de référence : retrouver au chiffre près les tableaux
+      d'une étude publiée, chaque contrôle renvoyant à la page ou à la
+      cellule d'où il vient. Je retiens aussi la marque d'échec attendu, qui
+      tient à jour la liste des écarts connus, et la leçon du contrôleur : un
+      test vert ne prouve pas qu'un code est bon, d'où un second juge. Pour
+      la lecture de statisticienne, deux outils classiques servent ici en
+      production. Le disjoncteur, qui coupe les appels vers une partition de
+      la base de données défaillante, ne s'ouvre plus après un nombre fixe
+      d'erreurs, règle héritée de Ruby qui ne tenait plus quand un seul
+      processus portait le trafic de plusieurs : il fait un test binomial
+      unilatéral et s'ouvre quand k échecs parmi les n dernières requêtes
+      seraient improbables, au niveau de confiance γ, si la vraie part
+      d'échecs restait sous un plafond c. C'est la p-valeur d'un test de
+      H0 : p ≤ c, calculée à la frontière p = c, et une décision sur une
+      proportion, qui vaut à tout volume. Mais une fenêtre glissante
+      réévaluée en continu fait des tests répétés : sur une journée, la
+      probabilité d'au moins une fausse ouverture dépasse de loin 1 − γ,
+      d'où l'intérêt de l'essai en mode fantôme, à côté de l'ancienne règle,
+      qui la mesure sur le vrai trafic. Le signal de charge vient, lui, de la
+      loi de Little : le débit d'arrivée multiplié par la durée moyenne
+      d'occupation d'une place donne le nombre moyen de places demandées ;
+      rapporté au nombre de places, il peut dépasser 1 quand des requêtes
+      sont refusées, ce qu'un taux d'occupation, plafonné à 100 %, ne
+      montrerait jamais. Une réserve, que l'article fait lui-même : la
+      couverture d'une suite de tests dit mal sa capacité à trouver des
+      défauts.
+    mots_cles: [agent de codage, Rust, Ruby, réécriture, spécifications exécutables, tests de non-régression, provenance, revue de code, intégration continue, test binomial, loi de Little, déploiement progressif]
