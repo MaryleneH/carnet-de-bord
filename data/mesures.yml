@@ -146,6 +146,30 @@ mesures:
     unite: super-étapes
     source: {seance: 3, partie: chapitre 9}
 
+  - id: duree-seance-04
+    libelle: Durée de la séance
+    valeur: 5
+    unite: h
+    source: {seance: 4, partie: en-tête du cours}
+
+  - id: ecarts-figure-un
+    libelle: Évolutions de la première figure que la publication contredit, déclarées sans correction
+    valeur: 2
+    unite: évolutions
+    source: {seance: 4, partie: chapitre 4}
+
+  - id: faits-registre
+    libelle: Faits du registre, diffusables et frais à la clôture
+    valeur: 17
+    unite: faits
+    source: {seance: 4, partie: chapitre 11}
+
+  - id: cas-test-registre
+    libelle: Cas de test du registre, tous passés au premier lancement
+    valeur: 29
+    unite: cas
+    source: {seance: 4, partie: chapitre 9}
+
 # Formules, citées telles que le cours les donne.
 formules:
   - id: modele-cout
@@ -364,3 +388,51 @@ tableaux:
       - ["`q1-premier`", "aucune anomalie au tour 1, mais réponse en deuxième phrase ; remarque ; validé au tour 2", 2]
       - ["`panne-q2`", "processus tué, repris sans second appel ; erreur de contexte au tour 1 ; remarque ; validé au tour 2", 2]
     note: "Les cinq tests du graphe passent : arrêt humain, décisions prises dans d'autres processus, panne dans `rediger`, panne dans `verifier`, rejeu sans serveur ni clé."
+
+  - id: registre-paris
+    titre: Les paris, écrits avant toute exécution
+    source: {seance: 4, partie: annexe A}
+    colonnes: [N°, Question, Mon pari, Résultat]
+    lignes:
+      - [1, "Les contrôles des trois transcriptions passeront-ils du premier coup ?", "Tout passe du premier coup", "Perdu : deux écarts, tous deux dans la figure 1"]
+      - [2, "Recalculée sur 25,1 et 22,9 Md€, l'évolution retrouve-t-elle les 9,4 % publiés ? Entre quelles bornes ?", "Bornes de 9,15 et 10,07 % ; 9,61 % sur les valeurs publiées", "Gagné : 9,6 % et non 9,4 % ; 9,4 % compatible"]
+      - [3, "Lesquels de `F04`, `F05` et `F22` le code peut-il calculer avec un arrondi certain ?", "Les trois", "Perdu : `F22` seul"]
+      - [4, "90,6 % peut-il être la part de 15,8 Md€ dans 17,7 Md€ ? Quelle est la plus grande part possible ?", "Non : 89,8 % au plus", "Gagné : 89,80 %"]
+      - [5, "Que vaut `round(0.25, 1)` en Python, et en R ?", "0,3 et 0,3", "Perdu : 0,2 et 0,2"]
+      - [6, "Le premier jet de `Q2` : combien d'anomalies, et lesquelles des trois corrections du jour 3 ?", "Quatre ; les n° 1 et 2 vues, la n° 3 manquée", "Perdu : deux ; les n° 2 et 3 vues, la n° 1 manquée"]
+      - [7, "Combien des vingt-neuf cas de test passeront au premier lancement ?", "Tous sauf un", "Perdu : les vingt-neuf passent"]
+    note: "Deux paris gagnés sur sept. Chaque pari perdu a montré où mon intuition se trompait : sur les arrondis, et sur ce que le code voit."
+
+  - id: registre-relations
+    titre: Les relations du registre, jugées par intervalles
+    source: {seance: 4, partie: annexe A}
+    colonnes: [Relation, Valeur publiée, Intervalle permis, Verdict]
+    lignes:
+      - ["`F05 = evolution(F03, F20)`", "+9,4 %", "9,15 à 10,07", "compatible ; arrondi incertain, recopié"]
+      - ["`F04 = part(F03, F01)`", "82,9 %", "82,54 à 83,14", "compatible ; arrondi incertain, recopié"]
+      - ["`F22 = evolution(F06, F21)`", "+4,8 %", "4,79 à 4,79", "calculé par le code, arrondi certain"]
+      - ["`F10 = part(F09, F03)`", "70,7 %", "70,18 à 70,86", "compatible ; recopié"]
+      - ["`F12 = evolution(F11, F23)`", "+24,0 %", "23,53 à 25,30", "compatible ; recopié"]
+      - ["`F14 = evolution(F13, F24)`", "−18,2 %", "−21,69 à −17,28", "compatible ; recopié"]
+      - ["`F15 = part(F11, F09)`, premier jet de `Q2`", "90,6 %", "88,73 à 89,80", "incompatible : relation impossible"]
+    note: "Le code ne recalcule un taux que si son arrondi est certain. Sinon, il recopie la valeur publiée, et vérifie qu'elle est compatible avec ses niveaux."
+
+  - id: registre-statuts
+    titre: Le registre dans le temps
+    source: {seance: 4, partie: chapitre 8}
+    colonnes: [Épreuve, Statut du rendu, Ce que le code a dit]
+    lignes:
+      - ["Le rendu relu, tel quel", "à jour", "même gabarit, même registre, même texte"]
+      - ["Une ligne de commentaire dans `faits/q1.R`, puis le recalcul", "à relire", "17 faits périmés, puis une version nouvelle du registre : chaque fait cité est modifié dans sa provenance"]
+      - ["Un octet de plus dans la figure 2", "à corriger", "sept anomalies `perime`, une par fait cité"]
+      - ["`F04` et `F05` intervertis dans le gabarit de `Q1`", "rendu sans anomalie", "rien : seule la lecture voit que les deux phrases sont fausses"]
+    note: "Un accord porte sur un texte et sur une version. Un contrôle qu'on n'a jamais vu échouer ne prouve rien, et une limite qu'on a vue passer s'écrit."
+
+  - id: graphe-identifiants
+    titre: Le graphe à identifiants, fil mené à la main
+    source: {seance: 4, partie: chapitre 10}
+    colonnes: [Tour, Citation de `F10` écrite par le modèle, Verdict du contrôleur]
+    lignes:
+      - [1, "`{{F10 = part(F09, F09)}}`", "refusée : mauvais dénominateur ; texte renvoyé au modèle"]
+      - [2, "`{{F10 = part(F09, F03)}}`", "acceptée ; texte rendu par le code, puis validé"]
+    note: "Le modèle ne voit aucune valeur. Le faux serveur glisse exprès un mauvais dénominateur dans chaque premier jet ; le contrôleur le renvoie, et l'humain ne lit que le texte rendu. Les six comportements du graphe sont vérifiés."

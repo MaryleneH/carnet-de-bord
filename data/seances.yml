@@ -333,19 +333,148 @@ seances:
     projet: labo
     numero: 4
     semaine: 1
+    date: 2026-12-19
     titre: Poser le cœur de la garantie sans modèle
-    statut: prévu
+    sous_titre: le registre de faits et le graphe à identifiants
+    statut: fait
+    duree: duree-seance-04
     objectif: >-
       Transformer la fiche de faits, saisie à la main, en registre de faits
-      produit par du code : identifiant, valeur, unité, source et script de
-      calcul. Puis faire écrire les chiffres par le code : le modèle cite des
-      identifiants, le rendu les remplace par les valeurs au bon format, et le
-      nœud `verifier` devient le contrôleur.
+      produit par du code : chaque nombre publiable y a sa valeur, sa règle
+      d'affichage, son champ, sa relation s'il s'agit d'un taux, sa provenance
+      et son état de relecture. Puis faire écrire les chiffres par le code : le
+      modèle cite des identifiants, le rendu les remplace par les valeurs au bon
+      format, et le nœud `verifier` devient le contrôleur du registre. Critère
+      de fin : sur `main`, les faits du registre sont frais et diffusables, et
+      le graphe fait valider un texte rendu par le code. Ce critère est atteint.
     livrables:
-      - Registre de faits
-      - Rendu et contrôleur
-    # Première partie rédigée (blocs 0 à 6) ; la seconde suivra les blocs 7 à 10.
+      - "Les figures de l'EcoDef n° 273, transcrites et vérifiées contre la publication : `donnees/`"
+      - "Les scripts R qui écrivent les faits, et leurs vérifications : `faits/`"
+      - "Le registre de faits, son rendu et son contrôleur en Python : `registre/` et `docs/registre.md`"
+      - "Les textes des questions n° 1 et n° 2, rendus avec leur traçabilité : `sorties/`"
+      - "Les {cas-test-registre} cas de test du registre : `verifier_registre.py`"
+      - "Le graphe à identifiants, son dessin et ses six tests : `graphe/`, `redaction/identifiants.py`, `docs/graphe.md`, `verifier_graphe.py`"
+      - "L'`ADR-004` et l'`ADR-005` : `docs/adr/0004-registre-de-faits.md` et `docs/adr/0005-relations-entre-faits.md`"
+    lien: /seances/seance-04.qmd
     cours: /cours/seance-04-cours.md
+    # Journal de la séance, repris du cours (fil rouge et chapitres 8 à 11)
+    journal:
+      fait: >-
+        Construction d'un registre de faits écrit par R et revérifié par
+        Python, avec des relations entre taux et montants que le code juge
+        compte tenu des arrondis ; rendu des questions n° 1 et n° 2 par le
+        code, avec leur traçabilité ; épreuve du registre dans le temps, par une
+        révision, un octet changé et deux faits intervertis ; puis le graphe de
+        la séance n° 3 branché sur le registre : le modèle cite des
+        identifiants, le code écrit les valeurs, avec l'`ADR-004` et l'`ADR-005`.
+      appris:
+        - "Le code réfute, il ne prouve pas : un calcul sur des valeurs arrondies peut montrer qu'une relation est impossible, jamais qu'une phrase dit vrai."
+        - "Vérifier la source elle-même : la publication se contredit sur {ecarts-figure-un} évolutions, que j'ai déclarées sans les corriger."
+        - "Ne pas recalculer un taux publié quand son arrondi est incertain : le recopier, et vérifier qu'il est compatible avec ses niveaux."
+        - "Par défaut, rien n'est publiable : un fait naît « à vérifier », et sa relecture est liée à une valeur."
+        - "Le code refuse ce qu'un texte déclare de faux, et rend visible ce qu'il ne sait pas juger : la mention qu'il écrit montre l'erreur de contexte."
+        - "Un accord porte sur un texte et sur une version : une révision fait passer un rendu « à relire », un octet changé « à corriger »."
+        - "Un contrôle qu'on n'a jamais vu échouer ne prouve rien, et une limite qu'on a vue passer s'écrit : deux faits intervertis passent tous les contrôles."
+        - "Un test vaut son oracle : des chaînes exactes, des fautes connues, une transcription indépendante, et une erreur réelle devenue un test."
+        - "Le modèle cite, le code écrit : les valeurs restent un secret du registre, et le contrôle est une porte tenue par du code."
+        - "Un environnement virtuel se jette et se reconstruit ; la liste figée des versions se garde."
+        - "La provenance tient tant que le commit noté reste dans l'historique : on fusionne par un commit de fusion."
+      suite: >-
+        La prochaine séance traverse les neuf étapes de l'agent, de la question à
+        une note d'une page en `.docx`, chiffres tracés, avec le vrai modèle. Il
+        dira s'il déclare ses relations de lui-même, et combien de phrases la
+        règle refuse à tort.
+    # Annexe C du cours. Messages repris des commits, selon la règle du carnet :
+    # un numéro s'écrit après « n° », un identifiant qui contient des chiffres en `code`.
+    commits:
+      - hash: e9411be
+        message: "refactor: les nombres d'un texte dans `registre/nombres.py`, rejeux identiques"
+      - hash: 7cdf447
+        message: "data: figures n° 1 à n° 3 de l'EcoDef n° 273, transcrites puis vérifiées contre le PDF"
+      - hash: 260b7db
+        message: "feat: `enregistrer_fait()` en R, relations, contrôles des figures n° 1 à n° 3, faits des questions n° 1 et n° 2 ; mes paris"
+      - hash: 9e4aec5
+        message: "fix: deux écarts de la figure n° 1 déclarés, relus dans le PDF"
+      - hash: 77e0845
+        message: "feat: registre des questions n° 1 et n° 2, à vérifier"
+      - hash: 13713af
+        message: "feat: lecture, relations, rendu et contrôleur du registre en Python"
+      - hash: 8d3eeb0
+        message: "feat: faits des questions n° 1 et n° 2 marqués relus, d'après les CSV vérifiés au bloc n° 2 (sans double saisie)"
+      - hash: 0edb47b
+        message: "docs: journal du jour n° 4, paris tranchés et relecture (blocs n° 3 à n° 6)"
+      - hash: 980a73a
+        message: "docs: « l'IA » au lieu du nom de l'outil, journal et plan du banc"
+      - hash: 5ab036a
+        message: "feat: questions n° 1 et n° 2 rendues depuis le registre, dix-sept faits diffusables"
+      - hash: 71e7214
+        message: "docs: `q1.R`, date de relecture des libellés"
+      - hash: 707528b
+        message: "feat: registre recalculé après la révision, rendus relus à nouveau"
+      - hash: be87cdf
+        message: "test: les vingt-neuf cas du registre, et son registre d'essai"
+      - hash: 65f1b40
+        message: "feat: le graphe écrit des identifiants, le contrôleur du registre vérifie"
+      - hash: b1aad73
+        message: "docs: graphe redessiné, avec l'arête `valider -.-> verifier`"
+      - hash: f822ad5
+        message: "docs: clôture du jour n° 4 (`ADR-004` et `ADR-005`, journal, README)"
+      - hash: f93febc
+        message: "Merge branch `jour-4` : les commits du jour n° 4 dans l'historique de `main` (commit de fusion)"
+    a_cocher:
+      - "Détecteur de nombres rangé dans `registre/nombres.py`, campagnes rejouées à l'identique"
+      - Figures de l'EcoDef n° 273 transcrites, puis contrôlées contre la publication
+      - Paris écrits et commités avant toute exécution
+      - Écarts de la publication déclarés, sans correction
+      - Registre écrit par R, revérifié par Python
+      - Faits relus contre la publication, sans double saisie
+      - Questions n° 1 et n° 2 rendues, avec leur traçabilité
+      - "Premier jet de la question n° 2 rejoué : deux erreurs refusées, la troisième rendue visible"
+      - "Statuts des rendus éprouvés : à jour, à relire, à corriger"
+      - "Les {cas-test-registre} cas de test du registre passent"
+      - Les six comportements du graphe vérifiés contre le faux serveur
+      - Un fil mené à la main jusqu'au texte validé, dépôt intact
+      - Dessin du graphe régénéré, sans caractère invisible
+      - "`ADR-004` et `ADR-005` acceptés, avec leurs preuves"
+      - "Contrôle de la clé sur tout l'historique : aucune occurrence"
+      - Journal de la séance et README à jour
+      - Branche `jour-4` fusionnée par un commit de fusion
+      - Étiquette `jour-4` posée sur le commit de fusion et poussée
+      - "{faits-registre} faits frais et diffusables sur `main`"
+    points_en_attente:
+      - intitule: Dessin du graphe
+        detail: "régénéré par Python, sans passer par le terminal : plus aucun caractère invisible"
+        statut: fait
+      - intitule: Double saisie des relectures
+        detail: ressaisir les faits depuis le PDF sans voir leurs valeurs, puis réécrire les deux lignes de relecture
+        statut: en attente
+      - intitule: Le vrai modèle
+        detail: à la prochaine séance, savoir s'il déclare ses relations de lui-même, et combien de phrases la règle refuse à tort
+        statut: en attente
+      - intitule: Banc de couverture
+        detail: "à la séance n° 6, sur d'autres EcoDef publiques : la part des nombres que le code sait vérifier, et ceux qui passeraient sans contrôle"
+        statut: en attente
+      - intitule: Hypothèse de la recopie
+        detail: refaire le cas n° 7 avec une fiche aux valeurs non formatées, pour départager recopie et obéissance
+        statut: en attente
+      - intitule: Plafond de tokens réglable
+        detail: un paramètre du banc, pour rejouer le cas des consignes génériques avec un plafond suffisant
+        statut: en attente
+      - intitule: Schéma imposé
+        detail: "une campagne plus longue avant toute production, comme le prévoit l'`ADR-001`"
+        statut: en attente
+      - intitule: Budget de contexte
+        detail: une campagne plus longue à la taille donnée par la règle, avant de relever le budget
+        statut: en attente
+      - intitule: Données de l'EcoDef n° 273
+        detail: chercher un fichier plus précis que les chiffres arrondis de la publication
+        statut: en attente
+      - intitule: Clé de l'API
+        detail: à ranger dans les secrets d'Onyxia
+        statut: en attente
+      - intitule: Carnet de bord
+        detail: séance et cours mis à jour, c'est cette page
+        statut: fait
   - {id: labo-05, projet: labo, numero: 5, semaine: 1, statut: prévu,
      titre: Traverser les neuf étapes,
      livrables: [Graphe complet, "Note d'une page en `.docx`"],
