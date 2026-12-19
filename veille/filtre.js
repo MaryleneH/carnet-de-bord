@@ -96,8 +96,10 @@
     return morceaux.join("");
   }
 
-  function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
-  function texteCompte(n, m) { return n === m ? pluriel(m, "lien") : n + " sur " + m; }
+  // Un nombre ne se sépare pas, en fin de ligne, du mot qui le suit (comme le
+  // fait filters/typo-fr.lua pour le texte de la page).
+  function pluriel(n, mot) { return n + "\u00a0" + mot + (n > 1 ? "s" : ""); }
+  function texteCompte(n, m) { return n === m ? pluriel(m, "lien") : n + "\u00a0sur " + m; }
 
   // ── Ce que l'on sait de chaque fiche ───────────────────────────────────
 

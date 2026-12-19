@@ -44,7 +44,7 @@ test_that("le dernier ajout est à la une et mène à sa fiche", {
   d <- lire_tout(dossier_fixtures)
   page <- page_veille(d)
   expect_match(page, "<div class=\"veille-une\" style=\"--c-theme: var(--c-vert);", fixed = TRUE)
-  expect_match(page, "Dernier ajout · 5 novembre 2026</span><span class=\"veille-une-theme\">Thème A</span>", fixed = TRUE)
+  expect_match(page, "Dernier ajout · 5\u00a0novembre 2026</span><span class=\"veille-une-theme\">Thème A</span>", fixed = TRUE)
   expect_match(page, "<a class=\"veille-une-lien\" href=\"#lien-example-org-recent\">Lien récent</a>", fixed = TRUE)
   expect_match(page, "<p class=\"veille-une-meta\">Documentation · example.org · en anglais</p>", fixed = TRUE)
   # une seule carte à la une, et un seul titre de premier niveau
@@ -52,6 +52,11 @@ test_that("le dernier ajout est à la une et mène à sa fiche", {
   expect_identical(lengths(regmatches(page, gregexpr("\n# ", page, fixed = TRUE))), 1L)
   # dans le HTML brut, le texte est échappé et l'apostrophe, typographique
   expect_identical(echapper_html("L'outil <b> & \"co\""), "L’outil &lt;b&gt; &amp; &quot;co&quot;")
+  # et les espaces suivent les règles de filters/typo-fr.lua, que le HTML brut ne traverse pas
+  expect_identical(
+    typo_fr("En 90 jours : 20 000 PR, 5,5 % ; « oui » n° 3 !"),
+    "En 90\u00a0jours\u00a0: 20\u202f000\u00a0PR, 5,5\u202f%\u202f; «\u00a0oui\u00a0» n°\u00a03\u202f!"
+  )
   # sans lien, ni carte à la une ni outils
   vide <- d
   vide$veille$liens <- list()
