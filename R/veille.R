@@ -30,6 +30,18 @@ echapper_html <- function(x) {
   gsub("'", "’", x, fixed = TRUE)
 }
 
+# La typographie de filters/typo-fr.lua, pour le texte posé en HTML brut, que le
+# filtre ne voit pas : espace insécable avant « : » et « » », après « « », entre
+# un nombre et le mot qui le suit ; espace fine insécable avant « ; ! ? % » et
+# entre deux groupes de chiffres.
+typo_fr <- function(x) {
+  x <- gsub(" (?=[:\u00bb])", "\u00a0", x, perl = TRUE)
+  x <- gsub(" (?=[;!?%])", "\u202f", x, perl = TRUE)
+  x <- gsub("(\u00ab|n\u00b0) ", "\\1\u00a0", x, perl = TRUE)
+  x <- gsub("(\\b\\d{1,3}) (?=\\d{3}\\b)", "\\1\u202f", x, perl = TRUE)
+  gsub("(?<=\\d) (?=[^\\d\\s[:punct:]])", "\u00a0", x, perl = TRUE)
+}
+
 # Liens d'un thème, du plus récent au plus ancien (à date égale, par titre).
 liens_du_theme <- function(liens, id) {
   ll <- Filter(function(l) identical(l$theme, id), liens)
@@ -305,15 +317,16 @@ chiffres_veille <- function(v, themes) {
 # toute la carte est cliquable. En HTML, pour que chaque ligne porte sa classe.
 une_veille <- function(l, t) {
   meta <- c(majuscule(l$type), domaine(l$url), if (identical(l$langue, "en")) "en anglais")
+  texte <- function(x) echapper_html(typo_fr(x))
   paste0(
     "```{=html}\n",
     "<div class=\"veille-une\" style=\"", style_theme(t), "\">\n",
     icone_format(l$type, "veille-une-icone"), "\n",
     "<p class=\"veille-une-tete\"><span class=\"veille-une-surtitre\">Dernier ajout · ",
-    date_longue(l$ajoute_le), "</span><span class=\"veille-une-theme\">", echapper_html(t$titre), "</span></p>\n",
+    texte(date_longue(l$ajoute_le)), "</span><span class=\"veille-une-theme\">", texte(t$titre), "</span></p>\n",
     "<p class=\"veille-une-titre\"><a class=\"veille-une-lien\" href=\"#", ancre_lien(l$url), "\">",
-    echapper_html(l$titre), "</a></p>\n",
-    "<p class=\"veille-une-meta\">", echapper_html(paste(meta, collapse = " · ")), "</p>\n",
+    texte(l$titre), "</a></p>\n",
+    "<p class=\"veille-une-meta\">", texte(paste(meta, collapse = " · ")), "</p>\n",
     "<p class=\"veille-une-action\" aria-hidden=\"true\">Lire la fiche <span class=\"veille-une-fleche\">",
     ICONE_FLECHE, "</span></p>\n",
     "</div>\n",
