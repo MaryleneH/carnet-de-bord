@@ -1,14 +1,14 @@
 ---
-title: "Séance 4 — Le registre de faits, première partie"
+title: "Séance 4 — Le registre de faits"
 subtitle: "Cours détaillé du laboratoire · assistant d'étude statistique sourcée"
-date: 2026-12-18
+date: 2026-12-19
 toc: true
 toc-depth: 2
 ---
 
-18 décembre 2026 · blocs 0 à 6 de la séance · sans modèle ni clé d'API · serveur de calcul du SSP Cloud
+18 et 19 décembre 2026 · deux soirées, cinq heures de travail · sans modèle ni clé d'API · serveur de calcul du SSP Cloud
 
-> **En bref.** Ce chapitre reprend la première partie de la séance 4, du bloc 0 au bloc 6. La séance remplace la fiche de faits tapée à la main au jour 3 par un registre de faits écrit par du code. Chaque nombre publiable y a sa fiche : sa valeur, sa règle d'affichage, son champ, sa relation s'il s'agit d'un taux, sa provenance et son état de relecture. R écrit le registre. Python le relit sans lui faire confiance, écrit les nombres et contrôle les textes. Aucun modèle n'est appelé de toute la séance. Trois résultats se détachent. La publication elle-même se contredit sur deux évolutions, que j'ai déclarées sans les corriger. La phrase fausse du premier jet de Q2 est réfutée par le calcul, arrondis compris. Et le rejeu de ce premier jet montre la limite exacte du code : il refuse deux des trois erreurs relevées au jour 3, et rend la troisième visible sans pouvoir la juger. Les blocs 7 à 10 feront la seconde partie de ce chapitre.
+> **En bref.** Ce chapitre reprend la séance 4 du laboratoire, menée en deux soirées : les blocs 0 à 6 le 18 décembre, les blocs 7 à 10 le 19. La séance remplace la fiche de faits tapée à la main au jour 3 par un registre de faits écrit par du code. Chaque nombre publiable y a sa fiche : sa valeur, sa règle d'affichage, son champ, sa relation s'il s'agit d'un taux, sa provenance et son état de relecture. R écrit le registre. Python le relit sans lui faire confiance, écrit les nombres et contrôle les textes. Aucun modèle n'est appelé de toute la séance. La première soirée a montré trois choses. La publication elle-même se contredit sur deux évolutions, que j'ai déclarées sans les corriger. La phrase fausse du premier jet de Q2 est réfutée par le calcul, arrondis compris. Et le rejeu de ce premier jet montre la limite exacte du code : il refuse deux des trois erreurs relevées au jour 3, et rend la troisième visible sans pouvoir la juger. La seconde soirée a éprouvé le registre dans le temps, puis l'a branché sur le graphe. Une révision du lendemain fait passer les rendus « à relire », un octet changé dans une donnée les fait passer « à corriger », et deux faits intervertis passent tous les contrôles. Les vingt-neuf cas de test passent. Enfin, le graphe du jour 3 n'écrit plus aucune valeur : le modèle cite des identifiants, le contrôleur du registre lui renvoie un mauvais dénominateur, et l'humain valide le texte rendu par le code.
 
 ## Comment lire ce cours
 
@@ -50,7 +50,7 @@ La séance 3 a montré la limite d'une fiche de faits tapée à la main. Le prem
 
 La séance 4 généralise ce contrat. Chaque nombre publiable devient un fait, écrit par un script R et versionné avec lui. Un taux porte sa relation, part ou évolution, que le code vérifie compte tenu des arrondis. Le modèle n'écrira plus de chiffres : il citera des identifiants, `{{F03}}` ou `{{F10 = part(F09, F03)}}`, et le code écrira les valeurs.
 
-La leçon de cette première partie prolonge celle de la séance 3 : **le code réfute, il ne prouve pas**. Un calcul peut montrer qu'une relation est impossible. Il ne peut pas montrer qu'une phrase dit vrai.
+La leçon de la séance prolonge celle de la séance 3 : **le code réfute, il ne prouve pas**. Un calcul peut montrer qu'une relation est impossible. Il ne peut pas montrer qu'une phrase dit vrai.
 
 ## Plan du cours
 
@@ -64,7 +64,11 @@ La leçon de cette première partie prolonge celle de la séance 3 : **le code r
 | 5 | L'erreur de Q2, vue par le registre | Que peut conclure un calcul fait sur des valeurs arrondies ? |
 | 6 | Lire le rendu et le contrôleur | Pourquoi revérifier en Python, et comment écrire un nombre ? |
 | 7 | Relire, rendre, rejouer Q2 | Que voit le code dans une phrase fausse, et que ne voit-il pas ? |
-| — | Deux décisions, et la suite | SQLite ou DuckDB, le banc de couverture, et les blocs 7 à 10 |
+| 8 | Le lendemain de la relecture | Que vaut une relecture quand le registre change ? |
+| 9 | Les vingt-neuf cas de test | Comment un test sait-il ce qu'une sortie devrait être ? |
+| 10 | Le graphe passe aux identifiants | Comment faire écrire un texte chiffré à un modèle qui ne voit aucun chiffre ? |
+| 11 | Clore | Qu'est-ce qui doit survivre à la fusion, et que faut-il écrire avant de clore ? |
+| — | Les décisions de la séance, et la suite | SQLite ou DuckDB, uv, le banc de couverture, la séance 5 |
 | A à F | Annexes | Chiffres et paris ; incidents ; commits ; glossaire ; corrigé ; bibliographie |
 
 ## Chapitre 1 — Reprendre
@@ -517,24 +521,288 @@ Mon pari n° 6 attendait l'inverse de ce qui s'est passé pour les corrections n
 - Parasuraman, R., et Manzey, D. H. (2010). *Complacency and Bias in Human Use of Automation: An Attentional Integration*. Human Factors, 52(3). — **Ce qu'on y apprend :** pourquoi l'humain qui surveille un système automatique tend à accepter ce qu'il affiche.
 - Rashkin, H., et coauteurs (2023). *Measuring Attribution in Natural Language Generation Models*. Computational Linguistics, 49(4). — **Ce qu'on y apprend :** ce qu'est un énoncé attribuable à une source identifiée, et comment le mesurer.
 
-## Deux décisions, et la suite
+## Chapitre 8 — Le lendemain de la relecture
+
+### Ce que nous avons fait
+
+1. **Le statut d'un rendu.** `python3 -m registre statut sorties/q1-rendu.json` a répondu : « À jour : même gabarit, même registre, même texte. »
+2. **Une révision.** Le lendemain de la relecture, j'ai ajouté en tête de `faits/q1.R` une ligne de commentaire qui date ma relecture des libellés, puis je l'ai commitée. Le registre a aussitôt annoncé `Fraîcheur : 0 frais, 17 périmé(s).`
+3. **Le recalcul,** `q1.R` puis `q2.R`, dans l'ordre, puis le statut des deux rendus.
+4. **Un octet de plus** au bout de `donnees/ecodef273_figure2.csv`, puis le statut du rendu de Q2. Ensuite, `git restore` a remis la donnée dans son état commité, et le registre a été vérifié de nouveau.
+5. **Deux faits intervertis.** Dans une copie du gabarit de Q1, F04 et F05 ont échangé leur place, relations comprises. La copie a été rendue.
+6. **Les deux textes relus et rendus à nouveau,** puis commités avec le registre recalculé.
+
+### Pourquoi cette étape
+
+- **Une relecture porte sur une version.** L'atelier 3 bis l'a posé : l'identité d'une phrase, la validité de son calcul et la portée de l'accord donné sur elle sont trois propriétés différentes. `statut` les examine dans cet ordre : la validité d'abord, l'accord ensuite. Kung et Robinson (1981) ont décrit le même geste pour les bases de données. Une transaction lit sans verrou, puis, au moment de valider, vérifie que ce qu'elle a lu n'a pas changé ; sinon, elle recommence. Ici, le rendu lit le registre et la relecture valide. Si le registre a changé entre les deux, on relit.
+- **Une version, c'est une empreinte.** La version du registre est l'empreinte SHA-256 de son fichier. Elle change dès qu'un octet change, l'heure d'un calcul comprise. Git nomme de même chaque objet, fichier ou commit, par l'empreinte de son contenu (Chacon et Straub, 2014, chapitre 10). Une empreinte dit qu'un contenu a changé, pas ce qui a changé. La preuve d'un rendu garde donc aussi les faits cités tels qu'ils étaient : `statut` peut ainsi dire ce qui a bougé, fait par fait.
+- **Un contrôle se prouve en le faisant échouer.** DeMillo, Lipton et Sayward (1978) ont proposé de juger des tests aux fautes semées exprès qu'ils détectent : c'est l'analyse de mutation. Ce bloc en sème deux à la main. L'octet est vu. L'inversion passe, et la liste des limites de `docs/registre.md` le dit.
+
+### Comment ça marche
+
+`statut` relit la preuve du rendu, le fichier JSON que `--sortie` a écrit à côté du Markdown : le gabarit et son empreinte, les faits autorisés, la version du registre, les faits cités tels qu'ils étaient, et le texte. Il recontrôle d'abord le gabarit avec le registre actuel. Puis il compare.
+
+<!-- largeurs: 16,50,34 -->
+| Statut | Ce qui le donne | Ce qu'il faut faire |
+| --- | --- | --- |
+| À jour | même gabarit, même version du registre, même texte | rien |
+| À relire | le gabarit passe encore le contrôleur, mais la version du registre, le gabarit ou le texte a changé depuis le rendu | relire le texte, puis le rendre à nouveau |
+| À corriger | le gabarit ne passe plus le contrôleur avec le registre actuel | corriger les données, le registre ou le gabarit, avant toute relecture |
+
+Pour chaque fait cité, `statut` écrit « inchangé », ou « modifié » suivi de ce qui a changé, la provenance par exemple. L'heure du calcul n'entre pas dans cette comparaison : relancer un script sans rien changer laisse les faits identiques, mais change la version.
+
+Pourquoi un commentaire rend-il un fait périmé ? Chaque fait garde l'empreinte de ses entrées : les données qu'il lit, et les scripts qui l'ont calculé. Le registre compare des octets, pas des intentions : il ne peut pas savoir qu'un commentaire ne calcule rien. Il préfère un faux signal à un silence, comme un fait préfère naître « à vérifier ». Les faits de Q2 sont périmés eux aussi, car `q1.R` est une de leurs entrées : `q2.R` lui emprunte F03.
+
+### Ce que nous avons observé
+
+- Après la révision, les dix-sept faits sont périmés : les huit de Q1, et les neuf de Q2.
+- Après le recalcul, les deux rendus sont « à relire ». Le registre a changé de version, de `38847e8cb7af` à `a6398c75004b`, et chaque fait cité est « modifié (provenance) ». Les valeurs n'ont pas bougé, ni rien de ce que j'avais relu. Le texte reste juste, mais l'accord portait sur l'ancienne version.
+- Avec un octet de plus dans la figure 2, le rendu de Q2 passe « à corriger » : sept anomalies `perime`, une par fait cité, qui nomment toutes `donnees/ecodef273_figure2.csv`. Après `git restore`, les dix-sept faits sont de nouveau frais.
+- Les deux faits intervertis passent tous les contrôles. Le texte se rend sans un mot :
+
+```text
+En 2024, le ministère des Armées a versé 25,1 Md€ à ses fournisseurs résidents. Ce montant a évolué de 82,9 % par rapport à 2023. Il représente +9,4 % de l'ensemble des paiements du ministère à ses fournisseurs.
+```
+
+Chaque relation est documentée, chaque fait diffusable et frais. Le contrôleur vérifie qu'une citation déclare la relation que dit le registre. Il ne vérifie pas que le verbe de la phrase convient à cette relation. Seule la lecture voit que la deuxième et la troisième phrase sont fausses.
+
+- Après les nouveaux rendus, le statut du rendu de Q1 est revenu à « À jour ».
+
+### Pièges et bonnes pratiques
+
+- **Oublier `git restore`.** Le registre resterait périmé, et les tests 27 et 28 du bloc 8 échoueraient.
+- **Lire « à relire » comme « faux ».** Le texte est peut-être juste ; ce qui est caduc, c'est l'accord donné sur une autre version.
+- **Relancer `q1.R` sans `q2.R`.** Les faits de Q2 restent périmés, et leur rendu passe « à corriger ».
+- **Chercher une règle pour chaque faute qui passe.** Une règle attraperait « a évolué de » devant une part. Elle n'attraperait pas la faute suivante. Une limite vue s'écrit, et la relecture la couvre.
+
+> **À retenir.** Un accord porte sur un texte et sur une version. On vérifie d'abord, on compare ensuite. Un contrôle qu'on n'a jamais vu échouer ne prouve rien, et une limite qu'on a vue passer s'écrit.
+
+### Pour vérifier que vous avez compris
+
+1. Une ligne de commentaire ne change aucun calcul. Pourquoi rend-elle pourtant les dix-sept faits périmés, ceux de Q2 compris ?
+2. Après le recalcul, pourquoi le rendu de Q1 est-il « à relire », et non « à corriger » ?
+
+### Références
+
+- Kung, H. T., et Robinson, J. T. (1981). *On Optimistic Methods for Concurrency Control*. ACM Transactions on Database Systems, 6(2). — **Ce qu'on y apprend :** lire sans verrou, puis valider au dernier moment que rien n'a changé depuis la lecture.
+- Chacon, S., et Straub, B. (2014). *Pro Git*, 2e édition. Apress. — **Ce qu'on y apprend :** au chapitre 10, comment Git nomme chaque objet par l'empreinte de son contenu.
+- DeMillo, R. A., Lipton, R. J., et Sayward, F. G. (1978). *Hints on Test Data Selection: Help for the Practicing Programmer*. Computer, 11(4). — **Ce qu'on y apprend :** l'analyse de mutation, qui juge des tests aux fautes semées qu'ils détectent.
+
+## Chapitre 9 — Les vingt-neuf cas de test
+
+### Ce que nous avons fait
+
+`python3 -m unittest verifier_registre -v` a lancé les vingt-neuf cas de test du registre, puis nous avons commité les tests et leur registre d'essai. Le tableau relie chaque groupe de tests à ce qu'il garantit.
+
+<!-- largeurs: 13,51,36 -->
+| Tests | Ce qu'ils vérifient | Garantie ou règle |
+| --- | --- | --- |
+| 1 à 7 | un registre correct accepté ; provenance incomplète, identifiants incohérents, décimales inventées, dérivé incertain, taux sans relation refusés ; 90,6 % relié à F11 refusé | le schéma, revérifié par Python |
+| 8 et 9 | séparateurs, signes, symboles ; l'arrondi de la moitié | cohérence d'affichage |
+| 10 à 16 | identifiant inconnu, nombre écrit à la main, années admises, citation mal formée, symbole, signe, sens ou source en double, fait non diffusable, fait non affecté | monde clos et diffusion |
+| 17 à 19 | le témoin de l'atelier accepté ; ses essais refusés, chacun avec son motif ; un taux sans relation à côté d'un montant refusé | relations déclarées |
+| 20 et 21 | données modifiées, script modifié | fraîcheur |
+| 22 et 23 | un rendu exact, sa mention et sa source ; une retouche après rendu détectée | fidélité de transcription |
+| 24 et 25 | la version suit le fichier ; un rendu à jour, puis à relire, puis à corriger | version et statut |
+| 26 à 29 | le vrai registre égal à la fiche vérifiée au jour 3 ; Q1 et Q2 rendues ; le premier jet de Q2 refusé pour deux raisons | les questions de référence |
+
+### Pourquoi cette étape
+
+- **Un test vaut ce que vaut son oracle.** Pour juger une sortie, il faut savoir ce qu'elle devrait être : Barr et ses coauteurs (2015) appellent cela le problème de l'oracle. Quatre oracles servent ici. Des chaînes exactes, écrites à la main (tests 8, 9 et 22). Des fautes semées exprès, dont on attend le refus, sa classe et son motif (tests 10 à 21). Une transcription indépendante : la fiche vérifiée contre le PDF au jour 3, que le registre doit retrouver (test 26). Et une erreur réelle : le premier jet de Q2, dont le test 29 fait un test de non-régression. Si un jour le contrôleur la laisse passer, le test échoue.
+- **Un registre d'essai, pour ne pas dépendre du vrai.** Les vingt-cinq premiers cas construisent leur propre registre dans un dossier temporaire, avec ses données et son script, grâce à `registre/essai.py`. On peut y changer un octet sans risque, et ils passent même avant qu'aucun fait ne soit écrit. Meszaros (2007) appelle cela une installation de test : un état connu, construit pour le test et détruit après. Les quatre derniers cas lisent le vrai registre, et sont sautés tant qu'il lui manque des faits. `unittest` joue en Python le rôle que `testthat` joue en R.
+- **Un test qui passe ne prouve pas qu'il n'y a pas d'erreur.** Dijkstra (1972) l'a dit d'une phrase : un test peut montrer la présence d'une erreur, jamais son absence. Vingt-neuf tests qui passent ne disent pas que le registre est juste. Ils disent que vingt-neuf comportements précis tiennent, dont des fautes précises refusées. C'est la leçon de la séance, appliquée aux tests eux-mêmes : le code réfute, il ne prouve pas.
+
+### Comment ça marche
+
+Un test de refus vérifie trois choses : que le texte est refusé, avec quelle classe d'anomalie, et avec quel motif. Un refus pour une mauvaise raison fait donc échouer le test. Les tests d'acceptation font contrepoids : le registre correct du test 1, le témoin du test 17, le rendu exact du test 22, Q1 et Q2 rendues. Un contrôleur qui refuserait tout passerait les tests de refus ; il échouerait à ceux-là.
+
+### Ce que nous avons observé
+
+`Ran 29 tests`, puis `OK` : les vingt-neuf cas passent au premier lancement.
+
+**Pari n° 7 perdu.** J'attendais tous les cas sauf un. Les vingt-neuf passent. Leurs fautes, je les avais déjà vues échouer, à la main, au bloc 7 : les tests rejouent ce que j'avais observé.
+
+### Pièges et bonnes pratiques
+
+- **Lancer les tests depuis un autre dossier que la racine.** Python ne trouverait ni `registre` ni `redaction`.
+- **Un test 27 ou 28 qui échoue.** Un fait cité n'est pas relu, ou il est périmé ; `python3 -m registre verifier` dit lequel.
+- **Ne tester que les refus.** Un contrôleur qui refuserait tout les passerait tous.
+
+> **À retenir.** Vingt-neuf cas, un par promesse. Un test vaut son oracle : des chaînes exactes, des fautes connues, une transcription indépendante, et une erreur réelle devenue un test. Un test qui passe montre ce qui tient, jamais ce qui manque.
+
+### Pour vérifier que vous avez compris
+
+1. Le test 29 rejoue le premier jet de Q2. Que garantit-il pour la suite du projet ?
+2. Pourquoi les vingt-cinq premiers cas construisent-ils leur propre registre, au lieu de lire le vrai ?
+
+### Références
+
+- Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., et Yoo, S. (2015). *The Oracle Problem in Software Testing: A Survey*. IEEE Transactions on Software Engineering, 41(5). — **Ce qu'on y apprend :** comment un test sait ce qu'une sortie devrait être, et pourquoi c'est souvent le plus difficile.
+- Meszaros, G. (2007). *xUnit Test Patterns: Refactoring Test Code*. Addison-Wesley. — **Ce qu'on y apprend :** les installations de test, et les doublures, ces faux composants qui remplacent une dépendance coûteuse.
+- Dijkstra, E. W. (1972). *Notes on Structured Programming*. Dans *Structured Programming*, Academic Press. — **Ce qu'on y apprend :** pourquoi un test peut montrer une erreur, mais jamais prouver qu'il n'y en a pas.
+
+## Chapitre 10 — Le graphe passe aux identifiants
+
+### Ce que nous avons fait
+
+1. **Ce que le modèle reçoit.** Nous avons affiché les messages que le graphe enverrait au modèle pour Q2. Le message de l'utilisateur commence ainsi :
+
+```text
+Faits du registre (EcoDef Statistiques n° 273) :
+- {{F09}} — montant — Paiements aux entreprises résidentes de l'industrie en 2024.
+- {{F10}} — part — Part de l'industrie dans les paiements aux fournisseurs résidents en 2024. Relation : {{F10 = part(F09, F03)}}.
+- {{F11}} — montant — Paiements aux grandes entreprises privées résidentes en 2024. Le code ajoute : « (tous secteurs confondus) ».
+```
+
+   Chaque fait a son identifiant, sa nature, son libellé, sa relation et sa mention. Aucune valeur.
+
+2. **L'environnement virtuel.** Il manquait sur ce service. Je l'ai recréé avec uv, à partir de la liste figée du jour 3 : `uv venv .venv`, puis `uv pip sync requirements-fige.txt`, qui installe exactement les paquets de la liste, LangGraph 1.2.24 compris.
+3. **Les six comportements du graphe,** éprouvés contre le faux serveur avec `python3 verifier_graphe.py`.
+4. **Un fil mené à la main** contre mon vrai registre et le faux serveur, réglé pour glisser un mauvais dénominateur dans chaque premier jet. Le journal, la sauvegarde et le texte validé allaient dans `/tmp`. J'ai lu le texte rendu, puis je l'ai validé.
+5. **Le dessin du graphe,** régénéré par Python dans `docs/graphe.md`, sans passer par le terminal.
+6. **Les commits** du graphe, puis de son dessin.
+
+### Pourquoi cette étape
+
+- **Le modèle ne connaît pas les valeurs, et n'en a pas besoin.** Parnas (1972) a proposé de découper un système en modules selon ce que chacun cache aux autres : chaque module garde un secret derrière une interface. Ici, le secret, ce sont les valeurs, et l'interface, ce sont les identifiants. Le modèle reçoit ce qu'il faut pour écrire, le libellé, la nature, la mention, la relation, et rien de ce qu'il pourrait recopier de travers. Il ne peut pas écrire un chiffre qu'il ne voit pas, ni en tirer un qualificatif que personne ne vérifie. Le prix : il ne sait pas si une évolution monte ou descend, d'où la consigne d'écrire « une évolution de ».
+- **Le modèle écrit des appels, le code les exécute.** Gao et ses coauteurs (2023) font écrire au modèle un programme, que l'interpréteur Python exécute : le modèle décompose, la machine calcule. Schick et ses coauteurs (2023) apprennent au modèle à insérer dans son texte des appels à des outils, une calculatrice par exemple, dont le résultat vient s'insérer dans le texte. `{{F10 = part(F09, F03)}}` est de cette famille : une citation que le code vérifie, puis remplace par une valeur qu'il a lui-même écrite.
+- **Une porte de contrôle, tenue par du code.** Schluntz et Zhang (2024) décrivent des flux de travail où des étapes programmées contrôlent le résultat intermédiaire d'un modèle, et d'autres où un évaluateur renvoie au générateur ce qu'il doit corriger. Le nœud `verifier` est les deux à la fois, avec une différence : l'évaluateur est du code, pas un second modèle. Il ne se trompe pas de la même façon que le premier, et ses refus se testent.
+- **Un faux serveur, pour éprouver sans payer.** Le faux serveur est une doublure, au sens de Meszaros (2007). Il remplace le vrai, coûteux, lent et changeant, par un faux qui répond vite, toujours pareil, et se trompe exprès quand on le lui demande. Les six comportements se vérifient ainsi en quelques secondes, à chaque modification du graphe.
+
+### Comment ça marche
+
+<!-- largeurs: 16,42,42 -->
+| Nœud | Au jour 3 | Au jour 4 |
+| --- | --- | --- |
+| `rediger` | le modèle reçoit la fiche avec ses valeurs, et écrit « 25,1 Md€ [F03] » | le modèle reçoit les faits du registre sans leurs valeurs, et écrit `{{F03}}` ou `{{F10 = part(F09, F03)}}` |
+| `verifier` | les six consignes du cas 7, contre la fiche | le contrôleur du registre, plus une consigne sur le texte brut ; puis le rendu, et la version du registre |
+| `valider` | l'humain lit le texte du modèle | l'humain lit le texte rendu par le code ; si le registre a changé depuis le contrôle, le texte repasse par `verifier` avant toute décision |
+
+Après `verifier`, le texte retourne à `rediger` s'il reste une anomalie que le modèle peut corriger, et s'il reste des tours ; sinon, il va à `valider`. Une anomalie `perime` ou `non_diffusable` ne compte pas : le modèle n'y peut rien, elle se règle dans le registre, et va droit à l'humain. Après `valider`, « corriger » renvoie à `rediger`. « reverifier », que seul le code décide, renvoie à `verifier`, sans rappeler le modèle : c'est l'arête nouvelle du dessin, `valider -.-> verifier`.
+
+Le cas 7 du banc, lui, garde la fiche, les consignes et les six vérifications du jour 3, dans `redaction/ecodef.py`. Ses campagnes se rejouent ainsi à l'identique, comme le chapitre 1 l'a prouvé.
+
+### Ce que nous avons observé
+
+```text
+1. Arrêt pour la décision humaine, après une reprise automatique : vérifié.
+2. Décisions humaines prises dans d'autres processus : vérifié.
+3. Panne après l'appel au modèle, reprise sans renvoyer l'appel : vérifié.
+4. Panne pendant la vérification, rédaction non refaite : vérifié.
+5. Registre réglé pendant l'attente : texte recontrôlé, sans nouvel appel : vérifié.
+6. Fil rejoué sans réseau ni clé, texte validé identique : vérifié.
+
+Les six comportements du graphe sont vérifiés.
+```
+
+Le fil mené à la main s'est arrêté au tour 2, en attente de ma décision. Son état disait : `prochain nœud ('valider',) ; tours 2 ; anomalies 0 ; décisions [] ; appels 2`. Les deux jets citaient F10 ainsi :
+
+```text
+jet 1 : {{F10 = part(F09, F09)}}
+jet 2 : {{F10 = part(F09, F03)}}
+```
+
+Le premier jet a été refusé pour son mauvais dénominateur, puis corrigé au second tour, sans me déranger. Je n'ai vu que le texte rendu, avec ses mentions et sa ligne de source, et je l'ai validé. Le dépôt est resté intact.
+
+Le dessin régénéré ne contient aucun caractère invisible, et sa ligne 17 porte l'arête nouvelle, `valider -.-> verifier`. Le point laissé en attente à la séance 3 est réglé : les codes que le terminal de VS Code glissait dans le fichier n'y entrent plus, puisque Python écrit le fichier lui-même.
+
+### Ce qui m'a posé problème, et ce que j'ai compris
+
+L'environnement virtuel avait disparu du service, et LangGraph avec lui. Le dépôt n'avait pas changé : un environnement virtuel n'est pas versionné, il se reconstruit. Ce qui se garde, c'est la liste figée des versions, et c'est elle qui rend la reconstruction exacte. Sandve et ses coauteurs (2013) en font une de leurs règles : archiver les versions exactes de tous les programmes utilisés.
+
+### Pièges et bonnes pratiques
+
+- **Lancer le fil à la main sans les variables du faux serveur.** Si les variables du vrai serveur étaient définies dans le terminal, le graphe l'appellerait, avec la vraie clé, et écrirait dans le vrai journal. `echo $LLM_URL` avant `lancer` doit afficher l'adresse du faux serveur.
+- **Oublier `kill $SERVEUR`.** Le faux serveur continue d'occuper son port.
+- **Croire le graphe prêt pour le vrai modèle.** Il est éprouvé contre un faux qui obéit toujours au second tour. Le vrai modèle dira, à la séance 5, s'il déclare ses relations de lui-même, et combien de phrases la règle refuse à tort.
+
+> **À retenir.** Le modèle cite, le code écrit : les valeurs restent un secret du registre. Le contrôle est une porte tenue par du code, qui renvoie au modèle ce qu'il peut corriger, et à l'humain le reste. Un faux serveur éprouve les chemins ; seul le vrai modèle éprouvera la rédaction.
+
+### Pour vérifier que vous avez compris
+
+1. Le modèle ne voit aucune valeur. Pourquoi doit-il écrire « une évolution de », plutôt que « une hausse de » ?
+2. Le premier jet du fil écrivait `{{F10 = part(F09, F09)}}`. Qui l'a refusé, pour quel motif, et pourquoi l'humain ne l'a-t-il jamais vu ?
+
+### Références
+
+- Parnas, D. L. (1972). *On the Criteria To Be Used in Decomposing Systems into Modules*. Communications of the ACM, 15(12). — **Ce qu'on y apprend :** découper un système selon ce que chaque module cache aux autres, derrière une interface.
+- Gao, L., et coauteurs (2023). *PAL: Program-aided Language Models*. Actes d'ICML 2023. — **Ce qu'on y apprend :** faire écrire au modèle un programme, et confier le calcul à l'interpréteur.
+- Schick, T., et coauteurs (2023). *Toolformer: Language Models Can Teach Themselves to Use Tools*. NeurIPS 2023. — **Ce qu'on y apprend :** des appels d'outils écrits par le modèle dans son texte, que le code exécute et dont le résultat s'y insère.
+- Schluntz, E., et Zhang, B. (2024). *Building effective agents*. Billet technique, 19 décembre 2024. — **Ce qu'on y apprend :** la différence entre flux de travail et agents, les portes de contrôle programmées, et la boucle d'un générateur et d'un évaluateur.
+
+## Chapitre 11 — Clore
+
+### Ce que nous avons fait
+
+1. **Les deux ADR acceptés.** L'ADR-004, le registre de faits, et l'ADR-005, les relations entre faits, ont reçu leurs preuves, tirées de mes sorties des deux soirées. Ils sont passés au statut « accepté », datés du 19 décembre 2026.
+2. **Le README et le journal.** Le tableau du README date le jour 4 : « 18 et 19 décembre 2026 ». Le journal reçoit la section des blocs 7 à 10.
+3. **Le commit de clôture,** puis le contrôle de la clé sur tout l'historique.
+4. **La fusion et l'étiquette.** La branche `jour-4` est fusionnée dans `main` par un commit de fusion. L'étiquette `jour-4` est posée sur ce commit, puis poussée. Deux vérifications, sur `main` : `git merge-base --is-ancestor 71e7214 main`, puis `python3 -m registre verifier`.
+
+### Pourquoi cette étape
+
+- **Le commit noté par le registre doit survivre à la fusion.** Chaque fait garde le commit qui l'a calculé : ici `71e7214`, pour les dix-sept. Une fusion par écrasement (*squash*) remplacerait les commits de la branche par un seul commit nouveau, au même contenu. Le commit noté ne serait alors plus dans l'historique de `main`, et la provenance pointerait dans le vide. Le commit de fusion, lui, a deux parents, et garde l'historique de la branche tel quel (Chacon et Straub, 2014).
+- **Une décision d'architecture s'écrit le jour où on la prend.** L'ADR-004 dit pourquoi le texte cite des identifiants, pourquoi R écrit et Python revérifie, et pourquoi le modèle ne voit pas les valeurs. L'ADR-005 répond à la question laissée ouverte par l'atelier 3 bis, et dit ce que la réponse ne couvre pas. Dans trois mois, la question reviendra, et la réponse sera dans le dépôt (Nygard, 2011).
+- **Une preuve, ce sont ses propres sorties.** Les preuves d'un ADR recopient ce qui a été observé, pas ce qui était attendu. Sandve et ses coauteurs (2013) demandent, pour chaque résultat, de garder la trace de la façon dont il a été produit, et de relier chaque affirmation d'un texte au résultat qui la fonde. Le registre le fait pour les chiffres d'une note ; les ADR, pour les décisions du projet.
+
+### Comment ça marche
+
+L'étiquette est annotée : `git tag -a` crée un objet qui porte un nom, un message, un auteur et une date, et qui désigne un commit. `git ls-remote --tags origin` l'affiche sur deux lignes : l'objet étiquette, puis, avec `^{}`, le commit qu'il désigne.
+
+`git merge-base --is-ancestor 71e7214 main` réussit si `71e7214` est dans l'historique de `main`. C'est la provenance des faits vérifiée en une commande.
+
+Le contrôle de la clé lit tout l'historique : `git log -p --all` écrit chaque changement de chaque branche, et `grep -cF` compte les lignes qui contiennent la clé, tapée à une invite qui ne l'affiche pas.
+
+### Ce que nous avons observé
+
+- Les deux ADR sont acceptés, avec leurs preuves. Le contrôle de la clé affiche `0`.
+- L'étiquette `jour-4` est sur GitHub, et désigne le commit de fusion.
+- `71e7214`, le commit des dix-sept faits, est dans l'historique de `main`.
+- Sur `main`, le registre dit :
+
+```text
+Registre registre/faits.json : 17 faits, schéma valide, version a6398c75004b.
+Relations : 7 taux ; 5 recopié(s), compatible(s) avec leurs niveaux ; 1 calculé(s) ; 1 sans opérande (F15).
+Fraîcheur : 17 frais, 0 périmé(s).
+Diffusion : 17 diffusable, 0 à vérifier, 0 sous secret.
+```
+
+### Pièges et bonnes pratiques
+
+- **Fusionner par écrasement, par habitude.** La provenance des dix-sept faits deviendrait introuvable depuis `main`. `git merge-base --is-ancestor` le vérifie.
+- **Oublier de pousser l'étiquette.** `git ls-remote --tags origin` le vérifie.
+- **Compléter un ADR avec les sorties attendues,** plutôt qu'avec les siennes.
+
+> **À retenir.** La provenance tient tant que le commit noté reste dans l'historique : on fusionne par un commit de fusion, et on le vérifie. Une décision d'architecture s'écrit le jour où on la prend, avec ses preuves et ce qu'elle ne couvre pas.
+
+### Pour vérifier que vous avez compris
+
+1. Après une fusion par écrasement, les fichiers de `main` seraient les mêmes. Pourquoi la provenance des faits deviendrait-elle pourtant introuvable ?
+2. Qu'apporte un ADR « accepté », avec ses preuves, par rapport au même texte resté « proposé » ?
+
+### Références
+
+- Chacon, S., et Straub, B. (2014). *Pro Git*, 2e édition. Apress. — **Ce qu'on y apprend :** la fusion et le rebasage, au chapitre 3, puis la fusion par écrasement, au chapitre 5 : ce que devient, dans chaque cas, l'historique d'une branche.
+- Nygard, M. (2011). *Documenting Architecture Decisions*. Billet technique, 15 novembre 2011. — **Ce qu'on y apprend :** la forme légère du relevé de décision d'architecture.
+- Sandve, G. K., Nekrutenko, A., Taylor, J., et Hovig, E. (2013). *Ten Simple Rules for Reproducible Computational Research*. PLoS Computational Biology, 9(10). — **Ce qu'on y apprend :** garder la trace de la production de chaque résultat, versionner ses scripts, archiver les versions exactes des programmes, et relier chaque affirmation d'un texte au résultat qui la fonde.
+
+## Les décisions de la séance, et la suite
 
 ### SQLite pour la sauvegarde du graphe, DuckDB pour les analyses
 
 > **Décision.** La sauvegarde du graphe LangGraph reste dans SQLite ; DuckDB servira à analyser le journal des appels, le registre et les mesures. DuckDB est conçu pour les traitements en masse, pas pour une suite de petites transactions comme les sauvegardes d'un graphe, et un seul processus peut y écrire à la fois. Le connecteur de sauvegarde de LangGraph pour DuckDB n'a plus été publié depuis sa version 2.0.2, en janvier 2025, bien avant les versions de LangGraph que nous utilisons. Et `sqlite3` fait partie de la bibliothèque standard de Python. Chaque outil fait donc ce pour quoi il a été conçu.
 
+### uv pour reconstruire l'environnement
+
+> **Décision.** L'environnement virtuel du laboratoire se reconstruit avec uv : `uv venv .venv`, puis `uv pip sync requirements-fige.txt`. La commande `sync` installe exactement la liste figée, et retire ce qui n'y figure pas : l'environnement reconstruit est celui du jour 3, paquet pour paquet. L'environnement se jette ; la liste figée se garde, et se commite.
+
 ### Un banc de couverture à la séance 6
 
 Le harnais est réglé sur une seule publication : les unités qu'il reconnaît, les numéros qu'il tolère, deux relations, deux questions. Une autre EcoDef pourrait contenir des nombres qu'il ne sait pas vérifier. À la séance 6, un banc de couverture mesurera, sur d'autres EcoDef publiques et sans modèle, deux choses : la part des nombres d'un texte que le code sait vérifier, et le nombre de ceux qui passeraient sans contrôle. Pour ce second chiffre, l'objectif est zéro : ce que le code ne sait pas vérifier doit être refusé ou signalé, jamais accepté en silence.
 
-### La seconde partie de la séance
+### La séance 5
 
-Elle complétera ce chapitre :
-
-- **Bloc 7, le lendemain de la relecture :** l'état d'un rendu, à jour, à relire ou à corriger ; des faits périmés après une révision ; un octet de plus dans une donnée ; deux faits intervertis qui passent les contrôles.
-- **Bloc 8 :** les vingt-neuf cas de test du registre, et mon pari n° 7.
-- **Bloc 9 :** le graphe du jour 3, branché sur le registre. Le modèle y écrit des identifiants, et le code les valeurs.
-- **Bloc 10 :** la clôture, avec les ADR du registre et de ses relations, le README, le journal et l'étiquette `jour-4`.
+La prochaine séance traverse les neuf étapes de l'agent, de la question à une note d'une page en `.docx`, chiffres tracés. Elle appellera le vrai modèle. Il dira s'il déclare ses relations de lui-même, et combien de phrases la règle de phrase refuse à tort. La double saisie des relectures reste possible à tout moment : il suffira de réécrire les deux lignes de relecture.
 
 ## Annexe A — Les chiffres de la séance
 
@@ -551,7 +819,7 @@ Elle complétera ce chapitre :
 | 4 | 90,6 % peut-il être la part de 15,8 Md€ dans 17,7 Md€ ? Quelle est la plus grande part possible ? | Non : 89,8 % au plus | Gagné : 89,80 % ; réponse lisible dans `docs/registre.md` |
 | 5 | Que vaut `round(0.25, 1)` en Python, et en R ? | 0,3 et 0,3 | Perdu : 0,2 et 0,2 ; réponse lisible dans `docs/registre.md` |
 | 6 | Le premier jet de Q2 : combien d'anomalies, et lesquelles des trois corrections du jour 3 ? | Quatre ; les n° 1 et 2 vues, la n° 3 manquée | Perdu : deux ; les n° 2 et 3 vues, la n° 1 manquée |
-| 7 | Combien des vingt-neuf cas de test passeront au premier lancement ? | Tous sauf un | À trancher dans la seconde partie |
+| 7 | Combien des vingt-neuf cas de test passeront au premier lancement ? | Tous sauf un | Perdu : les vingt-neuf passent |
 
 ### Les intervalles des relations
 
@@ -600,6 +868,7 @@ Elle complétera ce chapitre :
 | Bloc 2 | Ligne de signature en double dans le commit des données | `git commit --amend`, le commit n'étant pas encore publié |
 | Bloc 2 | Qui a transcrit les figures : à préciser dans `donnees/LISEZMOI.md` | « une IA qui lisait les pages du PDF transformées en images » : le type d'erreurs à chercher en dépend |
 | Bloc 6 | Double saisie non faite, en fin de séance | Décision consignée dans le journal et le message de commit ; « diffusable » repose sur une relecture visuelle |
+| Bloc 9 | L'environnement virtuel manquait sur le service, et LangGraph avec lui | Recréé avec uv depuis `requirements-fige.txt` ; les six comportements du graphe vérifiés |
 
 ## Annexe C — Commits de la séance
 
@@ -615,27 +884,45 @@ Elle complétera ce chapitre :
 | 6 | `feat: faits des questions n° 1 et n° 2 marqués relus, d'après les CSV vérifiés au bloc 2 (sans double saisie)` |
 | 6 | `feat: questions n° 1 et n° 2 rendues depuis le registre, dix-sept faits diffusables` |
 | — | `docs: journal du jour 4, paris tranchés et relecture (blocs 3 à 6)` |
+| — | `docs: « l'IA » au lieu du nom de l'outil, journal et plan du banc` |
+| 7 | `docs: q1.R, date de relecture des libellés` |
+| 7 | `feat: registre recalculé après la révision, rendus relus à nouveau` |
+| 8 | `test: les vingt-neuf cas du registre, et son registre d'essai` |
+| 9 | `feat: le graphe écrit des identifiants, le contrôleur du registre vérifie` |
+| 9 | `docs: graphe redessiné, avec l'arête valider -.-> verifier` |
+| 10 | `docs: clôture du jour 4 (ADR-004 et ADR-005, journal, README)` |
+| 10 | `Merge branch 'jour-4' : les commits du jour 4 dans l'historique de main` |
 
-La branche `jour-4` est publiée sur GitHub sans étiquette : la journée se clôt au bloc 10.
+La branche `jour-4` est fusionnée dans `main` par un commit de fusion, et l'étiquette `jour-4` désigne ce commit.
 
 ## Annexe D — Glossaire
 
+- **Analyse de mutation** : juger des tests aux fautes semées exprès qu'ils détectent.
 - **Arrondi certain** : un calcul sur des valeurs arrondies dont les deux bornes s'écrivent de la même façon à la décimale publiée.
 - **Biais d'automatisation** : la tendance de l'humain qui surveille un système automatique à accepter ce qu'il affiche.
 - **Champ** : la population et l'objet exacts sur lesquels porte un nombre.
+- **Commit de fusion** : un commit à deux parents, qui fait entrer l'historique d'une branche dans celui d'une autre, commits compris.
 - **Compatible, incompatible** : un taux publié est compatible avec sa relation si sa valeur, à sa précision près, rencontre l'intervalle du calcul ; sinon il est incompatible, et la relation est impossible.
 - **Double saisie** : ressaisir une valeur depuis la source, sans voir la première saisie, puis comparer les deux.
+- **Doublure** : un faux composant qui remplace le vrai pendant les tests ; ici, le faux serveur.
 - **Écart déclaré** : une incohérence de la source, vue, vérifiée et laissée telle quelle, avec sa justification.
 - **Empreinte (SHA-256)** : un résumé de 64 caractères calculé à partir des octets d'un fichier ; un octet changé change l'empreinte.
 - **Erreur de contexte** : une phrase qui place un fait juste dans un cadre faux, comme « au sein de ce secteur » pour un fait de tous les secteurs.
+- **Étiquette annotée** : un objet git qui porte un nom, un message, un auteur et une date, et qui désigne un commit ; ici, la fin de chaque jour.
 - **Fait direct, fait dérivé** : recopié d'une source avec sa précision, ou calculé par le code à partir d'autres faits.
+- **Fusion par écrasement** : une fusion qui remplace les commits d'une branche par un seul commit nouveau, au même contenu ; les commits d'origine ne sont pas dans l'historique de la branche d'arrivée.
+- **Installation de test** : un état connu, construit pour un test et détruit après ; ici, le registre d'essai.
 - **Mention** : la précision de champ que le code écrit après une valeur, à sa première citation.
 - **Monde clos** : un texte ne cite que des faits qui existent au registre ; tout le reste est refusé.
+- **Oracle** : ce qui permet à un test de savoir ce qu'une sortie devrait être.
 - **Périmé** : un fait dont une entrée a changé depuis son calcul.
 - **Relation** : le calcul qui définit un taux, `part` ou `evolution`, avec ses deux opérandes.
 - **Réusinage** : un changement de structure du code qui ne change pas son comportement.
+- **Statut d'un rendu** : à jour, à relire ou à corriger, selon que le gabarit passe encore le contrôleur, et que le registre, le gabarit et le texte sont ceux qu'on a relus.
+- **Test de non-régression** : un test qui rejoue une erreur déjà commise, pour qu'elle ne revienne pas sans qu'on le voie.
 - **Tests de caractérisation** : des sorties enregistrées qui fixent le comportement d'un code avant qu'on le modifie.
 - **Valeurs par défaut sûres** : le principe qui fait refuser tant que rien n'autorise ; ici, un fait naît « à vérifier ».
+- **Version du registre** : l'empreinte SHA-256 du fichier du registre ; elle change dès qu'un octet change.
 
 ## Annexe E — Corrigé des questions
 
@@ -674,24 +961,55 @@ La branche `jour-4` est publiée sur GitHub sans étiquette : la journée se cl�
 1. Pour que l'accord porte sur ce qui sera publié. Si la valeur d'un fait change, par une révision de la source ou du script, la relecture faite sur l'ancienne valeur ne vaut plus, et le fait redevient « à vérifier » tout seul.
 2. Parce qu'il place F11, un fait de tous les secteurs, « au sein » de l'industrie : c'est une erreur de contexte, qu'aucune règle ne comprend. La mention « (tous secteurs confondus) », écrite par le code juste après la valeur, contredit la phrase sous les yeux de qui relit.
 
+### Chapitre 8
+
+1. Chaque fait garde l'empreinte de ses entrées, dont les scripts qui l'ont calculé. Le commentaire change les octets de `q1.R`, donc son empreinte, et le registre compare des octets : il ne peut pas savoir qu'un commentaire ne calcule rien. Les faits de Q2 ont `q1.R` parmi leurs entrées, puisque `q2.R` lui emprunte F03 : ils sont périmés aussi.
+2. Parce que le gabarit passe encore le contrôleur avec le registre recalculé : aucune anomalie, donc rien à corriger. Mais la version du registre a changé depuis le rendu relu, et chaque fait cité a une provenance nouvelle. L'accord portait sur l'ancienne version : il faut relire.
+
+### Chapitre 9
+
+1. Que le contrôleur continuera de refuser cette erreur réelle, pour ses deux mêmes raisons. Si une modification future le laisse passer, le test échoue : c'est un test de non-régression, dont l'oracle est une erreur réellement commise.
+2. Pour pouvoir y semer des fautes sans risque, un octet ou un script modifié ; pour qu'ils passent avant même qu'aucun fait ne soit écrit ; et pour que leur résultat ne dépende pas de l'état du vrai registre. C'est une installation de test : un état connu, construit pour le test et détruit après.
+
+### Chapitre 10
+
+1. Parce qu'il ne voit pas le signe de l'évolution : il ne sait pas si elle monte ou si elle descend. Le code écrit le signe avec la valeur, +24,0 % ou −18,2 %, et un mot de sens écrit par le modèle pourrait le contredire. Le contrôleur refuse donc tout mot de sens devant une évolution : c'est l'anomalie `sens_double`.
+2. Le nœud `verifier`, c'est-à-dire le contrôleur du registre. La relation déclarée n'avait pas la base que documente le registre, F03 : le dénominateur, examiné en premier, était mauvais. Le modèle pouvait corriger cette anomalie. Le graphe a donc renvoyé le texte à `rediger`, le second jet était juste, et seul son texte rendu est arrivé à `valider`.
+
+### Chapitre 11
+
+1. Parce que chaque fait note un commit précis, `71e7214`, et non un contenu. L'écrasement crée sur `main` un commit nouveau, au même contenu, dont l'historique ne passe pas par les commits de la branche. `71e7214` ne serait l'ancêtre d'aucun commit de `main`, et disparaîtrait pour de bon avec la branche. Le commit de fusion, lui, a deux parents : la branche reste dans l'historique de `main`.
+2. Un ADR proposé est une hypothèse. Accepté, avec ses preuves et sa date, il devient une référence : ce qui a été choisi, pourquoi, sur quelles observations, et ce que la décision ne couvre pas. Quand la question reviendra, la réponse sera dans le dépôt.
+
 ## Annexe F — Bibliographie
 
 - Barchard, K. A., et Pace, L. A. (2011). *Preventing human error: The impact of data entry methods on data accuracy and statistical results*. Computers in Human Behavior, 27(5), p. 1834–1839. https://doi.org/10.1016/j.chb.2011.04.004
+- Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., et Yoo, S. (2015). *The Oracle Problem in Software Testing: A Survey*. IEEE Transactions on Software Engineering, 41(5), p. 507–525. https://doi.org/10.1109/TSE.2014.2372785
+- Chacon, S., et Straub, B. (2014). *Pro Git*, 2e édition. Apress. https://git-scm.com/book/fr/v2
 - Chambers, C. D. (2013). *Registered Reports: A new publishing initiative at Cortex*. Cortex, 49(3), p. 609–610.
 - de Waal, T., Pannekoek, J., et Scholtus, S. (2011). *Handbook of Statistical Data Editing and Imputation*. Wiley. ISBN 978-0-470-54280-4.
+- DeMillo, R. A., Lipton, R. J., et Sayward, F. G. (1978). *Hints on Test Data Selection: Help for the Practicing Programmer*. Computer, 11(4), p. 34–41. https://doi.org/10.1109/C-M.1978.218136
+- Dijkstra, E. W. (1972). *Notes on Structured Programming*. Dans Dahl, O.-J., Dijkstra, E. W., et Hoare, C. A. R., *Structured Programming*. Academic Press.
 - Feathers, M. (2004). *Working Effectively with Legacy Code*. Prentice Hall. ISBN 978-0-13-117705-5.
 - Fellegi, I. P., et Holt, D. (1976). *A Systematic Approach to Automatic Edit and Imputation*. Journal of the American Statistical Association, 71(353), p. 17–35.
 - Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code*, 2e édition. Addison-Wesley. ISBN 978-0-13-475759-9.
+- Gao, L., Madaan, A., Zhou, S., Alon, U., Liu, P., Yang, Y., Callan, J., et Neubig, G. (2023). *PAL: Program-aided Language Models*. Actes d'ICML 2023, PMLR 202, p. 10764–10799. https://proceedings.mlr.press/v202/gao23f.html
 - Goldberg, D. (1991). *What Every Computer Scientist Should Know About Floating-Point Arithmetic*. ACM Computing Surveys, 23(1), p. 5–48. https://doi.org/10.1145/103162.103163
+- Kung, H. T., et Robinson, J. T. (1981). *On Optimistic Methods for Concurrency Control*. ACM Transactions on Database Systems, 6(2), p. 213–226. https://doi.org/10.1145/319566.319567
+- Meszaros, G. (2007). *xUnit Test Patterns: Refactoring Test Code*. Addison-Wesley. ISBN 978-0-13-149505-0.
 - Meyer, B. (1992). *Applying « Design by Contract »*. Computer, 25(10), p. 40–51. https://doi.org/10.1109/2.161279
 - Mokhov, A., Mitchell, N., et Peyton Jones, S. (2018). *Build Systems à la Carte*. Proceedings of the ACM on Programming Languages, 2(ICFP), article 79. https://doi.org/10.1145/3236774
 - Moore, R. E., Kearfott, R. B., et Cloud, M. J. (2009). *Introduction to Interval Analysis*. SIAM. ISBN 978-0-89871-669-6.
 - Moreau, L., et Missier, P. (dir.) (2013). *PROV-DM: The PROV Data Model*. Recommandation du W3C, 30 avril 2013. https://www.w3.org/TR/prov-dm/
+- Nygard, M. (2011). *Documenting Architecture Decisions*. Billet technique, Cognitect, 15 novembre 2011. https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 - Parasuraman, R., et Manzey, D. H. (2010). *Complacency and Bias in Human Use of Automation: An Attentional Integration*. Human Factors, 52(3), p. 381–410. https://doi.org/10.1177/0018720810376055
+- Parnas, D. L. (1972). *On the Criteria To Be Used in Decomposing Systems into Modules*. Communications of the ACM, 15(12), p. 1053–1058. https://doi.org/10.1145/361598.361623
 - Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., et Reitter, D. (2023). *Measuring Attribution in Natural Language Generation Models*. Computational Linguistics, 49(4), p. 777–840. https://doi.org/10.1162/coli_a_00486
 - Reiter, E., et Dale, R. (2000). *Building Natural Language Generation Systems*. Cambridge University Press.
 - Saltzer, J. H., et Schroeder, M. D. (1975). *The Protection of Information in Computer Systems*. Proceedings of the IEEE, 63(9), p. 1278–1308. https://doi.org/10.1109/PROC.1975.9939
 - Sandve, G. K., Nekrutenko, A., Taylor, J., et Hovig, E. (2013). *Ten Simple Rules for Reproducible Computational Research*. PLoS Computational Biology, 9(10), e1003285. https://doi.org/10.1371/journal.pcbi.1003285
+- Schick, T., Dwivedi-Yu, J., Dessì, R., Raileanu, R., Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda, N., et Scialom, T. (2023). *Toolformer: Language Models Can Teach Themselves to Use Tools*. Advances in Neural Information Processing Systems 36 (NeurIPS 2023). https://arxiv.org/abs/2302.04761
+- Schluntz, E., et Zhang, B. (2024). *Building effective agents*. Anthropic, 19 décembre 2024. https://www.anthropic.com/engineering/building-effective-agents
 - Thomson, C., et Reiter, E. (2020). *A Gold Standard Methodology for Evaluating Accuracy in Data-To-Text Systems*. Actes d'INLG 2020, p. 158–168. https://doi.org/10.18653/v1/2020.inlg-1.22
 - Thomson, C., Reiter, E., et Sundararajan, B. (2023). *Evaluating factual accuracy in complex data-to-text*. Computer Speech & Language, 80, 101482. https://doi.org/10.1016/j.csl.2023.101482
 - Unicode Consortium. *Unicode Technical Standard #35: Unicode Locale Data Markup Language (LDML), Part 3: Numbers*. https://www.unicode.org/reports/tr35/tr35-numbers.html
