@@ -2068,3 +2068,82 @@ liens:
       couverture d'une suite de tests dit mal sa capacité à trouver des
       défauts.
     mots_cles: [agent de codage, Rust, Ruby, réécriture, spécifications exécutables, tests de non-régression, provenance, revue de code, intégration continue, test binomial, loi de Little, déploiement progressif]
+
+  - url: https://github.com/tt-a1i/archify
+    titre: "Archify : des diagrammes interactifs écrits par un agent, que du code vérifie avant de les livrer"
+    theme: architecture-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-20
+    resume: >-
+      Un skill, c'est-à-dire un dossier d'instructions et de scripts qu'un
+      agent de codage charge à la demande, pour Claude Code, Codex, Cursor,
+      OpenCode, GitHub Copilot ou Devin. Décrit en une phrase, un document ou
+      un dépôt de code devient un diagramme interactif qui tient dans un seul
+      fichier HTML, à ouvrir hors ligne et à partager. Dix types sont
+      proposés : architecture, enchaînement de tâches, séquence, flux de
+      données, cycle de vie, schéma de base de données, classes, arbre,
+      chronologie et cascade de durées. L'agent ne dessine pas : il écrit une
+      représentation intermédiaire en JSON, typée par un schéma propre à
+      chaque type de diagramme. Des contrôles déterministes vérifient ensuite
+      le schéma, la mise en page, le HTML et le SVG, le tracé des liens et
+      l'écart entre étiquettes et tracés ; le nouveau fichier ne remplace la
+      dernière version valide qu'une fois tous passés. En cas d'échec,
+      l'outil rend un reçu lisible par une machine (code de la règle, élément
+      en cause, mesure, corrections autorisées) plutôt qu'une trace d'erreur.
+      Le contrat du skill borne la réparation : un problème qui résiste à
+      deux corrections ciblées, puis à un dernier essai fondé sur les
+      mesures, est signalé tel quel, et les progrès se jugent problème par
+      problème, jamais au seul nombre d'erreurs qui baisse. L'agent doit
+      aussi dire ce qui change la lecture : des valeurs illustratives et non
+      mesurées, une source manquante, un contenu fusionné ou abandonné
+      pendant la réparation ; il ne parle de relecture visuelle que s'il l'a
+      faite. Sur demande, les éléments d'un diagramme d'architecture
+      renvoient aux fichiers et aux lignes du dépôt qui les justifient,
+      épinglés à un commit public. S'y ajoutent un diagnostic de dépôt
+      (cycles de dépendances, modules trop couplés, points chauds de
+      complexité) pour huit langages, des pages qui répondent à une question
+      en commençant par la conclusion, sources numérotées, et une action
+      GitHub qui peut faire échouer l'intégration continue quand le diagramme
+      régresse ou que des dépendances non déclarées apparaissent. Licence
+      Apache 2.0, les versions plus anciennes gardant leur licence MIT ;
+      version 3.4.0 du 19 décembre 2026. Issu d'un générateur de diagrammes
+      d'architecture publié par Cocoon AI, le dépôt, ouvert le 15 avril 2026
+      avec la version 2.0, compte 3 800 commits, dont 2 850 depuis octobre ;
+      au moins 357 sont co-signés par un agent de codage. Par défaut, le
+      skill interroge environ une fois par jour un manifeste de versions pour
+      signaler les mises à jour ; selon le README, le serveur n'en voit que
+      l'adresse IP et l'heure, et une variable d'environnement coupe cet
+      appel.
+    pourquoi: >-
+      Parce qu'il applique aux visuels la règle du laboratoire : on construit
+      d'abord ce qui juge, ensuite ce qui produit. L'agent écrit une
+      spécification typée, du code la vérifie et la dessine, et rien n'est
+      livré sans passer les contrôles. C'est le schéma à suivre pour les
+      graphiques d'une étude : l'agent décrit le graphique (données,
+      variables, transformations, échelles), un programme vérifie cette
+      description et trace la figure. Ses règles d'honnêteté valent aussi
+      pour un rapport : dire qu'une valeur est illustrative et non mesurée,
+      signaler une source manquante, ne pas prétendre avoir relu ce qu'on n'a
+      pas relu. Une limite : les contrôles portent sur la forme, pas sur le
+      fond. Un diagramme peut passer toutes les vérifications et mal décrire
+      le système ; seuls les renvois au code, épinglés à un commit,
+      permettent de juger le fond. Le code garantit la forme, l'humain
+      garantit le sens. Lecture de statisticienne, deux points. Juger une
+      réparation au nombre d'erreurs qui baisse, c'est lire un solde, qui
+      mélange les problèmes corrigés et les problèmes apparus ; comme dans un
+      tableau 2 × 2 apparié, seuls les cas discordants informent, d'où le
+      suivi problème par problème. Ensuite, l'exemple du README, un P99 passé
+      de 80 à 600 ms alors que la moyenne a à peine bougé, se lit comme un
+      effet de seuil. Si 0,9 % des requêtes sont lentes, vers 600 ms, le
+      99e centile tombe encore parmi les rapides, vers 80 ms ; à 1,1 %, il
+      saute vers 600 ms, alors que la moyenne ne gagne qu'environ
+      0,002 × 520 ≈ 1 ms. Un centile d'ordre q devient instable quand la part
+      du mode lent frôle 1 − q : mieux vaut suivre la part de requêtes
+      au-delà d'un seuil, avec son intervalle de confiance binomial, et toute
+      la distribution plutôt qu'un seul centile. Une réserve qui ne tient pas
+      à l'outil : le README met en avant des sponsors qui revendent l'accès
+      aux grands modèles bien en dessous des tarifs officiels ; les requêtes
+      passeraient alors par un intermédiaire, ce qu'une étude sur des données
+      sensibles exclut.
+    mots_cles: [skills, harness, agent de codage, diagrammes, représentation intermédiaire, JSON Schema, garde-fous, provenance, revue de code, intégration continue, dette technique, quantiles]
