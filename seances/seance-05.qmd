@@ -1,0 +1,12 @@
+---
+title: "Traverser les neuf étapes : le vrai modèle écrit des identifiants, puis la note d'une page"
+subtitle: "Séance du laboratoire"
+toc: true
+toc-depth: 2
+---
+
+```{r}
+#| output: asis
+source("R/pages.R", encoding = "UTF-8")
+cat(page_seance(charger(), "labo-05"))
+```

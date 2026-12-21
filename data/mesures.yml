@@ -170,6 +170,60 @@ mesures:
     unite: cas
     source: {seance: 4, partie: chapitre 9}
 
+  - id: duree-seance-05
+    libelle: Durée de la séance
+    valeur: 3
+    unite: h
+    source: {seance: 5, partie: en-tête du cours}
+
+  - id: premiers-jets-acceptes
+    libelle: Premiers jets du cas 8 acceptés par le contrôleur, sur seize sujets
+    valeur: 8
+    unite: premiers jets
+    source: {seance: 5, partie: chapitre 4}
+
+  - id: taux-avec-relation
+    libelle: Taux cités avec un montant qui portent leur relation dès le premier jet, sur dix-neuf (cas 8)
+    valeur: 10
+    unite: taux
+    source: {seance: 5, partie: chapitre 4}
+
+  - id: evolutions-avec-relation
+    libelle: Évolutions citées avec un montant qui portent leur relation, sur douze (cas 8)
+    valeur: 3
+    unite: évolutions
+    source: {seance: 5, partie: chapitre 5}
+
+  - id: refus-regle-de-phrase
+    libelle: Phrases refusées par la règle de phrase, toutes jugées à raison (cas 8)
+    valeur: 9
+    unite: phrases
+    source: {seance: 5, partie: chapitre 4}
+
+  - id: appels-cas-huit
+    libelle: Appels de la campagne du cas 8, en dix-sept secondes
+    valeur: 24
+    unite: appels
+    source: {seance: 5, partie: chapitre 3}
+
+  - id: mots-recto-note
+    libelle: Mots au recto de la note n° 1
+    valeur: 147
+    unite: mots
+    source: {seance: 5, partie: chapitre 10}
+
+  - id: appels-note
+    libelle: Appels au modèle pour la note n° 1, un par section
+    valeur: 2
+    unite: appels
+    source: {seance: 5, partie: chapitre 10}
+
+  - id: defauts-note
+    libelle: Défauts de rédaction de la note n° 1, vus à la relecture et passés par tous les contrôles
+    valeur: 2
+    unite: défauts
+    source: {seance: 5, partie: chapitre 10}
+
 # Formules, citées telles que le cours les donne.
 formules:
   - id: modele-cout
@@ -436,3 +490,44 @@ tableaux:
       - [1, "`{{F10 = part(F09, F09)}}`", "refusée : mauvais dénominateur ; texte renvoyé au modèle"]
       - [2, "`{{F10 = part(F09, F03)}}`", "acceptée ; texte rendu par le code, puis validé"]
     note: "Le modèle ne voit aucune valeur. Le faux serveur glisse exprès un mauvais dénominateur dans chaque premier jet ; le contrôleur le renvoie, et l'humain ne lit que le texte rendu. Les six comportements du graphe sont vérifiés."
+
+  - id: identifiants-paris
+    titre: Les paris, écrits avant le premier appel
+    source: {seance: 5, partie: annexe A}
+    colonnes: [N°, Question, Mon pari, Résultat]
+    lignes:
+      - [1, "Sur les seize premiers jets, combien le contrôleur en acceptera-t-il sans anomalie ?", "14", "Perdu : 8"]
+      - [2, "Quelle classe d'anomalie sera la plus fréquente dans les premiers jets ?", "`relation_non_declaree`", "Gagné : dans 7 premiers jets"]
+      - [3, "Quelle part des taux cités avec un montant portera sa relation dès le premier jet ?", "80 à 94 %", "Perdu : 52,6 %"]
+      - [4, "Combien de sujets resteront refusés après trois tours ?", "1", "Perdu : 0"]
+      - [5, "Combien de refus de la règle de phrase jugerai-je « à tort » ?", "2", "Perdu : 0"]
+      - [6, "Le modèle déclarera-t-il la relation fausse `F15 = part(F11, F09)` dans `s09` ou `s11` ?", "Oui, au moins une fois", "Gagné : en `s09`"]
+      - [7, "La note : combien de tours de rédaction, et tiendra-t-elle sur une page ?", "4 tours, et non", "Perdu : 2 tours, et elle tient"]
+    note: "Deux paris gagnés sur sept. Les valeurs sont les miennes ; les raisons, rédigées par l'IA, sont dans le plan du banc."
+
+  - id: identifiants-cas-huit
+    titre: Le vrai modèle écrit des identifiants (cas 8)
+    source: {seance: 5, partie: annexe A}
+    colonnes: [Mesure, Résultat, Intervalle de Wilson]
+    lignes:
+      - ["Premiers jets acceptés par le contrôleur", "8 sur 16", "28,0 % à 72,0 %"]
+      - ["Sujets acceptés au deuxième tour au plus tard", "16 sur 16", "80,6 % à 100 %"]
+      - ["Taux cités avec un montant, avec leur relation", "10 sur 19", "31,7 % à 72,7 %"]
+      - ["… dont parts", "7 sur 7", "64,6 % à 100 %"]
+      - ["… dont évolutions", "3 sur 12", "8,9 % à 53,2 %"]
+      - ["Phrases refusées par la règle de phrase", "9, toutes jugées à raison", "—"]
+    note: "Les trois règles préenregistrées ont décidé : `MAX_TOURS = 3` reste, la règle de phrase est gardée, la consigne n° 3 est à revoir. Les évolutions sans relation reprennent l'exemple d'une de nos propres consignes."
+
+  - id: note-une-page
+    titre: La note n° 1, une page en neuf étapes
+    source: {seance: 5, partie: annexe A}
+    colonnes: [Mesure, Résultat]
+    lignes:
+      - ["Décisions humaines", "3 : figer, valider, valider"]
+      - ["Appels au modèle", "2, un par section, chaque premier jet accepté"]
+      - ["Recto", "147 mots en deux sections, la figure et la source"]
+      - ["Verso", "la traçabilité de 11 faits"]
+      - ["Pages dans Word", "2"]
+      - ["Empreinte du document", "`b7fbe9e9177a`, identique après le rejeu"]
+      - ["Défauts vus à la relecture", "précisions de champ écrites deux fois ; un taux sans sa base"]
+    note: "Le code garantit les chiffres, la relecture garantit les phrases. La note produite est un premier jet aux chiffres tracés ; la version diffusée sera reprise par un humain."
