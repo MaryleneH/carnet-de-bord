@@ -475,10 +475,155 @@ seances:
       - intitule: Carnet de bord
         detail: séance et cours mis à jour, c'est cette page
         statut: fait
-  - {id: labo-05, projet: labo, numero: 5, semaine: 1, statut: prévu,
-     titre: Traverser les neuf étapes,
-     livrables: [Graphe complet, "Note d'une page en `.docx`"],
-     jalon: {id: L1, critere: "Une commande produit une note d'une page, chiffres tracés"}}
+  - id: labo-05
+    projet: labo
+    numero: 5
+    semaine: 1
+    date: 2026-12-21
+    titre: Traverser les neuf étapes
+    sous_titre: le vrai modèle écrit des identifiants, puis la note d'une page
+    statut: fait
+    duree: duree-seance-05
+    jalon: {id: L1, critere: "Une commande produit une note d'une page, chiffres tracés"}
+    objectif: >-
+      Mesurer d'abord ce que le vrai modèle sait faire avec des identifiants :
+      seize sujets, des règles de décision et des paris écrits avant le premier
+      appel. Puis mettre les neuf étapes du projet dans un graphe complet, où
+      tout ce qui se contrôle sans modèle l'est avant le premier appel, et
+      produire en une commande une note d'une page en `.docx`, chaque chiffre
+      tracé au verso. Critère de fin : sur `main`, la note n° 1 se rejoue à
+      l'identique, la CI est verte et l'`ADR-006` est accepté. Ce critère est
+      atteint.
+    livrables:
+      - "Le cas n° 8 du banc, son plan préenregistré, mes paris et mes jugements : `banc/cas_identifiants.py` et `banc/PLAN.md`"
+      - "Les mesures du cas n° 8, commitées avant lecture : `mesures/2026-12-20-gemma4-26b-moe-identifiants/`"
+      - "Le réexamen de l'`ADR-005` : `docs/adr/0005-relations-entre-faits.md`"
+      - "Le graphe complet de la note, en neuf étapes, et ses huit tests : `note/`, `docs/note.md`, `docs/note-graphe.md`, `verifier_note.py`"
+      - "La spécification de la note n° 1 et le script de sa figure : `notes/note-1.json`, `figures/secteurs.R`"
+      - "Le workflow de CI : `.github/workflows/verifier.yml`"
+      - "La note n° 1, sa preuve et sa figure : `sorties/note-1.docx`, `sorties/note-1.json`, `sorties/figures/`"
+      - "L'`ADR-006` : `docs/adr/0006-note-en-neuf-etapes.md`"
+    lien: /seances/seance-05.qmd
+    cours: /cours/seance-05-cours.md
+    # Journal de la séance, repris du cours (fil rouge, chapitres 4, 5 et 10)
+    journal:
+      fait: >-
+        Mesure du vrai modèle sur seize sujets à identifiants, plan et paris
+        commités avant le premier appel, refus jugés à la main avant la lecture
+        des totaux ; puis le graphe complet en neuf étapes, éprouvé par huit
+        tests, une figure tracée comme un fait, la CI sur GitHub, et la note
+        n° 1 produite en une commande et trois décisions, rejouée à
+        l'identique ; enfin la clôture, relue dans une pull request, la fusion
+        par un commit de fusion et l'`ADR-006`.
+      appris:
+        - "Le vrai modèle se corrige sur les seuls motifs du contrôleur : {premiers-jets-acceptes} premiers jets acceptés sur seize, et tous les sujets au deuxième tour."
+        - "Un modèle recopie la forme de ses exemples : les évolutions sans relation reprennent l'exemple d'une de nos consignes, d'où {evolutions-avec-relation} évolutions sur douze avec leur relation, contre toutes les parts."
+        - "Une explication séduisante se soumet aux données avant de s'écrire : la plus forte a été démentie, et le code a refusé de l'écrire."
+        - "Ce qui se juge à la main se juge avant de voir les totaux, et « à tort » porte sur la règle, pas sur la phrase : les {refus-regle-de-phrase} refus étaient à raison."
+        - "Un écart au plan se déclare et se commite avant de relancer ; les mesures se commitent avant d'être lues."
+        - "Tout ce qui se contrôle sans modèle se contrôle avant le premier appel : une base fausse ne coûte rien."
+        - "Chaque garde-fou se voit échouer une fois, et ce qui touche à l'historique se teste dans un dépôt jetable."
+        - "Une figure se trace comme un fait : données, script, commit, empreintes."
+        - "La preuve de la note suffit à la refaire : le rejeu relit mes décisions et mes remarques."
+        - "Le code garantit les chiffres, la relecture garantit les phrases : {defauts-note} défauts de rédaction ont passé tous les contrôles."
+        - "Je veux, in fine, une note reprise par un humain : la note produite est un premier jet aux chiffres tracés."
+      suite: >-
+        La séance n° 6 met l'exemple de la consigne fautive en accord avec la
+        règle, puis remesure ; elle ajoute deux contrôles, pour une précision
+        de champ écrite à la main et pour la base d'un taux ; puis elle éprouve
+        le contrôleur, avec le banc de couverture sur d'autres EcoDef publiques.
+    # Annexe C du cours. Messages repris des commits, selon la règle du carnet :
+    # un numéro s'écrit après « n° », un identifiant qui contient des chiffres en `code`.
+    commits:
+      - hash: 2d346c8
+        message: "feat: cas n° 8 du banc, son plan préenregistré et mes paris, avant le premier appel"
+      - hash: 317ea05
+        message: "docs: écart au plan du cas n° 8, premier lancement refusé par le serveur (HTTP `401`), relancé"
+      - hash: 9dacbbf
+        message: "chore: mesures du cas n° 8 (le vrai modèle écrit des identifiants), avant lecture"
+      - hash: 4e55b11
+        message: "docs: lecture du cas n° 8 et réexamen de l'`ADR-005`"
+      - hash: 6ddc8cb
+        message: "docs: `ADR-005`, l'écart entre parts et évolutions, hypothèse à éprouver au jour n° 6"
+      - hash: 9fcc19c
+        message: "feat: la note d'une page, graphe complet en neuf étapes, et ses huit tests"
+      - hash: d5defe5
+        message: "feat: spécification de la note n° 1, et le script de sa figure"
+      - hash: 099e6f2
+        message: "ci: vérifier le registre, les graphes et la note à chaque envoi, sans modèle ni clé"
+      - hash: 44a9b85
+        message: "docs: note n° 1, une page en neuf étapes, chiffres tracés"
+      - hash: 8b265e4
+        message: "docs: clôture du jour n° 5 (`ADR-006`, journal, README)"
+      - hash: ebb97b6
+        message: "docs: journal du jour n° 5, ma remarque sur le lancement refusé"
+      - hash: dc1fd6a
+        message: "Merge pull request n° 5 from `MaryleneH/cloture-jour-5` (commit de fusion)"
+      - hash: 980cc9a
+        message: "Merge branch `jour-5` : la note d'une page en neuf étapes (commit de fusion)"
+    a_cocher:
+      - Branche du jour, environnement et registre vérifiés
+      - Clé relue sans affichage, testée sans appeler le modèle
+      - Plan du cas n° 8 daté, paris écrits et commités avant le premier appel
+      - Répétition contre le faux serveur conforme
+      - "Premier lancement refusé : écart déclaré et commité avant la relance"
+      - Mesures commitées avant lecture, campagne rejouée à l'identique
+      - Refus de la règle de phrase jugés avant la lecture des totaux
+      - "Trois règles appliquées : `MAX_TOURS = 3` gardé, règle de phrase gardée, consigne n° 3 à revoir"
+      - "Réexamen de l'`ADR-005` : l'explication démentie n'est pas écrite"
+      - Graphe complet dessiné, sans caractère invisible
+      - Les huit comportements de la note vérifiés
+      - Spécification commitée, figure dessinée et tracée
+      - CI verte sur GitHub
+      - "Note n° 1 produite en une commande et trois décisions, rejouée à l'identique"
+      - "Défauts de rédaction relevés et écrits dans l'`ADR-006`"
+      - Clôture relue dans une pull request, fusionnée par un commit de fusion
+      - Contrôle de la clé sur tout l'historique avant chaque envoi
+      - Branche `jour-5` fusionnée dans `main` par un commit de fusion
+      - Étiquette `jour-5` posée sur le commit de fusion et poussée
+    points_en_attente:
+      - intitule: Le vrai modèle
+        detail: "mesuré au cas n° 8 : il se corrige sur les motifs du contrôleur, mais déclare mal les relations des évolutions"
+        statut: fait
+      - intitule: Consigne n° 3
+        detail: mettre l'exemple de la consigne n° 2 en accord avec elle, puis remesurer par une campagne préenregistrée
+        statut: en attente
+      - intitule: Précisions de champ écrites deux fois
+        detail: une classe d'anomalie pour une précision écrite à la main, comme pour les unités
+        statut: en attente
+      - intitule: Base d'un taux
+        detail: faire nommer la base d'un taux en toutes lettres, par une consigne ou par le code
+        statut: en attente
+      - intitule: Note reprise par un humain
+        detail: "revérifier les chiffres de la version reprise avec le contrôleur (classe `retouche`)"
+        statut: en attente
+      - intitule: Banc de couverture
+        detail: "à la séance n° 6, sur d'autres EcoDef publiques : la part des nombres que le code sait vérifier, et ceux qui passeraient sans contrôle"
+        statut: en attente
+      - intitule: Double saisie des relectures
+        detail: ressaisir les faits depuis le PDF sans voir leurs valeurs, puis réécrire les deux lignes de relecture
+        statut: en attente
+      - intitule: Hypothèse de la recopie
+        detail: refaire le cas n° 7 avec une fiche aux valeurs non formatées, pour départager recopie et obéissance
+        statut: en attente
+      - intitule: Plafond de tokens réglable
+        detail: un paramètre du banc, pour rejouer le cas des consignes génériques avec un plafond suffisant
+        statut: en attente
+      - intitule: Schéma imposé
+        detail: "une campagne plus longue avant toute production, comme le prévoit l'`ADR-001`"
+        statut: en attente
+      - intitule: Budget de contexte
+        detail: une campagne plus longue à la taille donnée par la règle, avant de relever le budget
+        statut: en attente
+      - intitule: Données de l'EcoDef n° 273
+        detail: chercher un fichier plus précis que les chiffres arrondis de la publication
+        statut: en attente
+      - intitule: Clé de l'API
+        detail: une clé durable plutôt qu'un jeton de session, rangée dans les secrets d'Onyxia
+        statut: en attente
+      - intitule: Carnet de bord
+        detail: séance et cours mis à jour, c'est cette page
+        statut: fait
   - {id: labo-06, projet: labo, numero: 6, semaine: 2, statut: prévu,
      titre: Éprouver le contrôleur,
      livrables: [Tests par mutation, Lexique des quantités]}
