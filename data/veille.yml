@@ -2147,3 +2147,75 @@ liens:
       passeraient alors par un intermédiaire, ce qu'une étude sur des données
       sensibles exclut.
     mots_cles: [skills, harness, agent de codage, diagrammes, représentation intermédiaire, JSON Schema, garde-fous, provenance, revue de code, intégration continue, dette technique, quantiles]
+
+  - url: https://github.com/HarnessRouter/harnessrouter
+    titre: "HarnessRouter : une seule API pour piloter 36 harness d'agents et en changer sans réécrire l'application"
+    theme: architecture-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-22
+    resume: >-
+      Un harness est le programme qui entoure un modèle et mène la tâche :
+      boucle, outils, fichiers, session. HarnessRouter en fait des moteurs
+      interchangeables. L'application envoie une tâche à une API compatible
+      avec OpenAI Responses, en nommant le harness et le modèle ; elle suit
+      l'avancement, récupère les fichiers produits, poursuit la session ou
+      annule. Changer de harness revient à changer un identifiant. Il en prend
+      36 en charge, dont Codex, Claude Code, OpenCode, Cline et fx. L'édition
+      communautaire tient dans un conteneur Docker, avec les clés de
+      l'utilisateur ; l'éditeur vend aussi une version hébergée. Le contrat
+      est écrit à part : c'est l'Unified Harness Protocol (UHP), un projet de
+      norme aux versions datées (cinq depuis août), livré avec ses schémas et
+      une suite de contrôles exécutable. MCP relie un agent à ses outils, A2A
+      relie des agents entre eux ; UHP relie un produit à un agent entier, et
+      l'on y échange une tâche, pas une réponse. Deux détails comptent en
+      production : une clé d'idempotence, pour qu'une demande relancée ne
+      s'exécute pas deux fois, et des secrets passés par l'environnement, puis
+      masqués dans les traces. « Un harness qui répond n'est pas un harness
+      qui marche », prévient la documentation. Cinq scénarios (premier tour,
+      suite, changement de modèle, fichier à produire, reprise après arrêt du
+      bac à sable) sont donc joués sur 4 146 combinaisons de harness, de
+      modèle et de connexion ; 4 040 les réussissent tous, dont 140 après un
+      second essai. Le modèle réellement servi y est comparé au modèle
+      demandé, et tout écart signalé. Un banc d'essai compare ensuite quatre
+      harness sur 50 tâches de tableur (SpreadsheetBench Verified), avec un
+      seul modèle, DeepSeek V4.1 Flash, un correcteur déterministe et 200
+      enregistrements publiés. Une exécution qui cherche la réponse hors de
+      son dossier ou sur le réseau est signalée, pas notée : pendant le
+      pilote, un agent avait téléchargé le corrigé public, retrouvé grâce à un
+      numéro de tâche laissé dans un nom de fichier. Licence Apache 2.0,
+      version 0.46.0 du 21 décembre 2026. Ouvert le 9 août 2026, le dépôt
+      compte 1 240 commits, dont au moins 993 co-signés par un agent de
+      codage.
+    pourquoi: >-
+      Parce qu'il permet la bonne expérience : tenir le modèle fixe, ne
+      changer que le harness, et mesurer ce que le harness apporte. Le
+      laboratoire peut en reprendre trois règles sans installer l'outil : un
+      contrat stable entre l'application et l'agent, pour changer de moteur
+      sans toucher au reste ; noter à chaque appel le modèle réellement servi,
+      pas seulement celui demandé ; tenir le corrigé hors de portée de
+      l'agent, jusque dans les noms de fichiers. Lecture de statisticienne. Le
+      README affiche un coût réduit de 99,8 % et une durée divisée par 3,2.
+      C'est l'écart entre la meilleure et la pire de huit configurations, sur
+      une seule tâche, et il vient surtout du modèle : à modèle égal, le site
+      du projet donne pour le coût un facteur de 1,5 à 2,1. Et sur la figure
+      de ce site, les deux configurations qui établissent ces records, la
+      moins chère et la plus rapide, obtiennent 0 % au contrôle strict des
+      faits et des références. Or un coût par tâche réussie se divise par le
+      taux de réussite : à 0 %, il est infini. Avec cinq exécutions au plus,
+      ce 0 % reste fragile : la borne haute de l'intervalle de Wilson est d'au
+      moins 43 %. Le banc sur tableur est plus solide, et ses données publiées
+      permettent de le recalculer. De 77 à 85 % de réussite, les quatre
+      harness ne se distinguent pas (test Q de Cochran, p ≈ 0,4) : sur les 45
+      tâches notées pour tous, 29 sont réussies par les quatre et 6 par
+      aucun ; dix seulement les départagent. Le coût, lui, se mesure sur
+      chaque tâche : Cline produit 2,1 fois autant de tokens en sortie
+      qu'OpenCode (intervalle à 95 % : 1,7 à 2,6), dans le même sens que le
+      banc de 22 configurations déjà dans la veille. Deux limites : une seule
+      exécution par tâche, et neuf exécutions sans relevé de tokens, toutes
+      longues et ratées, dont six pour DeepSeek Harness : ces données ne
+      manquent pas au hasard, et son total est sous-estimé. Une réserve
+      enfin : dans la version à installer soi-même, les sessions partagent un
+      conteneur et l'accès au réseau n'est pas restreint. Pour des données
+      sensibles, mieux vaut un conteneur par étude et un réseau filtré.
+    mots_cles: [harness, UHP, MCP, agents, banc d'essai, coût par tâche réussie, isolement de l'évaluateur, triche à la récompense, intervalle de Wilson, test Q de Cochran, données manquantes, provenance]
