@@ -2219,3 +2219,65 @@ liens:
       conteneur et l'accès au réseau n'est pas restreint. Pour des données
       sensibles, mieux vaut un conteneur par étude et un réseau filtré.
     mots_cles: [harness, UHP, MCP, agents, banc d'essai, coût par tâche réussie, isolement de l'évaluateur, triche à la récompense, intervalle de Wilson, test Q de Cochran, données manquantes, provenance]
+
+  - url: https://milescole.dev/playground/parquet-file-anatomy/
+    titre: "Anatomie d'un fichier Parquet : un simulateur pour voir ce qu'une requête lit, et ce qu'elle saute"
+    theme: donnees-publiques
+    type: outil
+    langue: en
+    ajoute_le: 2026-12-23
+    resume: >-
+      Simulateur de Miles Cole, à manipuler dans le navigateur. Il dessine à
+      l'échelle un fichier Parquet minuscule, 32 commandes en 4 588 octets, et
+      laisse changer les réglages d'écriture : le dessin et les tailles
+      suivent aussitôt. Le premier onglet propose une visite en 12 étapes, des
+      quatre lettres PAR1 qui ouvrent le fichier jusqu'au pied de page
+      (footer), qui contient le schéma et la carte des données. On y voit les
+      trois niveaux du format : des groupes de lignes, un bloc par colonne
+      dans chaque groupe, et des pages dans chaque bloc, l'unité que l'on
+      encode et que l'on compresse. Chaque réglage a son effet visible :
+      lignes par groupe et par page, dictionnaire, compression snappy ou zstd,
+      tri, index de pages, filtre de Bloom. Une colonne imbriquée (structure,
+      liste, variant) montre comment Parquet range aussi ce qui n'est pas un
+      tableau plat. Le deuxième onglet lance une requête et compte ce qu'elle
+      lit. Pour la somme des montants de la région West, le fichier non trié
+      fait lire 622 octets de données, soit 36 % ; trié par région, 154
+      octets, soit 9 %, parce qu'un groupe de lignes sur deux, puis deux
+      pages, sont écartés sans être ouverts. Compter les lignes ne lit aucune
+      donnée : la réponse est dans les métadonnées. Mais le tri n'aide que la
+      colonne triée. Chercher la commande 27 dans ce même fichier n'écarte
+      aucun groupe ; c'est le filtre de Bloom qui ramène alors la lecture de
+      557 à 363 octets. Le troisième onglet fait le chemin inverse : on
+      choisit des cases du tableau, il montre les pages qui les contiennent.
+      Deux extraits de code complètent l'ensemble, l'un en PySpark pour écrire
+      avec les mêmes réglages, l'autre avec pyarrow pour lire le pied de page.
+      L'auteur énonce ses limites : un modèle simplifié, des pages coupées par
+      nombre de lignes et non d'octets, des taux de compression donnés pour
+      l'exemple, et des métadonnées qui pèsent 62 % du fichier parce qu'il est
+      tout petit.
+    pourquoi: >-
+      Parce que le laboratoire s'appuie sur des données publiques, dont
+      certaines, comme le recensement, sont diffusées en Parquet, et que ce
+      format convient bien à un agent. Le pied de page lui donne, pour
+      quelques kilo-octets, le nom et le type exacts des colonnes, le nombre
+      de lignes et les bornes des valeurs : de quoi écrire son SQL sur le vrai
+      schéma, sans deviner. Le carnet en a tiré une notion,
+      [Parquet](/notions/parquet.md), qui refait l'expérience sur de vrais
+      fichiers, avec un million de logements inventés. Lecture de
+      statisticienne : le simulateur montre le mécanisme, la mesure donne
+      l'ordre de grandeur. Rangé par département plutôt que par numéro, le
+      fichier fait lire 5,5 fois moins d'octets pour le loyer moyen d'un seul
+      département, mais 4,5 fois plus pour retrouver un logement précis.
+      Trier, c'est donc choisir la question que l'on favorise, et il faut
+      l'avoir choisie avant d'écrire le fichier. Trois réserves. Sur 32
+      lignes, les métadonnées dominent : les octets du simulateur se comparent
+      entre eux, ils ne se transposent pas à un vrai fichier. Ensuite, un
+      réglage n'a d'effet que si le moteur s'en sert : l'index de pages divise
+      par plus de quatre la lecture de DuckDB 2.0.1, mais ne change rien pour
+      pyarrow 27.0.0 ni pour Polars 2.2.0. Enfin, lire moins n'est pas
+      toujours répondre plus vite : trop de petits groupes alourdissent le
+      pied de page et ralentissent la requête. Un dernier point pour la
+      confidentialité : un minimum et un maximum sont de vraies valeurs,
+      parfois celles d'un seul individu, et le pied de page les montre sans
+      qu'on ouvre les données.
+    mots_cles: [Parquet, DuckDB, SQL, format en colonnes, pied de page, tri, index de pages, filtre de Bloom, dictionnaire, PySpark, pyarrow]
