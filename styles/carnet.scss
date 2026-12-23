@@ -566,8 +566,12 @@ main.content h1.hero-titre {
 }
 
 // Onglets : des boutons en pilule ; le volet affiché suit le bouton choisi.
-.onglets { gap: 0.4rem; margin: 0; padding: 0; border: 0; }
-.onglets .nav-link {
+// Les jeux d'onglets d'un cours (.panel-tabset) prennent la même forme.
+.onglets, .panel-tabset > .nav-tabs { gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.panel-tabset > .nav-tabs { margin: 1.1rem 0 0.9rem; }
+.onglets .nav-link, .panel-tabset > .nav-tabs .nav-link {
+  display: flex;
+  align-items: center;
   min-height: 44px;
   padding: 0 0.85rem;
   border: 1.5px solid var(--c-bordure);
@@ -577,8 +581,8 @@ main.content h1.hero-titre {
   font-size: 0.94rem;
   font-weight: 500;
 }
-.onglets .nav-link:hover { border-color: var(--c-plein); color: var(--c-texte); }
-.onglets .nav-link.active {
+.onglets .nav-link:hover, .panel-tabset > .nav-tabs .nav-link:hover { border-color: var(--c-plein); color: var(--c-texte); }
+.onglets .nav-link.active, .panel-tabset > .nav-tabs .nav-link.active {
   border: 2px solid var(--c-plein);
   background-color: var(--c-surface);
   color: var(--c-titre);
@@ -2086,6 +2090,174 @@ mark.veille-marque {
   border-radius: $rayon-moyen;
 }
 .notions-vide > :last-child { margin-bottom: 0; }
+
+// Figures du cours sur Parquet. Une seule couleur parle : le corail marque ce
+// qu'une question lit, le lilas ce qu'elle laisse de côté.
+.parquet-figure { margin: 1.75rem 0 2rem; }
+.parquet-figure p { margin: 0; }
+.parquet-figure ol, .parquet-figure ul { margin: 0; padding: 0; list-style: none; }
+.parquet-figure figcaption {
+  margin-bottom: 1rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--c-texte-doux);
+}
+.parquet-figure figcaption strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: $police-titre;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--c-titre);
+}
+.parquet-figure .parquet-note { margin-top: 0.75rem; font-size: 0.86rem; line-height: 1.5; color: var(--c-texte-doux); }
+
+// Le nom d'une partie, son nom anglais, puis sa taille au bout de la ligne.
+.parquet-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
+.parquet-tete strong { font-family: $police-titre; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--c-titre); }
+.parquet-tete i { font-size: 0.9rem; color: var(--c-texte-doux); }
+.parquet-tete span { margin-left: auto; font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: var(--c-texte-doux); }
+
+// Figure 1 : le fichier, quatre bandes d'un seul tenant. La gouttière de gauche
+// porte le trajet de la lecture, du bas vers le haut.
+.parquet-fichier {
+  --gouttiere: 3.5rem;
+  overflow: hidden;
+  border: 1.5px solid var(--c-bordure);
+  border-radius: $rayon;
+  background-color: var(--c-surface);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.parquet-bande { position: relative; overflow: hidden; padding: 1.05rem 1.35rem 1.1rem var(--gouttiere); }
+// un filet peint sous le trait de lecture, qui reste d'un seul tenant
+.parquet-bande + .parquet-bande { box-shadow: inset 0 1.5px 0 var(--c-bordure); }
+.parquet-plan {
+  display: grid;
+  grid-template-columns: max-content repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+  margin: 0.7rem 0 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--c-texte-doux);
+}
+.parquet-plan > span { padding-right: 0.5rem; white-space: nowrap; }
+.parquet-plan > b { justify-self: center; font-weight: 500; white-space: nowrap; }
+.parquet-plan > i {
+  display: grid;
+  place-items: center;
+  height: 1.85rem;
+  border-radius: 5px;
+  background-color: var(--c-marche);
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.parquet-plan > .est-lu { background-color: var(--c-accent); color: var(--c-sur-accent); }
+
+.parquet-bande.parquet-pied { box-shadow: none; background-color: var(--c-phare); color: var(--c-sur-phare); }
+.parquet-pied .parquet-tete strong { color: var(--c-sur-phare); }
+.parquet-pied .parquet-tete :is(i, span) { color: var(--c-phare-doux); }
+body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255, 0.16); color: var(--c-sur-phare); }
+.parquet-plages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+.parquet-figure .parquet-plages { margin: 0.6rem 0 0.85rem; }
+.parquet-plages li {
+  padding: 0.4rem 0.7rem 0.45rem;
+  border-radius: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.parquet-plages span { display: block; font-size: 0.8rem; font-weight: 500; color: var(--c-phare-doux); }
+.parquet-plages .est-lu { background-color: var(--c-accent); color: var(--c-sur-accent); }
+.parquet-plages .est-lu span { color: var(--c-sur-accent); }
+
+// Une étape : sa pastille est dans la gouttière, reliée à la suivante. Les deux
+// traits partent de la pastille ; la bande coupe ce qui dépasse.
+.parquet-figure .parquet-etape { position: relative; margin-top: 0.7rem; font-weight: 600; }
+.parquet-etape > b {
+  position: absolute;
+  top: -0.05rem;
+  left: calc(-0.5 * var(--gouttiere) - 0.8rem);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--c-accent);
+  color: var(--c-sur-accent);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+.parquet-etape::before, .parquet-etape::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.5 * var(--gouttiere) - 1px);
+  width: 2px;
+  height: 40rem;
+  background-color: var(--c-accent);
+}
+.parquet-etape::before { bottom: calc(100% - 0.7rem); }
+.parquet-etape::after { top: 0.7rem; }
+.parquet-etape.est-premiere::after, .parquet-etape.est-derniere::before { display: none; }
+
+// Figure 2 : trois fichiers, une barre par fichier sur la même échelle.
+.parquet-trois { display: grid; gap: 0.7rem; font-size: 0.95rem; line-height: 1.5; }
+.parquet-trois > li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: center;
+  padding: 1.1rem 1.35rem;
+  border: 1.5px solid var(--c-bordure);
+  border-radius: $rayon;
+  background-color: var(--c-surface);
+}
+.parquet-trois > li:last-child { border: 2px solid var(--c-plein); }
+.parquet-vignette { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 3px; height: 5.4rem; }
+.parquet-vignette > i { border-radius: 4px; background-color: var(--c-marche); }
+.parquet-vignette > .est-lu { background-color: var(--c-accent); }
+.parquet-vignette-texte {
+  border-radius: 4px;
+  background-image: repeating-linear-gradient(to bottom, var(--c-accent) 0 5px, transparent 5px 9px);
+}
+.parquet-figure .parquet-mesure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.4rem;
+  gap: 0.9rem;
+  align-items: center;
+  margin-top: 0.45rem;
+}
+.parquet-barre { display: block; height: 0.85rem; overflow: hidden; border-radius: 4px; background-color: var(--c-marche); }
+.parquet-barre > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background-color: var(--c-accent); }
+.parquet-mesure strong {
+  font-family: $police-titre;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--c-titre);
+}
+
+.parquet-script > summary { width: fit-content; font-weight: 600; color: var(--c-titre); cursor: pointer; }
+
+@media (max-width: 575.98px) {
+  .parquet-fichier { --gouttiere: 2.5rem; }
+  .parquet-bande { padding-right: 0.9rem; }
+  .parquet-bande .parquet-tete i { order: 1; flex-basis: 100%; }
+  // le dessin prend aussi la gouttière, vide à cette hauteur
+  .parquet-plan { margin-left: calc(0.9rem - var(--gouttiere)); font-size: 0.68rem; }
+  .parquet-plan > span > span { display: none; }
+  .parquet-plages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parquet-trois > li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1rem; padding: 1rem; }
+  .parquet-vignette { height: 4.6rem; align-self: start; margin-top: 0.3rem; }
+  .parquet-figure .parquet-mesure { grid-template-columns: minmax(0, 1fr) 4.6rem; gap: 0.6rem; }
+  .parquet-mesure strong { font-size: 1.2rem; }
+}
 
 // ── Dépôts ─────────────────────────────────────────────────────────────────
 // Le sommaire : une carte par collection, cliquable tout entière. La couleur de
