@@ -2091,18 +2091,18 @@ mark.veille-marque {
 }
 .notions-vide > :last-child { margin-bottom: 0; }
 
-// Figures du cours sur Parquet. Une seule couleur parle : le corail marque ce
-// qu'une question lit, le lilas ce qu'elle laisse de côté.
-.parquet-figure { margin: 1.75rem 0 2rem; }
-.parquet-figure p { margin: 0; }
-.parquet-figure ol, .parquet-figure ul { margin: 0; padding: 0; list-style: none; }
-.parquet-figure figcaption {
+// Figures des cours sur Parquet et sur les skills. Une seule couleur parle : le
+// corail marque ce qui est lu, le lilas ce qui est laissé de côté.
+.parquet-figure, .skill-figure { margin: 1.75rem 0 2rem; }
+:is(.parquet-figure, .skill-figure) p { margin: 0; }
+:is(.parquet-figure, .skill-figure) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+:is(.parquet-figure, .skill-figure) figcaption {
   margin-bottom: 1rem;
   font-size: 0.94rem;
   line-height: 1.5;
   color: var(--c-texte-doux);
 }
-.parquet-figure figcaption strong {
+:is(.parquet-figure, .skill-figure) figcaption strong {
   display: block;
   margin-bottom: 0.3rem;
   font-family: $police-titre;
@@ -2111,13 +2111,13 @@ mark.veille-marque {
   letter-spacing: -0.02em;
   color: var(--c-titre);
 }
-.parquet-figure .parquet-note { margin-top: 0.75rem; font-size: 0.86rem; line-height: 1.5; color: var(--c-texte-doux); }
+.parquet-figure .parquet-note, .skill-figure .skill-note { margin-top: 0.75rem; font-size: 0.86rem; line-height: 1.5; color: var(--c-texte-doux); }
 
 // Le nom d'une partie, son nom anglais, puis sa taille au bout de la ligne.
-.parquet-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
-.parquet-tete strong { font-family: $police-titre; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--c-titre); }
+.parquet-tete, .skill-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
+:is(.parquet-tete, .skill-tete) strong { font-family: $police-titre; font-size: 1.1rem; letter-spacing: -0.01em; color: var(--c-titre); }
 .parquet-tete i { font-size: 0.9rem; color: var(--c-texte-doux); }
-.parquet-tete span { margin-left: auto; font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: var(--c-texte-doux); }
+.parquet-tete span, .skill-tete > span { margin-left: auto; font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: var(--c-texte-doux); }
 
 // Figure 1 : le fichier, quatre bandes d'un seul tenant. La gouttière de gauche
 // porte le trajet de la lecture, du bas vers le haut.
@@ -2243,7 +2243,161 @@ body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255,
   color: var(--c-titre);
 }
 
-.parquet-script > summary { width: fit-content; font-weight: 600; color: var(--c-titre); cursor: pointer; }
+:is(.parquet-script, .skill-details) > summary { width: fit-content; font-weight: 600; color: var(--c-titre); cursor: pointer; }
+
+// Cours sur les skills, figure 1 : le dépôt vu d'en haut, un rectangle par
+// fichier. Chaque colonne est un skill, --n le nombre de ses pages de référence.
+.skill-carte {
+  --gouttiere: 3.5rem;
+  container-type: inline-size;
+  border: 1.5px solid var(--c-bordure);
+  border-radius: $rayon;
+  background-color: var(--c-surface);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.skill-depot { display: grid; padding: 1.2rem 1.5rem 1.4rem var(--gouttiere); }
+.skill-depot > * { grid-area: 1 / 1; min-width: 0; }
+.skill-plan {
+  --description: 1.1rem;
+  --instructions: 2.6rem;
+  --page: 0.5rem; // une page de référence, et les 2 px qui la séparent de la suivante
+  --pages: calc(var(--description) + var(--instructions) + 3px);
+  display: grid;
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr)) 0.4rem repeat(4, minmax(0, 1fr)) 0.4rem repeat(9, minmax(0, 1fr)) 0.4rem
+    repeat(5, minmax(0, 1fr)) 0.4rem repeat(4, minmax(0, 1fr)) 0.4rem repeat(3, minmax(0, 1fr));
+  gap: 0 2px;
+  align-items: start;
+}
+.skill-plan > span { padding-bottom: 0.35rem; font-size: 0.8rem; font-weight: 600; white-space: nowrap; color: var(--c-texte-doux); }
+.skill-plan > span:nth-of-type(1) { grid-column: span 6; }
+.skill-plan > span:nth-of-type(2), .skill-plan > span:nth-of-type(5) { grid-column: span 4; }
+.skill-plan > span:nth-of-type(3) { grid-column: span 9; }
+.skill-plan > span:nth-of-type(4) { grid-column: span 5; }
+.skill-plan > span:nth-of-type(6) { grid-column: span 3; justify-self: end; }
+.skill-plan > i {
+  position: relative;
+  height: calc(var(--pages) + var(--n) * var(--page) - 2px);
+  border-radius: 4px 4px 0 0;
+  background-image:
+    linear-gradient(var(--c-accent), var(--c-accent)),
+    linear-gradient(var(--c-marche), var(--c-marche)),
+    repeating-linear-gradient(var(--c-marche) 0 calc(var(--page) - 2px), transparent calc(var(--page) - 2px) var(--page));
+  background-position: 0 0, 0 var(--description), 0 var(--pages);
+  background-size: 100% var(--description), 100% var(--instructions), 100% calc(var(--n) * var(--page));
+  background-repeat: no-repeat;
+  font-style: normal;
+}
+// le skill ouvert, et la quatrième de ses pages
+.skill-plan > .est-lu { background-size: 100% calc(var(--description) + var(--instructions)), 0 0, 100% calc(var(--n) * var(--page)); }
+.skill-plan > .est-lu::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--pages) + 3 * var(--page));
+  left: 0;
+  width: 100%;
+  height: calc(var(--page) - 2px);
+  background-color: var(--c-accent);
+}
+
+// Les trois lectures : mêmes pastilles sur le dessin et dans la liste.
+.skill-plan b, .skill-tete b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--c-accent);
+  color: var(--c-sur-accent);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+.skill-plan b { top: calc(var(--y) - 0.8rem); right: calc(100% + 0.5 * var(--gouttiere) - 0.8rem); }
+.skill-plan b:nth-child(1) { --y: calc(0.5 * var(--description)); }
+.skill-plan b:nth-child(2) { --y: calc(var(--description) + 0.5 * var(--instructions)); }
+.skill-plan b:nth-child(3) { --y: calc(var(--pages) + 3.5 * var(--page) - 1px); }
+.skill-plan b::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 100%;
+  width: calc(0.5 * var(--gouttiere) - 0.8rem);
+  height: 2px;
+  background-color: var(--c-accent);
+}
+.skill-figure .skill-etapes { padding-bottom: 1.3rem; border-top: 1.5px solid var(--c-bordure); }
+.skill-etapes > li { position: relative; padding: 1rem 1.5rem 0 var(--gouttiere); }
+.skill-tete b { top: 0.95rem; left: calc(0.5 * var(--gouttiere) - 0.8rem); }
+
+// La part lue occupe le blanc laissé sous les colonnes courtes.
+.skill-part { display: flex; align-items: center; align-self: end; justify-self: end; gap: 0.9rem; width: 66%; }
+.skill-part strong { font-family: $police-titre; font-size: 3.2rem; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; color: var(--c-titre); }
+.skill-part > span { line-height: 1.4; color: var(--c-texte-doux); }
+.skill-part span span, body .skill-etapes code:not(.sourceCode) { white-space: nowrap; }
+// Carte étroite, sur tablette ou téléphone : les noms de domaine se
+// toucheraient, et la phrase passe sous le chiffre.
+@container (max-width: 36rem) {
+  .skill-plan > span, .skill-plan > span + s { display: none; }
+  .skill-part { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+}
+@container (max-width: 18rem) {
+  .skill-part span span { white-space: normal; }
+  .skill-tete > span { margin-left: 0; }
+}
+
+// Figure 2 : le vote. Les courbes sont dans un SVG étiré ; les points et les
+// textes sont posés dessus en HTML, pour garder leur taille sur un téléphone.
+.skill-vote { --libre: var(--c-bleu); --liee: var(--c-accent); padding: 1.25rem 1.5rem 1rem; }
+@media (prefers-color-scheme: dark) {
+  .skill-vote { --libre: #6670F0; --liee: #F2694B; }
+}
+.skill-vote .est-formule { --trait: var(--c-gris); }
+.skill-vote .est-libre { --trait: var(--libre); }
+.skill-vote .est-liee { --trait: var(--liee); }
+.skill-legende { display: grid; gap: 0.25rem; font-size: 0.92rem; line-height: 1.4; }
+.skill-legende li { display: flex; align-items: center; gap: 0.7rem; }
+.skill-legende li::before { content: ""; flex: none; width: 1.9rem; border-top: 3px solid var(--trait); }
+.skill-legende .est-formule::before { border-top: 2px dashed var(--trait); }
+.skill-courbes { position: relative; height: 17rem; margin: 1.6rem 3.6rem 2.3rem 2.9rem; font-variant-numeric: tabular-nums lining-nums; }
+.skill-courbes svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.skill-courbes :is(path, polyline) { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.skill-courbes path { stroke: var(--c-bordure); stroke-width: 1px; }
+.skill-courbes polyline { stroke: var(--trait); stroke-width: 2.5px; }
+.skill-courbes polyline.est-formule { stroke-width: 2px; stroke-dasharray: 6 5; }
+.skill-echelle li {
+  position: absolute;
+  right: calc(100% + 0.7rem);
+  bottom: calc(var(--y) - 0.65em);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--c-texte-doux);
+}
+.skill-colonnes li { position: absolute; top: 0; bottom: 0; left: calc(var(--x) - 10%); width: 20%; }
+.skill-colonnes li > span { position: absolute; top: calc(100% + 0.55rem); left: 0; width: 100%; font-size: 0.9rem; line-height: 1.3; text-align: center; color: var(--c-texte-doux); }
+.skill-colonnes .est-cas > span { font-weight: 700; color: var(--c-titre); }
+// le repère vertical : fixe à trois modèles, au survol ailleurs
+.skill-colonnes li::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 0.5px); width: 1px; background-color: var(--c-bordure-champ); opacity: 0; }
+.skill-colonnes .est-cas::before { top: 18%; }
+.skill-colonnes b { position: absolute; bottom: var(--y); left: 50%; }
+.skill-colonnes b::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--trait, var(--c-titre));
+  box-shadow: 0 0 0 2px var(--c-surface);
+}
+.skill-colonnes b > span { position: absolute; bottom: 0.35rem; left: 0.6rem; line-height: 1.2; white-space: nowrap; color: var(--c-titre); opacity: 0; }
+.skill-colonnes .est-fin b > span { bottom: -0.6em; left: 0.85rem; }
+.skill-colonnes :is(.est-cas, :hover)::before, .skill-colonnes :is(.est-cas, .est-fin, :hover) b > span { opacity: 1; }
+.skill-abscisse { font-size: 0.88rem; text-align: center; color: var(--c-texte-doux); }
+.skill-figure + .skill-details { margin: -1rem 0 1.75rem; }
 
 @media (max-width: 575.98px) {
   .parquet-fichier { --gouttiere: 2.5rem; }
@@ -2257,6 +2411,17 @@ body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255,
   .parquet-vignette { height: 4.6rem; align-self: start; margin-top: 0.3rem; }
   .parquet-figure .parquet-mesure { grid-template-columns: minmax(0, 1fr) 4.6rem; gap: 0.6rem; }
   .parquet-mesure strong { font-size: 1.2rem; }
+
+  .skill-carte { --gouttiere: 2.5rem; }
+  .skill-depot { padding-right: 0.9rem; }
+  .skill-plan { --page: 0.42rem; grid-template-columns: repeat(6, minmax(0, 1fr)) 0.2rem repeat(4, minmax(0, 1fr)) 0.2rem repeat(9, minmax(0, 1fr)) 0.2rem repeat(5, minmax(0, 1fr)) 0.2rem repeat(4, minmax(0, 1fr)) 0.2rem repeat(3, minmax(0, 1fr)); gap: 0 1.5px; }
+  .skill-part strong { font-size: 2.2rem; }
+  .skill-part > span { font-size: 0.85rem; }
+  .skill-etapes > li { padding-right: 0.9rem; }
+  .skill-vote { padding: 1rem 0.9rem 0.9rem; }
+  .skill-courbes { height: 15rem; margin: 1.4rem 3.1rem 2.2rem 2.5rem; }
+  .skill-colonnes b > span { font-size: 0.88rem; }
+  main.content .skill-details :is(td, th) { padding-inline: 0.45rem; }
 }
 
 // ── Dépôts ─────────────────────────────────────────────────────────────────
