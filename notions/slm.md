@@ -353,7 +353,7 @@ Le modèle « moyen » est plus petit que l'un des « petits », et les trois pr
 
 ### Cinq modèles à essayer
 
-Ce tableau vieillira aussi : il a été relevé sur les fiches officielles le 23 décembre 2026. Les cinq sont sous licence Apache 2.0.
+Ce tableau vieillira aussi : il a été relevé sur les fiches officielles le 23 décembre 2026. Les cinq sont sous licence Apache 2.0. La liste tenue à jour, plus longue et rangée par usage, se trouve dans le dépôt [veille-slm](https://github.com/MaryleneH/veille-slm).
 
 | Modèle | Paramètres | Pourquoi l'essayer |
 | :------------- | :--------------- | :------------------------ |
