@@ -96,3 +96,50 @@ test_that("aucun nombre n'est écrit à la main dans le texte de la rubrique", {
   sans_carte <- sub("(?s)::: \\{\\.carte \\.carte-notion\\}.*?\n:::\n", "", avec, perl = TRUE)
   expect_false(grepl("[0-9]", sub("\\[[0-9]+ notions?\\]", "", sans_carte)))
 })
+
+# Le texte de chaque cours publié, sous le nom de son fichier.
+cours_publies <- function() {
+  fichiers <- list.files(file.path(racine, "notions"), "\\.(md|qmd)$", full.names = TRUE)
+  setNames(lapply(fichiers, function(f) paste(readLines(f, encoding = "UTF-8"), collapse = "\n")), basename(fichiers))
+}
+tout_extraire <- function(texte, motif) regmatches(texte, gregexpr(motif, texte, perl = TRUE))[[1]]
+
+test_that("dans un cours animé, les pièces d'une figure suivent ses étapes", {
+  figures <- unlist(lapply(cours_publies(), tout_extraire, "(?s)<figure [^>]*data-film=\"etapes\">.*?</figure>"))
+  expect_gt(length(figures), 0)
+  for (figure in figures) {
+    titre <- sub("(?s).*?<strong>(.*?)</strong>.*", "\\1", figure, perl = TRUE)
+    phrases <- tout_extraire(figure, "(?s)<ol class=\"pas-textes\">.*?</ol>")
+    n <- length(tout_extraire(phrases, "<li>"))
+    # une figure qui compte donne un nombre par étape
+    suites <- tout_extraire(figure, "(?<=data-valeurs=\")[^\"]*")
+    expect_true(all(lengths(strsplit(suites, " ")) == n), info = titre)
+    # et aucune pièce n'attend une étape qui n'existe pas
+    plages <- tout_extraire(figure, "data-(?:pas|lu|su|actif)=\"[^\"]*")
+    etapes <- as.integer(unlist(lapply(plages, tout_extraire, "[0-9]+")))
+    expect_true(all(etapes >= 1 & etapes <= n), info = titre)
+  }
+})
+
+test_that("dans un cours à onglets, chaque lien vers une partie la trouve", {
+  a_onglets <- Filter(function(page) grepl(".panel-tabset", page, fixed = TRUE), cours_publies())
+  expect_gt(length(a_onglets), 0)
+  for (nom in names(a_onglets)) {
+    page <- a_onglets[[nom]]
+    parties <- tout_extraire(page, "(?m)(?<=\\{#)[a-z0-9-]+(?=\\}$)")
+    liens <- tout_extraire(page, "(?:(?<=\\]\\(#)|(?<=href=\"#))[a-z0-9-]+")
+    expect_gt(length(liens), 0)
+    expect_identical(setdiff(liens, parties), character(0), info = nom)
+  }
+})
+
+test_that("le harness publié a le nombre de lignes annoncé", {
+  page <- cours_publies()[["harness-d-agent.md"]]
+  script <- tout_extraire(page, "(?s)(?<=```python\n)\"\"\".*?(?=\n```)")
+  expect_length(script, 1)
+  n <- length(strsplit(script, "\n", fixed = TRUE)[[1]])
+  expect_match(page, sprintf("## Un harness de %d lignes", n), fixed = TRUE)
+  expect_match(page, sprintf("</code> (%d lignes)</summary>", n), fixed = TRUE)
+  veille <- paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " ")
+  expect_match(gsub("\\s+", " ", veille), sprintf("harness de %d lignes", n), fixed = TRUE)
+})
