@@ -2094,8 +2094,9 @@ mark.veille-marque {
 }
 .notions-vide > :last-child { margin-bottom: 0; }
 
-// Figures des cours sur Parquet et sur les skills. Une seule couleur parle : le
-// corail marque ce qui est lu, le lilas ce qui est laissé de côté.
+// Figures des cours sur Parquet, sur les skills et sur les SLM. Une seule couleur
+// parle : le corail marque ce qui est lu, le lilas ce qui est laissé de côté.
+// Le cours sur les SLM reprend la carte, la légende et les courbes des skills.
 .parquet-figure, .skill-figure { margin: 1.75rem 0 2rem; }
 :is(.parquet-figure, .skill-figure) p { margin: 0; }
 :is(.parquet-figure, .skill-figure) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
@@ -2402,6 +2403,134 @@ body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255,
 .skill-abscisse { font-size: 0.88rem; text-align: center; color: var(--c-texte-doux); }
 .skill-figure + .skill-details { margin: -1rem 0 1.75rem; }
 
+// Cours sur les SLM : trois figures. Dans les deux premières, les noms sont
+// dans la marge (--noms) et chaque ligne pose un ou deux points sur une
+// échelle. --x place un point, --bas et --haut bornent sa marge d'erreur,
+// --avant et --apres réservent la place des étiquettes de part et d'autre.
+.slm-carte {
+  --noms: 8.4rem;
+  --avant: 0rem;
+  --apres: 0.6rem;
+  --rang: 1.75rem;
+  --corail: var(--c-accent);
+  --bleu: var(--c-bleu);
+  --debut: linear-gradient(var(--c-bordure-champ), var(--c-bordure-champ));
+  --graduations: linear-gradient(to left, var(--c-bordure-champ) 1px, transparent 1px);
+  padding: 1.25rem 1.5rem 1rem;
+}
+@media (prefers-color-scheme: dark) { .slm-carte { --corail: #F2694B; --bleu: #6670F0; } }
+.slm-carte :is(.est-depot, .est-lu) { --trait: var(--corail); }
+.slm-carte :is(.est-actuel, .est-su) { --trait: var(--bleu); }
+.slm-carte .skill-legende li::before { width: 0.75rem; height: 0.75rem; border: 0; border-radius: 50%; background-color: var(--trait); }
+.slm-carte :is(.slm-plan, .slm-axe, .slm-bornes) { margin: 0 var(--apres) 0 calc(var(--noms) + var(--avant)); }
+.slm-carte .slm-plan {
+  position: relative;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--c-bordure-champ);
+  background: var(--debut) left bottom / 1px 0.4rem no-repeat, var(--graduations) left bottom / var(--pas) 0.4rem repeat-x;
+}
+.slm-legende-haute + .slm-plan { margin-top: 1.2rem; }
+.slm-plan > li { position: relative; height: var(--rang); line-height: var(--rang); white-space: nowrap; }
+.slm-plan b { position: absolute; left: calc(-1 * (var(--noms) + var(--avant))); font-weight: 600; color: var(--c-titre); }
+// une couche par valeur : le point, sa marge d'erreur, son étiquette
+.slm-plan > li > span { position: absolute; inset: 0; pointer-events: none; }
+.slm-plan > li > span::before, .slm-plan > li > span::after { content: ""; position: absolute; border-radius: 1rem; background-color: var(--trait); }
+.slm-plan > li > span::before {
+  z-index: 1;
+  top: calc(50% - 6px);
+  left: calc(var(--x) - 6px);
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 2px var(--c-surface);
+  pointer-events: auto;
+}
+.slm-plan > li > span::after { top: calc(50% - 3px); left: var(--bas, var(--x)); width: calc(var(--haut, var(--x)) - var(--bas, var(--x))); height: 6px; opacity: 0.35; }
+.slm-plan > li > span > span {
+  position: absolute;
+  left: calc(var(--haut, var(--x)) + 0.75rem);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--c-texte-doux);
+  pointer-events: auto;
+}
+.slm-plan > li > .est-avant > span { right: calc(100% - var(--bas, var(--x)) + 0.75rem); left: auto; }
+.slm-carte .slm-axe { display: flex; justify-content: space-between; padding-top: 0.4rem; font-size: 0.85rem; line-height: 1.3; color: var(--c-texte-doux); }
+.slm-axe li { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+
+// Figure 1 : une règle des tailles, de dix millions à mille milliards de
+// paramètres. Les deux définitions sont une zone teintée (de --de à --a) et un
+// plafond pointillé.
+.slm-regle { --apres: 1.5rem; }
+.slm-regle .slm-plan {
+  background: var(--debut) left bottom / 1px 0.4rem no-repeat, var(--graduations) left bottom / var(--pas) 0.4rem repeat-x,
+    linear-gradient(to right, transparent var(--de), var(--c-fond-doux) var(--de) var(--a), transparent var(--a));
+}
+.slm-regle .slm-plan::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--plafond) - 1px); border-left: 2px dashed var(--c-gris); }
+.slm-regle .slm-bornes { display: grid; padding: 1.3rem 0 0.4rem; font-size: 0.85rem; line-height: 1.3; color: var(--c-texte-doux); }
+.slm-bornes > span { grid-area: 1 / 1; align-self: end; margin-left: var(--de); }
+.slm-bornes > span:first-child { width: calc(var(--a) - var(--de)); text-align: center; }
+
+// Figure 2 : ce que le modèle sait de mémoire, et ce qu'il lit. Un trait relie
+// les deux points d'un même modèle.
+.slm-savoir { --noms: 3.4rem; --avant: 2.6rem; --apres: 3.4rem; --rang: 2.5rem; }
+.slm-savoir .slm-plan > li::before { content: ""; position: absolute; top: calc(50% - 1px); left: var(--su); width: calc(var(--lu) - var(--su)); border-top: 2px solid var(--c-bordure-champ); }
+
+// Figure 3 : le score selon la place du fichier. Une ligne par modèle, en deux
+// tons alternés pour séparer les voisines ; chaque pastille porte son nombre
+// de bits (--x et --y la placent), creuse à 2 bits.
+.slm-nuage { --noms: 3.6rem; --apres: 2.2rem; }
+.slm-courbe { --ton: var(--bleu); --chiffre: #FFFFFF; }
+.slm-courbe:nth-of-type(even) { --ton: var(--c-titre); --chiffre: var(--c-surface); }
+@media (prefers-color-scheme: dark) { .slm-courbe:nth-of-type(odd) { --ton: #5A63E8; } }
+.slm-cadre {
+  position: relative;
+  height: 17rem;
+  margin: 1.4rem var(--apres) 0 var(--noms);
+  background: linear-gradient(var(--c-bordure) 1px, transparent 1px) 0 0 / 100% 25%;
+  box-shadow: 0 1px 0 var(--c-bordure);
+}
+.slm-nuage .slm-axe { margin-top: 1.3rem; padding-top: 0.6rem; border-top: 1px solid var(--c-bordure-champ); background: var(--debut) left top / 1px 0.4rem no-repeat, var(--graduations) left top / 25% 0.4rem repeat-x; }
+.slm-cadre svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.slm-cadre polyline { fill: none; stroke: var(--ton); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.slm-echelle li, .slm-courbe b { position: absolute; bottom: var(--y); transform: translateY(50%); line-height: 1.2; white-space: nowrap; }
+.slm-echelle li { right: calc(100% + 1.1rem); font-size: 0.85rem; color: var(--c-texte-doux); }
+.slm-courbe b { left: calc(var(--x) + 0.95rem); padding: 0 0.15rem; font-weight: 600; color: var(--c-titre); background-color: var(--c-surface); }
+.slm-courbe li { position: absolute; inset: 0; pointer-events: none; }
+.slm-courbe li::before { content: ""; position: absolute; bottom: var(--bas); left: calc(var(--x) - 3px); width: 6px; height: calc(var(--haut) - var(--bas)); border-radius: 1rem; background-color: var(--ton); opacity: 0.3; }
+.slm-pastille {
+  --taille: 1.5rem;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--y) - var(--taille) / 2);
+  left: calc(var(--x) - var(--taille) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--taille);
+  height: var(--taille);
+  border: 2px solid var(--ton);
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--chiffre);
+  background-color: var(--ton);
+  box-shadow: 0 0 0 2px var(--c-surface);
+  pointer-events: auto;
+}
+.est-creux .slm-pastille { color: var(--c-titre); background-color: var(--c-surface); }
+
+@container (max-width: 25rem) {
+  .slm-plan, .slm-carte :is(.slm-axe, .slm-bornes) { font-size: 0.8rem; }
+  .slm-regle .slm-axe li:nth-child(even) { visibility: hidden; }
+  .slm-bornes > span > span { display: none; }
+  .slm-echelle li { font-size: 0.8rem; }
+}
+@container (max-width: 16rem) {
+  .slm-regle .slm-plan > li > span > span { display: none; }
+  .slm-axe li:nth-child(even) { visibility: hidden; }
+  .slm-pastille { --taille: 1.2rem; font-size: 0.7rem; }
+}
+
 @media (max-width: 575.98px) {
   .parquet-fichier { --gouttiere: 2.5rem; }
   .parquet-bande { padding-right: 0.9rem; }
@@ -2421,7 +2550,10 @@ body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255,
   .skill-part strong { font-size: 2.2rem; }
   .skill-part > span { font-size: 0.85rem; }
   .skill-etapes > li { padding-right: 0.9rem; }
-  .skill-vote { padding: 1rem 0.9rem 0.9rem; }
+  .skill-vote, .slm-carte { padding: 1rem 0.9rem 0.9rem; }
+  .slm-regle { --noms: 6.7rem; --apres: 0.6rem; }
+  .slm-savoir { --noms: 2.6rem; --avant: 2.2rem; --apres: 2.7rem; }
+  .slm-nuage { --noms: 3.2rem; --apres: 2.1rem; }
   .skill-courbes { height: 15rem; margin: 1.4rem 3.1rem 2.2rem 2.5rem; }
   .skill-colonnes b > span { font-size: 0.88rem; }
   main.content table :is(td, th) { padding-inline: 0.45rem; }
