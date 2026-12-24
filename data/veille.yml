@@ -2281,3 +2281,65 @@ liens:
       parfois celles d'un seul individu, et le pied de page les montre sans
       qu'on ouvre les données.
     mots_cles: [Parquet, DuckDB, SQL, format en colonnes, pied de page, tri, index de pages, filtre de Bloom, dictionnaire, PySpark, pyarrow]
+
+  - url: https://huggingface.co/papers/2612.36354
+    titre: "Des juges LLM d'accord entre eux, pas avec les humains : une mesure pour séparer le bruit du biais partagé"
+    theme: evaluation
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-24
+    resume: >-
+      Prépublication du 22 décembre 2026 d'Aman Singh Thakur et Rishi Vedula
+      (Amazon), à lire [en entier sur arXiv](https://arxiv.org/abs/2612.36354).
+      Pour évaluer des textes en nombre, on fait voter plusieurs modèles, et
+      l'on prend volontiers leur accord pour une preuve de qualité. Sur sept
+      jeux publics de notes humaines (préférences entre deux réponses,
+      résumés, traductions), six juges de quatre familles s'accordent
+      davantage entre eux qu'avec les humains : l'écart va de 0,17 à 0,43 en
+      kappa de Cohen. Mais le kappa confond deux causes : des notes humaines
+      bruitées, ou un penchant commun aux juges. Les auteurs les séparent
+      grâce à une correction publiée par Spearman en 1904, et en tirent un
+      indicateur, le SDP (« Shared Judge Divergence Percentage ») : la part
+      de ce que les juges ont en commun que la préférence humaine n'explique
+      pas. Il y faut au moins deux notes humaines par texte. Résultat : de 19
+      à 48 % sur cinq jeux, 8 % sur MT-Bench, et 3 % sur FRANK, à la limite du
+      détectable. Deux jeux au même écart apparent reçoivent ainsi des
+      diagnostics opposés : sur FRANK, surtout du bruit chez les humains ; sur
+      SummEval, un penchant des juges (42,5 % pour la pertinence). Cinq
+      remèdes courants sont essayés, et aucun ne réduit le SDP à coup sûr.
+      Faire comparer deux textes au lieu de les noter l'augmente de 9 à 28
+      points. Recaler le seuil de chaque juge sur des notes humaines améliore
+      l'accord avec elles, de 5 à 9 points, mais change à peine le SDP.
+      Changer la règle de vote n'y peut rien, par construction. Enfin, quand
+      tous les humains sont d'accord, un juge seul les contredit dans 6 à
+      25 % des cas, et six juges unanimes, encore dans 2 à 11 %.
+    pourquoi: >-
+      Parce que l'erreur est tentante : ajouter des juges jusqu'à ce qu'ils
+      soient d'accord, et prendre cet accord pour une validation. Des juges
+      qui partagent un penchant ne se corrigent pas entre eux. L'article en
+      donne la borne : dans son modèle, aucune combinaison de leurs notes,
+      aussi nombreux soient-ils, n'a avec le jugement humain une corrélation
+      supérieure à la racine de 1 − SDP. À 44 %, comme sur MultiPref
+      (préférences entre deux réponses), le plafond est de 0,75. J'en retiens
+      trois règles pour le laboratoire. Faire noter chaque texte témoin par
+      deux personnes au moins : avec une seule, on ne sait pas si un désaccord
+      vient du juge ou du bruit. Suivre deux mesures à chaque changement,
+      l'accord avec les humains et la part partagée. Ne confier à un modèle
+      juge que ce que le code ne sait pas contrôler, car l'audit coûte cher :
+      sur SummEval, il faut de 160 à 320 résumés notés par trois experts pour
+      détecter la divergence, et sur MT-Bench, près d'un millier de
+      comparaisons pour montrer qu'elle est faible. Lecture de
+      statisticienne : c'est la correction d'atténuation. La fiabilité de deux
+      mesures borne la corrélation qu'on peut observer entre elles ; on divise
+      donc celle-ci par la racine du produit des deux fiabilités. Sur pSQM
+      (traductions), les traducteurs s'accordent si peu, avec un kappa de
+      0,08, que tout semble du bruit. Les corrélations publiées permettent de
+      refaire le calcul à la main : 1 − 0,424² ÷ (0,809 × 0,426), soit 48 %.
+      Trois réserves. Le SDP met sur le compte des juges tout penchant que les
+      humains auraient en commun ; les auteurs ne le contrôlent que sur un
+      jeu, où un second groupe d'humains, comparé aux experts, donne 19 %
+      (intervalle de 0 à 39 %), contre 46 à 50 % pour les juges. Sur des
+      notes graduées, il dépend du seuil choisi : de 12 à 48 % pour pSQM.
+      Enfin, diverger n'est pas se tromper : les juges voient peut-être ce
+      que les annotateurs manquent.
+    mots_cles: [évaluation, LLM juge, panel de juges, accord entre annotateurs, kappa de Cohen, correction d'atténuation, Spearman, corrélation tétrachorique, biais partagé, SummEval, MT-Bench]
