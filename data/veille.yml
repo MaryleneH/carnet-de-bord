@@ -2426,5 +2426,8 @@ liens:
       opinion. Et il se trompe sur la nuit d'OpenClaw : dans le code de la
       version citée, les phases s'enchaînent dans l'ordre « light », « REM »,
       « deep », et c'est « deep » qui écrit dans MEMORY.md, pas « REM ». Une
-      dizaine d'autres réglages, comparés au code, sont exacts.
+      dizaine d'autres réglages, comparés au code, sont exacts. Le carnet
+      en a tiré une notion, [Harness d'agent](/notions/harness-d-agent.md) :
+      j'y rejoue une vraie session, tour par tour, avec un petit modèle et un
+      harness de 123 lignes.
     mots_cles: [harness, agent de codage, gestion du contexte, mémoire, skills, sous-agents, permissions, open source, boucle ReAct, petits modèles, TinyAgent, Pi, OpenCode, Hermes, OpenClaw]
