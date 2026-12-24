@@ -967,6 +967,9 @@ code {
 }
 // Ni une adresse longue ni du code en ligne ne doivent élargir la page.
 main.content { overflow-wrap: break-word; }
+// Quarto laisse un lien se couper n'importe où dans un tableau : sa colonne
+// rétrécissait jusqu'à hacher les noms.
+main.content .table a { word-break: normal; }
 :not(pre) > code {
   white-space: normal;
   overflow-wrap: anywhere;
@@ -2421,7 +2424,7 @@ body .parquet-pied code:not(.sourceCode) { background-color: rgba(255, 255, 255,
   .skill-vote { padding: 1rem 0.9rem 0.9rem; }
   .skill-courbes { height: 15rem; margin: 1.4rem 3.1rem 2.2rem 2.5rem; }
   .skill-colonnes b > span { font-size: 0.88rem; }
-  main.content .skill-details :is(td, th) { padding-inline: 0.45rem; }
+  main.content table :is(td, th) { padding-inline: 0.45rem; }
 }
 
 // ── Dépôts ─────────────────────────────────────────────────────────────────
