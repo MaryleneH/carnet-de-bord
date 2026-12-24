@@ -2343,3 +2343,88 @@ liens:
       Enfin, diverger n'est pas se tromper : les juges voient peut-être ce
       que les annotateurs manquent.
     mots_cles: [évaluation, LLM juge, panel de juges, accord entre annotateurs, kappa de Cohen, correction d'atténuation, Spearman, corrélation tétrachorique, biais partagé, SummEval, MT-Bench]
+
+  - url: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses
+    titre: "Guide visuel des harness : comment Pi, OpenCode, Hermes et OpenClaw font quatre agents différents du même modèle"
+    theme: architecture-agents
+    type: article
+    langue: en
+    ajoute_le: 2026-12-24
+    resume: >-
+      Article de Maarten Grootendorst, publié le 30 novembre 2026, à lire
+      aussi [en
+      français](https://lbourdois.github.io/blog/nlp/Harnais_agents/) dans la
+      traduction de Loïck Bourdois, qui a animé les figures. Seul, un modèle
+      de langue ne fait que lire et écrire des tokens. Le harness est le
+      programme qui l'entoure : il prépare ses consignes, exécute ses outils
+      et garde ses sessions. L'auteur a lu le code de quatre harness libres,
+      dans leur version de la mi-octobre 2026, et les explique du plus simple
+      au plus gros, avec plus de trente figures. Il part de TinyAgent, l'agent
+      pédagogique de son dernier livre : environ 600 lignes de Python, dont
+      moins de vingt pour la boucle, où le modèle raisonne, appelle un outil,
+      lit le résultat et recommence. Les quatre autres gardent cette boucle ;
+      ce qui change, c'est ce qu'ils mettent autour. Pi reste minimal : quatre
+      outils, des modifications ligne par ligne, et un historique que le
+      modèle résume quand la fenêtre se remplit. OpenCode ajoute un serveur et
+      une base de données, si bien qu'une session commencée dans le terminal
+      se poursuit dans le navigateur ; ses recherches passent par un
+      sous-agent, qui ne rend qu'un résumé. Hermes et OpenClaw codent aussi,
+      mais ce sont surtout des assistants personnels, reliés aux messageries,
+      qui écrivent eux-mêmes leur mémoire. Hermes tire de ses longues sessions
+      de nouveaux skills ; OpenClaw se réveille toutes les trente minutes et
+      trie ses notes la nuit. L'écart se voit avant le premier mot : consignes
+      et outils occupent déjà environ 1 400 tokens dans Pi, 5 400 dans
+      OpenCode, et 14 000 dans Hermes comme dans OpenClaw.
+    depots:
+      - nom: HandsOnLLM/An-Illustrated-Guide-To-AI-Agents
+        quoi: >-
+          le code du livre « An Illustrated Guide to AI Agents », de Maarten
+          Grootendorst et Jay Alammar (O'Reilly, 2026) : un carnet par
+          chapitre, à lancer dans Google Colab, pour construire TinyAgent pas
+          à pas (mémoire, outils, planification, plusieurs agents). Paquet
+          Python sous licence MIT
+      - nom: earendil-works/pi
+        quoi: >-
+          un harness de codage minimal pour le terminal, en TypeScript :
+          quatre outils par défaut (lire, écrire, modifier, lancer une
+          commande), des extensions et des skills pour le reste. Licence MIT
+      - nom: anomalyco/opencode
+        quoi: >-
+          un agent de codage libre, en TypeScript. Un serveur local porte la
+          session, gardée dans une base SQLite, et l'on s'y branche depuis le
+          terminal, une application ou le navigateur. Licence MIT
+      - nom: NousResearch/hermes-agent
+        quoi: >-
+          un assistant personnel qui code aussi, en Python, par Nous Research
+          : relié aux messageries, il arrive avec 58 skills et en écrit de
+          nouveaux après ses longues sessions. Licence MIT
+      - nom: openclaw/openclaw
+        quoi: >-
+          un assistant personnel toujours en marche, en TypeScript, relié à
+          une trentaine de messageries (Slack, Telegram, WhatsApp…) : un
+          réveil toutes les trente minutes, une mémoire où chercher, triée la
+          nuit. Licence MIT
+    pourquoi: >-
+      Parce qu'il ouvre des programmes que mes autres fiches ne font que
+      comparer : Freehand, HarnessRouter, le banc de 22 configurations. J'en
+      retiens deux idées pour le laboratoire. Une permission suffit parfois là
+      où l'on imaginait une architecture : le mode « plan » d'OpenCode garde
+      la même boucle et interdit seulement de modifier les fichiers, sauf dans
+      le dossier des plans. Et ce qu'un résumé risque de perdre s'écrit
+      ailleurs avant de résumer : OpenClaw le fait pour ses souvenirs, le
+      laboratoire pour ses faits, gardés dans un registre hors du contexte. Le
+      guide aide aussi à choisir un harness pour un petit modèle. Sur la
+      machine de la notion [« SLM »](/notions/slm.md), un modèle de 4
+      milliards de paramètres lit 100 tokens par seconde : au premier message,
+      il lui faudrait environ 14 secondes de lecture dans Pi, et plus de deux
+      minutes dans Hermes ou OpenClaw. Leurs 14 000 tokens n'entrent même pas
+      dans la fenêtre de 8 192 tokens choisie dans cette notion. Avec un
+      modèle payé au token, ce poids de départ compte moins : dans le banc de
+      22 configurations, c'est le nombre d'étapes qui va de pair avec le coût,
+      pas la taille du prompt. Deux réserves. Le guide décrit sans mesurer :
+      que le harness pèse autant que le modèle dans le résultat y reste une
+      opinion. Et il se trompe sur la nuit d'OpenClaw : dans le code de la
+      version citée, les phases s'enchaînent dans l'ordre « light », « REM »,
+      « deep », et c'est « deep » qui écrit dans MEMORY.md, pas « REM ». Une
+      dizaine d'autres réglages, comparés au code, sont exacts.
+    mots_cles: [harness, agent de codage, gestion du contexte, mémoire, skills, sous-agents, permissions, open source, boucle ReAct, petits modèles, TinyAgent, Pi, OpenCode, Hermes, OpenClaw]
