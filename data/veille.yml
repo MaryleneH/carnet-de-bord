@@ -2839,3 +2839,58 @@ liens:
       chances d'une mauvaise décision, le cloisonner décide de ce qu'elle
       coûte.
     mots_cles: [MCP, sécurité, serveur local, description d'outil, injection de consignes, cloisonnement, liste de contrôle]
+
+  - url: https://github.com/google/or-tools
+    titre: "OR-Tools : trouver la meilleure solution sous contraintes, et prouver qu'il n'y en a pas de meilleure"
+    theme: methodes-statistiques
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      La boîte à outils de Google pour l'optimisation combinatoire : chercher
+      la meilleure solution parmi un très grand nombre de possibles, pour
+      établir un planning, répartir des tâches, tracer des tournées ou remplir
+      des conteneurs. On n'écrit pas comment chercher. On décrit le problème,
+      avec des variables, des contraintes et un objectif, et un solveur s'en
+      charge. La suite en réunit plusieurs : CP-SAT pour les choix en nombres
+      entiers, Glop et PDLP pour les problèmes linéaires, une bibliothèque pour
+      les tournées, des algorithmes de graphes, et MathOpt, une interface
+      commune vers d'autres solveurs, libres ou commerciaux. CP-SAT rend un
+      statut avec sa réponse : optimum prouvé, solution valable mais peut-être
+      pas la meilleure, impossibilité prouvée, ou rien trouvé dans le temps
+      donné. Au MiniZinc Challenge 2026, concours annuel des solveurs de
+      contraintes, il a pris l'or dans quatre catégories sur cinq. La suite,
+      écrite en C++, s'utilise aussi depuis Python, Java et C#. Licence Apache
+      2.0, dépôt ouvert en février 2015, version stable 9.15 de janvier 2026,
+      version 10 en préversion depuis novembre. Pour commencer, il y a le guide
+      de Google et près de 300 carnets Jupyter.
+    pourquoi: >-
+      Parce que la règle du laboratoire vaut aussi pour une décision : le
+      modèle de langue ne calcule rien. Il peut aider à écrire les contraintes,
+      puis un solveur cherche, et dit ce qu'il a prouvé. Un essai, sur des
+      données simulées : parmi 200 questions d'évaluation, choisir le plus
+      petit jeu où chacune des 40 situations à tester revient au moins trois
+      fois. Un algorithme glouton, qui prend à chaque tour la question la plus
+      utile, en retient 31. CP-SAT en retient 25, en moins d'un dixième de
+      seconde, et prouve que 24 ne suffisent pas. Trois réserves de
+      statisticienne. Optimal ne veut pas dire représentatif : la situation la
+      plus rare, présente dans 2 % des candidates, occupe au moins 12 % du jeu
+      retenu. Un tel jeu vérifie que tout est testé ; un taux de réussite
+      demande un tirage au sort, ou des poids. Ensuite, la taille est prouvée,
+      mais le jeu n'est pas unique : une énumération de 30 secondes trouve plus
+      de 500 jeux de 25 questions. Sur un cas plus grand, avec huit recherches
+      en parallèle, relancer vingt à trente fois le même calcul donne quatre ou
+      cinq jeux différents ; avec une seule recherche, toujours le même. Une
+      autre version ou une autre machine peut encore changer la réponse,
+      prévient la documentation : on enregistre donc le jeu retenu, pas
+      seulement le programme qui l'a choisi. Enfin, la preuve porte sur le
+      problème écrit. Une contrainte oubliée donne la réponse optimale à une
+      autre question, et relire l'énoncé reste un travail humain : [le code
+      garantit les chiffres, l'humain le
+      sens](/methode.qmd#le-code-garantit-les-chiffres-lhumain-le-sens). Deux
+      détails pratiques. CP-SAT ne prend que des entiers : un taux se met à
+      l'échelle et s'arrondit. Et des modules Python changent de place avec la
+      version 10 : les exemples du guide sur les tournées et les problèmes
+      linéaires, écrits pour la 9, n'y tournent plus tels quels, alors que cet
+      essai avec CP-SAT donne le même résultat dans les deux.
+    mots_cles: [optimisation combinatoire, programmation par contraintes, CP-SAT, solveur, optimum prouvé, évaluation, reproductibilité]
