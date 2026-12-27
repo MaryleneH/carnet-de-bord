@@ -2583,3 +2583,39 @@ liens:
       dire « sans risque » : Filesystem écrit sur le disque et Fetch lit le
       web, deux accès à ne donner qu'en connaissance de cause.
     mots_cles: [MCP, serveurs de référence, définitions d'outils, coût en contexte, tokens, registre]
+
+  - url: https://github.com/anthropics/claude-cookbooks
+    titre: "Claude Cookbooks : 102 recettes à exécuter, des motifs d'agents aux évaluations"
+    theme: architecture-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Le livre de recettes d'Anthropic : des carnets Jupyter à exécuter, sous
+      licence MIT, ouverts en août 2023. Le post LinkedIn dont je suis partie
+      le cite sous son ancien nom, `anthropic-cookbook`, qui redirige vers
+      celui-ci. Son registre compte 102 recettes, datées d'août 2023 à décembre
+      2026 : 40 de 2026, 19 de 2025, 42 de 2024. Elles sont rangées par thème,
+      une recette pouvant en avoir plusieurs : motifs d'agents (31), outils
+      (27), agents hébergés par l'éditeur (20), recherche documentaire (19),
+      évaluations (9), skills (5). Trois ensembles m'ont paru les plus utiles.
+      Les motifs d'agents de la fin 2024, dont celui où un évaluateur renvoie
+      sa copie à l'auteur. Les recettes de mars 2026 sur le contexte : mémoire,
+      résumé, effacement des vieux résultats d'outils. Et celles du SDK
+      d'agent, numérotées de 00 à 08, dont un agent de recherche en une ligne,
+      un agent d'observabilité branché sur MCP et un agent d'exploitation dont
+      les outils MCP lisent et écrivent.
+    pourquoi: >-
+      Parce qu'une recette qui tourne vaut mieux qu'un schéma, et que celles-ci
+      suivent les modèles : 40 ont moins d'un an. C'est la référence à jour que
+      je garde à la place de l'ancien nom. Je m'en servirai surtout comme d'un
+      index : avant d'écrire une brique du laboratoire, regarder si une recette
+      la montre déjà, et comment elle l'évalue. La notion [« MCP
+      »](/notions/mcp.md#ressources) y renvoie pour voir un harness complet se
+      servir de serveurs. Deux réserves. Une recette montre qu'une chose marche
+      une fois, sur l'exemple de son auteur : ce n'est pas une mesure, et les
+      recettes d'évaluation du même dépôt disent justement comment en faire
+      une. Et elles sont écrites pour les modèles de leur éditeur : les idées
+      se transportent, pas toujours le code. Je regarde aussi la date d'une
+      recette avant de la lire, puisque 42 datent de 2024.
+    mots_cles: [recettes, carnets Jupyter, motifs d'agents, outils, évaluation, SDK d'agent, MCP]
