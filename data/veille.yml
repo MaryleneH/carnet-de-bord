@@ -2705,3 +2705,38 @@ liens:
       et il donne des règles de conception sans les chiffrer. Je le complète
       par le guide de sécurité des serveurs locaux, rangé dans cette veille.
     mots_cles: [MCP, serveur MCP, cours, descriptions d'outils, messages d'erreur, Inspector, sans session]
+
+  - url: https://github.com/anthropics/claude-code
+    titre: "Le dépôt public de Claude Code : pas le code, mais le journal des versions et des réglages d'exemple"
+    theme: agents-de-codage
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Dépôt public de Claude Code, l'agent de codage d'Anthropic, ouvert le 22
+      février 2025, et le plus étoilé des huit liens du post LinkedIn dont je
+      suis partie. Il ne contient pas le code de l'agent, qui n'est pas libre :
+      son usage est soumis aux conditions commerciales de l'éditeur. On y
+      trouve quatre choses. Un fichier de présentation de 72 lignes, qui
+      renvoie à la documentation et signale que l'installation par npm est
+      dépréciée. Le journal des versions : 470 versions, jusqu'à la 2.1.358, et
+      890 lignes qui parlent de MCP. Un dossier d'exemples : des fichiers de
+      réglages, du plus strict au plus permissif, un hook, des modèles de
+      déploiement pour un parc de machines et pour une passerelle. Et les
+      tickets, où se discutent les défauts et les demandes. Les plugins
+      officiels vivent dans un autre dépôt.
+    pourquoi: >-
+      Parce que le nom trompe : qui cherche à lire un harness n'y trouvera
+      rien, et je préfère le noter. Pour cela, mes fiches sur les harness
+      libres restent les bonnes portes. Ce dépôt sert à autre chose : suivre un
+      agent de codage version après version. Le journal montre à quelle vitesse
+      un harness change, et ce qui l'occupe : MCP y revient dans près de neuf
+      cents lignes, dont la recherche d'outils à la demande, que la notion [«
+      MCP »](/notions/mcp.md#a-la-demande) reproduit en petit. Les fichiers de
+      réglages valent d'être lus pour une raison de méthode : ils écrivent les
+      accords dans un fichier que le harness applique, au lieu de les demander
+      au modèle dans une consigne. C'est la règle que je retiens de mes autres
+      lectures : ce qui doit toujours se produire passe par le harness. Pour
+      apprendre l'outil, la documentation de l'éditeur est la bonne adresse ;
+      ce dépôt n'en est que le journal.
+    mots_cles: [agent de codage, Claude Code, journal des versions, réglages, hooks, accords, MCP]
