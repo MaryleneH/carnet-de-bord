@@ -2431,3 +2431,61 @@ liens:
       j'y rejoue une vraie session, tour par tour, avec un petit modèle et un
       harness de 123 lignes.
     mots_cles: [harness, agent de codage, gestion du contexte, mémoire, skills, sous-agents, permissions, open source, boucle ReAct, petits modèles, TinyAgent, Pi, OpenCode, Hermes, OpenClaw]
+
+  - url: https://github.com/anthropics/claude-agent-sdk-python
+    titre: "Claude Agent SDK : le harness de Claude Code, à piloter depuis Python ou TypeScript"
+    theme: architecture-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Dépôt officiel d'Anthropic, ouvert le 11 juin 2025, sous licence MIT, lu
+      dans sa version 0.2.205. Le SDK ne réécrit pas un agent : il lance Claude
+      Code, l'agent de codage de l'éditeur, comme un sous-processus, et le
+      pilote depuis un programme Python. Le paquet embarque d'ailleurs cet
+      agent. On y gagne d'un coup ce qu'un harness apporte : la boucle, les
+      outils pour lire, écrire et lancer des commandes, la gestion du contexte,
+      les accords. Deux portes d'entrée : `query()`, pour une demande et la
+      suite de ses messages, et `ClaudeSDKClient`, pour une conversation où
+      l'on ajoute des outils et des hooks. Un outil sur mesure s'écrit comme
+      une fonction Python décorée, et le SDK en fait un serveur MCP qui vit
+      dans le même processus ; un serveur MCP extérieur se déclare en une ligne
+      de configuration. Dans les deux cas, le modèle voit l'outil sous le nom
+      `mcp__serveur__outil`. Un hook est une fonction que l'application appelle
+      à un point de la boucle, par exemple avant chaque outil, et qui peut
+      refuser l'appel. Dix-huit exemples courts accompagnent le code :
+      sous-agents, hooks, budget maximal, accord au cas par cas. Le dépôt
+      jumeau, pour TypeScript, ne contient pas le code, qui est dans le paquet
+      npm.
+    depots:
+      - nom: anthropics/claude-agent-sdk-python
+        quoi: >-
+          le SDK Python d'Anthropic pour piloter le harness de Claude Code
+          depuis un programme : `query()`, `ClaudeSDKClient`, outils sur mesure
+          servis comme des serveurs MCP, hooks, dix-huit exemples. Python 3.10
+          ou plus, licence MIT
+      - nom: anthropics/claude-agent-sdk-typescript
+        quoi: >-
+          le pendant TypeScript du même SDK. Le dépôt tient le mode d'emploi,
+          le journal des versions et des exemples de stockage des sessions
+          (Postgres, Redis, S3) ; le code est dans le paquet npm, sous les
+          conditions commerciales de l'éditeur
+    pourquoi: >-
+      Parce que c'est le premier des huit liens du post LinkedIn dont je suis
+      partie pour la notion [« MCP »](/notions/mcp.md), et le seul qui donne un
+      harness complet. Il se lit bien après mes fiches sur les harness : là où
+      le guide visuel compare quatre harness libres, celui-ci montre ce que
+      l'on règle quand on en adopte un. J'en retiens deux choses pour le
+      laboratoire. Les outils sur mesure passent par MCP même quand tout tourne
+      dans un seul programme : un outil écrit une fois sert donc aussi dans un
+      autre harness, ce que j'ai vérifié avec le serveur de 43 lignes de la
+      notion. Et la liste `allowed_tools` ne dit pas quels outils existent,
+      elle dit lesquels s'exécutent sans demander : confondre les deux, c'est
+      croire fermé un outil qui n'attend qu'un accord. Une réserve : le SDK
+      tire tout un agent de codage derrière lui, et il est fait pour les
+      modèles de son éditeur. Pour comprendre une boucle, les 123 lignes du
+      mini-harness de la notion [« Harness d'agent
+      »](/notions/harness-d-agent.md) restent plus lisibles ; pour un agent qui
+      doit tenir des heures, mieux vaut ne pas la réécrire. Je n'ai pas exécuté
+      ce SDK : la fiche repose sur la lecture du code et de sa documentation.
+    mots_cles: [harness, SDK d'agent, Claude Code, MCP, hooks, accords, sous-agents]
