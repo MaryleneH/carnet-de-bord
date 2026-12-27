@@ -2664,3 +2664,44 @@ liens:
       il faut aussi fixer le nombre de cas. Je n'ai ouvert que le cours sur MCP
       ; pour les six autres, je m'appuie sur leurs pages de présentation.
     mots_cles: [cours, Claude Code, skills, sous-agents, API, MCP, évaluation, intervalle de confiance]
+
+  - url: https://academy.claude.com/courses/build-an-mcp-server
+    titre: "Build an MCP server : treize leçons pour concevoir, tester et héberger un serveur MCP"
+    theme: protocoles-agents
+    type: cours
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Cours gratuit de la Claude Academy d'Anthropic : treize leçons à lire et
+      un quiz, deux heures et demie, lisibles sans compte. Il suit quatre
+      étapes. D'abord décider entre un appel direct à une API, un outil en
+      ligne de commande et un serveur MCP, puis écrire ses premiers outils, les
+      essayer dans l'Inspector, sans modèle, et brancher le serveur sur Claude
+      Code. Ensuite aider le modèle à s'en servir : une leçon sur les
+      descriptions, qui disent quand utiliser chaque outil, une autre sur les
+      messages d'erreur, qui disent quoi faire ensuite. Puis choisir quoi
+      exposer, entre outils, ressources et prompts. Enfin héberger le serveur
+      pour d'autres : lui donner une adresse, choisir comment on s'y connecte,
+      passer des données d'un outil à l'autre, et éviter qu'un outil long
+      n'expire. Le cours est à jour du protocole de juillet 2026. Sa douzième
+      leçon le dit en clair : les anciennes versions rangeaient une suite
+      d'appels dans une session, la version actuelle n'en a plus. À la place,
+      un outil rend un ticket, comme au vestiaire, qui sera redonné à l'outil
+      suivant.
+    pourquoi: >-
+      Parce que c'est le cours que je conseillerais après la page
+      d'architecture du protocole, et qu'il insiste sur ce que mes essais ont
+      retrouvé dans la notion [« MCP »](/notions/mcp.md). Un outil par tâche,
+      et non un outil par point d'accès d'une API : la notion sur les harness
+      avait mesuré qu'[un meilleur
+      outil](/notions/harness-d-agent.md#trois-jeux) va six fois plus vite. Des
+      descriptions écrites pour le modèle : quand mon harness a chargé les
+      outils à la demande, le petit modèle a cherché « serre température
+      moyenne », n'a rien trouvé dans des descriptions qui parlaient de «
+      fichiers », et a abandonné ; trois phrases réécrites ont suffi. Des
+      messages d'erreur qui aident : « avec un point pour les décimales » a
+      permis au modèle de corriger ses trois calculs au tour suivant. Une
+      réserve : le cours prend ses exemples dans les produits de son éditeur,
+      et il donne des règles de conception sans les chiffrer. Je le complète
+      par le guide de sécurité des serveurs locaux, rangé dans cette veille.
+    mots_cles: [MCP, serveur MCP, cours, descriptions d'outils, messages d'erreur, Inspector, sans session]
