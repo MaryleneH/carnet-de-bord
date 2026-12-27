@@ -2847,6 +2847,7 @@ body .boucle-echange code:not(.sourceCode) { padding: 0; overflow-wrap: anywhere
 .est-arrivee .course-temps { opacity: 1; }
 .skill-figure .course-axe { display: flex; justify-content: space-between; margin: 0.45rem 7.1rem 0; padding-top: 0.35rem; font-size: 0.84rem; line-height: 1.3; color: var(--c-texte-doux); background: linear-gradient(to left, var(--c-bordure-champ) 1px, transparent 1px) left top / calc(100% / 3) 0.35rem repeat-x, linear-gradient(var(--c-bordure-champ), var(--c-bordure-champ)) left top / 1px 0.35rem no-repeat; }
 .course-axe li { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.course-axe i { margin-left: 0.3em; }
 .course-pistes[style*="--repere"] .course-piste::before { content: ""; position: absolute; z-index: 1; top: -0.35rem; bottom: -0.35rem; left: var(--repere); border-left: 2px dashed var(--c-gris); }
 .skill-figure .course-repere { margin: 0.9rem 0 0.6rem; font-size: 0.92rem; color: var(--c-texte-doux); }
 .est-durees .course-pistes { --noms: 14rem; margin-bottom: 0.9rem; }
