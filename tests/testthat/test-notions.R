@@ -143,3 +143,37 @@ test_that("le harness publié a le nombre de lignes annoncé", {
   veille <- paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " ")
   expect_match(gsub("\\s+", " ", veille), sprintf("harness de %d lignes", n), fixed = TRUE)
 })
+
+test_that("dans la notion MCP, chaque script publié a le nombre de lignes annoncé", {
+  page <- cours_publies()[["mcp.md"]]
+  blocs <- tout_extraire(page, "(?s)<summary>Afficher <code>[a-z_]+\\.py</code> \\([0-9]+ lignes\\)</summary>\\s*```python\n.*?\n```")
+  expect_length(blocs, 3)
+  lignes <- vapply(blocs, function(bloc) {
+    annonce <- as.integer(sub("(?s).*?\\(([0-9]+) lignes\\).*", "\\1", bloc, perl = TRUE))
+    script <- sub("(?s).*?```python\n(.*)\n```$", "\\1", bloc, perl = TRUE)
+    expect_identical(length(strsplit(script, "\n", fixed = TRUE)[[1]]), annonce, info = substr(bloc, 1, 60))
+    annonce
+  }, integer(1))
+  # le titre de l'onglet et les fiches de veille reprennent ces longueurs
+  expect_match(page, sprintf("## Un serveur de %d lignes", lignes[[1]]), fixed = TRUE)
+  veille <- gsub("\\s+", " ", paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " "))
+  expect_match(veille, sprintf("serveur de %d lignes", lignes[[1]]), fixed = TRUE)
+  expect_match(veille, sprintf("la notion fait en %d lignes", lignes[[3]]), fixed = TRUE)
+})
+
+test_that("dans la notion MCP, le poids des sept serveurs est la somme de ses barres", {
+  page <- cours_publies()[["mcp.md"]]
+  figure <- tout_extraire(page, "(?s)<div class=\"skill-carte course est-serveurs\">.*?</ul>")
+  expect_length(figure, 1)
+  tokens <- as.integer(tout_extraire(figure, "(?<=data-total=\")[0-9]+"))
+  expect_length(tokens, 8)
+  expect_identical(sum(tokens[1:7]), tokens[8])
+  outils <- as.integer(tout_extraire(figure, "[0-9]+(?=&nbsp;outils?,)"))
+  expect_length(outils, 8)
+  expect_identical(sum(outils[1:7]), outils[8])
+  # le texte du cours et la veille citent le même total
+  total <- format(tokens[8], big.mark = " ")
+  expect_match(page, sprintf("font lire %s tokens", total), fixed = TRUE)
+  veille <- gsub("\\s+", " ", paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " "))
+  expect_match(veille, sprintf("%d outils et %s tokens", outils[8], total), fixed = TRUE)
+})
