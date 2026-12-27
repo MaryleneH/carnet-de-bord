@@ -2740,3 +2740,51 @@ liens:
       apprendre l'outil, la documentation de l'éditeur est la bonne adresse ;
       ce dépôt n'en est que le journal.
     mots_cles: [agent de codage, Claude Code, journal des versions, réglages, hooks, accords, MCP]
+
+  - url: https://modelcontextprotocol.io/specification/2026-07-28
+    titre: "La spécification de MCP, révision du 28 juillet 2026 : un protocole sans session ni poignée de main"
+    theme: protocoles-agents
+    type: documentation
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Texte de référence du Model Context Protocol, la convention ouverte qui
+      fixe comment une application d'IA découvre et utilise les outils, les
+      données et les demandes toutes faites que d'autres programmes lui
+      offrent. MCP a été imaginé chez Anthropic par David Soria Parra et Justin
+      Spahr-Summers, sur le modèle du Language Server Protocol, publié le 25
+      novembre 2024, puis confié le 9 décembre 2025 à l'Agentic AI Foundation,
+      un fonds de la Linux Foundation. La révision du 28 juillet 2026 est la
+      cinquième, et celle qui est en vigueur. Elle garde les trois rôles : un
+      hôte, qui est l'application, un client par serveur, et des serveurs. Elle
+      garde les deux transports, l'entrée et la sortie standard pour un serveur
+      local, HTTP pour un serveur distant, et les trois choses qu'un serveur
+      peut offrir : les outils, que le modèle décide d'appeler, les ressources,
+      que l'application choisit de lire, et les prompts, que l'utilisateur
+      choisit. Elle retire en revanche la poignée de main du début et les
+      sessions : chaque demande porte désormais la version du protocole et ce
+      que le client sait faire, si bien que n'importe quel exemplaire d'un
+      serveur peut y répondre. Elle sort les tâches longues du cœur du texte
+      pour en faire une extension, déprécie trois fonctions et l'ancien
+      transport, qui restent dans le texte au moins douze mois, et demande aux
+      serveurs de rendre leur liste d'outils toujours dans le même ordre, pour
+      ménager le cache de prompt. Autour du texte, le site range une page
+      d'architecture, un journal des changements et des guides.
+    pourquoi: >-
+      Parce que c'est la source primaire, et que les tutoriels d'avant l'été
+      2026 décrivent un autre début de conversation : un exemple qui commence
+      par `initialize` date d'avant. Dans la notion [« MCP
+      »](/notions/mcp.md#messages), j'ai parlé à la main à un serveur de 43
+      lignes : sans l'en-tête de version, il refuse la demande ; avec, il
+      répond en une ligne de JSON. J'en retiens trois choses pour le
+      laboratoire. Le protocole ne s'occupe que de l'échange : ce qui entre
+      dans le contexte, ce qui est permis et le nombre de tours restent
+      l'affaire du harness. Une erreur d'outil n'est pas une erreur de
+      protocole : la première revient au modèle, qui peut se corriger, la
+      seconde s'arrête à l'hôte. Et le texte le dit lui-même, le protocole ne
+      peut pas imposer ses principes de sécurité : une description d'outil est
+      à tenir pour non fiable tant qu'on n'a pas choisi de faire confiance au
+      serveur. Une réserve de lecture : la spécification dit ce qui doit
+      circuler, pas ce que cela coûte. Les chiffres, je les ai pris ailleurs,
+      en pesant les définitions d'outils des serveurs de référence.
+    mots_cles: [MCP, protocole, spécification, JSON-RPC, outils, ressources, prompts, sans session]
