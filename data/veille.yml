@@ -2544,3 +2544,42 @@ liens:
       disent que beaucoup de programmes en dépendent, pas combien de personnes
       écrivent des serveurs.
     mots_cles: [MCP, SDK, Python, TypeScript, serveur MCP, client MCP, JSON-RPC, erreurs d'outil]
+
+  - url: https://github.com/modelcontextprotocol/servers
+    titre: "Les serveurs de référence de MCP : sept exemples à lire, et ce qu'ils pèsent dans le contexte"
+    theme: protocoles-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Dépôt du projet MCP, ouvert le 19 novembre 2024. Il a changé de rôle : ce
+      n'est plus un catalogue. Il ne garde que sept serveurs de référence, que
+      leurs auteurs présentent comme des exemples pour apprendre, pas comme des
+      produits prêts pour la production : Everything, un serveur d'essai qui
+      exerce toutes les fonctions du protocole, Fetch, pour lire une page web,
+      Filesystem, pour lire et écrire des fichiers, Git, Memory, un graphe de
+      connaissances, Sequential Thinking, pour raisonner par étapes, et Time.
+      Treize anciens serveurs, dont ceux pour GitHub, Slack ou PostgreSQL, ont
+      été déplacés dans un dépôt d'archives ; pour trouver un serveur, le
+      projet renvoie désormais à son registre. Tous servent l'entrée et la
+      sortie standard, et aussi HTTP. J'ai installé les sept, dans leurs
+      dernières versions au 27 décembre 2026, et vérifié qu'ils répondent au
+      protocole du 28 juillet 2026. Le dépôt passe de la licence MIT à Apache
+      2.0.
+    pourquoi: >-
+      Parce que ce sont de bons textes à lire avant d'écrire son propre
+      serveur, et parce qu'ils m'ont servi de banc de mesure. Dans la notion [«
+      MCP »](/notions/mcp.md#prix), j'ai pesé leurs définitions d'outils avec
+      le tokenizer d'un petit modèle : 70 outils et 14 241 tokens pour les
+      sept, que le modèle relit à chaque tour avant la question ; 10 412 sans
+      le serveur d'essai. Branchés ensemble, à côté du mien, ils dépassent la
+      fenêtre de 8 192 tokens de mon moteur, qui a refusé la demande avant de
+      lire la question. L'outil le plus bavard, `sequentialthinking`, pèse 612
+      tokens à lui seul ; les trois outils de mon serveur, 173 en tout. J'en
+      retiens une règle pour le laboratoire : brancher peu de serveurs, et
+      compter ce que chacun fait lire. Deux réserves. Le nombre de tokens
+      dépend du tokenizer : ces chiffres valent pour celui de Qwen3.5-4B, et
+      seul l'ordre de grandeur se transporte. Et « de référence » ne veut pas
+      dire « sans risque » : Filesystem écrit sur le disque et Fetch lit le
+      web, deux accès à ne donner qu'en connaissance de cause.
+    mots_cles: [MCP, serveurs de référence, définitions d'outils, coût en contexte, tokens, registre]
