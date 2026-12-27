@@ -2619,3 +2619,48 @@ liens:
       se transportent, pas toujours le code. Je regarde aussi la date d'une
       recette avant de la lire, puisque 42 datent de 2024.
     mots_cles: [recettes, carnets Jupyter, motifs d'agents, outils, évaluation, SDK d'agent, MCP]
+
+  - url: https://academy.claude.com/collections/build-with-claude
+    titre: "Claude Academy, « Build with Claude » : sept cours gratuits pour développeurs, à la place d'un dépôt archivé"
+    theme: agents-de-codage
+    type: cours
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      La collection pour développeurs de la Claude Academy, le site de
+      formation d'Anthropic. Elle remplace pour moi un lien du post LinkedIn
+      dont je suis partie : le dépôt `anthropics/courses`, cinq cours en
+      carnets Jupyter, est archivé, son dernier contenu date de novembre 2025
+      et ses exercices appellent des modèles de 2024. La collection compte sept
+      cours gratuits, 61 leçons et environ neuf heures. Deux portent sur Claude
+      Code, l'agent de codage de l'éditeur : « Claude Code 101 » (12 leçons, 1
+      h 30) et « Claude Code in action » (9 leçons, 1 h), sur les longues
+      sessions sans surveillance. Deux sur la façon de lui apprendre à
+      travailler : les skills (6 leçons, 1 h) et les sous-agents (4 leçons, 30
+      min). Trois sur l'API : « Claude Platform 101 » (13 leçons, 1 h 30), «
+      Build an MCP server » (13 leçons, 2 h 30), qui a sa propre fiche, et «
+      Introduction to evals » (4 leçons, 1 h). Ce dernier part d'une phrase que
+      je garde : aucune comparaison publiée de modèles n'a vu votre prompt. Il
+      apprend à se fixer une cible d'exactitude, à bâtir un petit jeu de cas
+      sur ses propres données, à noter les réponses par du code et par un
+      modèle juge, puis à améliorer le prompt avant de payer un modèle plus
+      gros. Il prévient qu'il ne traite ni l'évaluation d'agents ni la latence.
+    pourquoi: >-
+      Parce que je veux des références à jour, et que celle-ci l'est : son
+      cours sur MCP décrit le protocole sans session de juillet 2026, que le
+      dépôt archivé ne pouvait pas connaître. Le cours d'évaluation rejoint le
+      principe du laboratoire : on choisit un modèle et un prompt sur une
+      mesure faite sur ses propres cas, pas sur un classement. La notion [« MCP
+      »](/notions/mcp.md#ressources) dit, lien par lien, ce que j'ai gardé du
+      post. Les cours sur les skills et les sous-agents prolongent les notions
+      [« Skill d'agent »](/notions/skill-d-agent.md) et [« Harness d'agent
+      »](/notions/harness-d-agent.md). Deux réserves. Ce sont les cours d'un
+      éditeur sur ses produits : quatre des sept apprennent un outil, et les
+      idées des trois autres se transportent mieux que leur code. Et un petit
+      jeu de cas donne une fourchette large : avec 50 cas et 45 bonnes
+      réponses, [l'intervalle de Wilson](/notions/intervalle-de-wilson.md) à 95
+      % va de 79 à 96 %, ce qui ne départage pas deux modèles proches. Fixer la
+      cible avant de mesurer, comme le demande le cours, ne suffit donc pas :
+      il faut aussi fixer le nombre de cas. Je n'ai ouvert que le cours sur MCP
+      ; pour les six autres, je m'appuie sur leurs pages de présentation.
+    mots_cles: [cours, Claude Code, skills, sous-agents, API, MCP, évaluation, intervalle de confiance]
