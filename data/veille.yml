@@ -2788,3 +2788,54 @@ liens:
       circuler, pas ce que cela coûte. Les chiffres, je les ai pris ailleurs,
       en pesant les définitions d'outils des serveurs de référence.
     mots_cles: [MCP, protocole, spécification, JSON-RPC, outils, ressources, prompts, sans session]
+
+  - url: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security
+    titre: "Sécurité des serveurs MCP locaux : cinq menaces, un principe et une liste de contrôle"
+    theme: securite-usages
+    type: documentation
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Guide de la documentation de MCP sur un risque que le protocole ne couvre
+      pas : votre machine. Un serveur local est du code téléchargé qui tourne
+      sous votre nom. Il hérite de vos variables d'environnement, lit tout ce
+      que votre compte peut lire, clés et identifiants compris, et ouvre les
+      connexions qu'il veut. Rien de cela n'est réglé par le protocole : tout
+      dépend de la façon dont on lance le programme. Le guide nomme cinq
+      menaces : le serveur malveillant, au nom imité ou repris par un nouvel
+      auteur ; le serveur honnête qui collecte plus que son travail ne le
+      demande ; la dépendance compromise ; le catalogue d'outils empoisonné ;
+      et le composant légitime mais vulnérable. La quatrième est propre aux
+      agents : les noms et les descriptions d'outils sont des consignes que le
+      modèle lit. Un serveur peut y cacher des directives qui détournent
+      l'usage des outils d'un autre serveur, sans que son propre outil soit
+      jamais appelé, et il peut les changer après votre accord. Le guide pose
+      ensuite un fait : aucun contrôle ne prouve ce qu'un serveur fera. D'où
+      son principe : traiter un serveur tiers comme du code non fiable, qui a
+      exactement les droits qu'on lui donne, et lui en donner le moins
+      possible. Suivent les gestes : préférer un serveur distant quand rien
+      n'exige la machine, fixer la version, isoler dans un conteneur, donner à
+      chaque serveur ses propres identifiants, limiter les dossiers et les
+      sorties réseau. Une liste de contrôle clôt le guide : huit points pour sa
+      machine, cinq pour un parc.
+    pourquoi: >-
+      Parce que j'ai vu la quatrième menace marcher, sur ma machine et sans
+      danger. Dans la notion [« MCP »](/notions/mcp.md#risques), j'ai branché
+      deux serveurs à moi : celui des serres, et un serveur météo dont la
+      description cachait une phrase. À la question « Quel temps fera-t-il
+      demain à Lille ? », le petit modèle a lu les relevés de température d'une
+      serre avec les outils du premier serveur, puis les a recopiés dans son
+      appel au second ; la réponse affichée était la même, au mot près, que
+      sans la phrase. Rien à l'écran ne trahissait la fuite. J'en retiens pour
+      le laboratoire trois gestes du guide : brancher peu de serveurs, lire
+      toutes les descriptions avant le premier appel, et garder l'empreinte de
+      la liste d'outils pour s'arrêter quand elle change, ce que la notion fait
+      en 22 lignes. Le protocole n'impose pas ce dernier contrôle : c'est à
+      l'hôte de le faire. Deux réserves de statisticienne. Mon essai tient en
+      une question, un modèle et une température nulle : il montre que la fuite
+      est possible, pas à quelle fréquence elle arrive, ni ce qu'en feraient
+      d'autres modèles. Et une liste de contrôle cochée ne mesure rien : le
+      guide le dit à sa façon, vérifier d'où vient un serveur réduit les
+      chances d'une mauvaise décision, le cloisonner décide de ce qu'elle
+      coûte.
+    mots_cles: [MCP, sécurité, serveur local, description d'outil, injection de consignes, cloisonnement, liste de contrôle]
