@@ -2489,3 +2489,58 @@ liens:
       doit tenir des heures, mieux vaut ne pas la réécrire. Je n'ai pas exécuté
       ce SDK : la fiche repose sur la lecture du code et de sa documentation.
     mots_cles: [harness, SDK d'agent, Claude Code, MCP, hooks, accords, sous-agents]
+
+  - url: https://github.com/modelcontextprotocol/python-sdk
+    titre: "Les SDK officiels de MCP : la version 2, en Python et en TypeScript, parle le protocole sans session"
+    theme: protocoles-agents
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-27
+    resume: >-
+      Les deux bibliothèques officielles les plus courantes pour écrire un
+      serveur ou un client MCP, tenues par le projet lui-même. Le SDK Python,
+      sous licence MIT, en est à la version 2.4.1 et demande Python 3.11. Sa
+      version 2 parle la révision du 28 juillet 2026 du protocole, celle qui a
+      retiré les sessions. Un serveur tient en quelques lignes : on crée un
+      `MCPServer`, on décore une fonction, et le SDK en tire le nom de l'outil,
+      sa description, prise dans la phrase de documentation, et son schéma
+      d'arguments, tiré des types. `mcp.run()` sert l'entrée et la sortie
+      standard, ou HTTP si on le demande. Côté client, `Client` essaie le
+      nouveau protocole, puis se rabat sur l'ancien quand le serveur date. Les
+      tutoriels d'avant l'été 2026 ne tournent plus tels quels : la classe
+      s'appelait alors `FastMCP`, un nom que garde aujourd'hui un projet
+      distinct. Le fichier de présentation annonce plus de dix millions de
+      téléchargements par jour, et cite parmi ses utilisateurs les SDK d'agents
+      d'Anthropic, de Google et d'OpenAI. Le SDK TypeScript a suivi le même
+      chemin : sa branche principale est la version 2, en deux paquets, et la
+      version 1 reçoit des corrections pendant au moins six mois après la
+      sortie de la version 2, le 27 juillet 2026. Le projet tient dix SDK
+      officiels en tout.
+    depots:
+      - nom: modelcontextprotocol/python-sdk
+        quoi: >-
+          le SDK Python officiel de MCP, pour écrire des serveurs et des
+          clients. Version 2.4.1, pour le protocole du 28 juillet 2026 ; Python
+          3.11 ou plus, licence MIT
+      - nom: modelcontextprotocol/typescript-sdk
+        quoi: >-
+          le SDK TypeScript officiel de MCP, en deux paquets depuis la version
+          2, un pour le serveur et un pour le client, pour Node.js, Bun et
+          Deno. Licence en cours de passage de MIT à Apache 2.0
+    pourquoi: >-
+      Parce que c'est avec le SDK Python que j'ai écrit le serveur de la notion
+      [« MCP »](/notions/mcp.md#serveur) : 43 lignes pour trois outils, sans
+      une ligne de JSON. J'en retiens trois gestes. La phrase de documentation
+      d'une fonction devient ce que le modèle lit : elle s'écrit pour lui, dans
+      les mots de la personne qui posera la question. Une erreur prévue se lève
+      avec `ToolError`, et son message arrive au modèle, qui se corrige ; une
+      erreur que personne n'a prévue ne lui laisse qu'un message sans conseil.
+      Et un serveur local n'écrit que ses messages sur la sortie standard, sous
+      peine de casser la conversation. Pour voir ce que le SDK cache, la notion
+      branche aussi le serveur sur un client écrit sans bibliothèque : une
+      ligne de JSON par message, c'est tout le transport local. Une réserve de
+      méthode : dix millions de téléchargements par jour comptent aussi les
+      installations automatiques, à chaque test et à chaque déploiement. Ils
+      disent que beaucoup de programmes en dépendent, pas combien de personnes
+      écrivent des serveurs.
+    mots_cles: [MCP, SDK, Python, TypeScript, serveur MCP, client MCP, JSON-RPC, erreurs d'outil]
