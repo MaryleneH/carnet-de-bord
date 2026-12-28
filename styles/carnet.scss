@@ -932,6 +932,10 @@ main.content .onglet-etroit > section > h2 { margin: 2.25rem 0 1rem; font-size: 
 ul.task-list { padding-left: 0.3rem; }
 ul.task-list li input[type="checkbox"] { margin-right: 0.45rem; accent-color: var(--c-plein); }
 
+// Une citation prend l'encre des titres : la couleur fixe du thème ne se lisait
+// plus en mode sombre.
+main.content .blockquote { color: var(--c-titre); border-left-color: var(--c-bordure-champ); }
+
 // ── Tableaux ───────────────────────────────────────────────────────────────
 
 .tableau-defilant { overflow-x: auto; margin-bottom: 0.5rem; }
