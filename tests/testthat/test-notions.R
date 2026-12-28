@@ -144,19 +144,25 @@ test_that("le harness publié a le nombre de lignes annoncé", {
   expect_match(gsub("\\s+", " ", veille), sprintf("harness de %d lignes", n), fixed = TRUE)
 })
 
-test_that("dans la notion MCP, chaque script publié a le nombre de lignes annoncé", {
-  page <- cours_publies()[["mcp.md"]]
+# Les scripts repliés d'un cours : chacun a la longueur annoncée au-dessus de lui.
+lignes_des_scripts <- function(page) {
   blocs <- tout_extraire(page, "(?s)<summary>Afficher <code>[a-z_]+\\.py</code> \\([0-9]+ lignes\\)</summary>\\s*```python\n.*?\n```")
-  expect_length(blocs, 3)
-  lignes <- vapply(blocs, function(bloc) {
+  vapply(blocs, function(bloc) {
     annonce <- as.integer(sub("(?s).*?\\(([0-9]+) lignes\\).*", "\\1", bloc, perl = TRUE))
     script <- sub("(?s).*?```python\n(.*)\n```$", "\\1", bloc, perl = TRUE)
     expect_identical(length(strsplit(script, "\n", fixed = TRUE)[[1]]), annonce, info = substr(bloc, 1, 60))
     annonce
-  }, integer(1))
+  }, integer(1), USE.NAMES = FALSE)
+}
+veille_publiee <- function() gsub("\\s+", " ", paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " "))
+
+test_that("dans la notion MCP, chaque script publié a le nombre de lignes annoncé", {
+  page <- cours_publies()[["mcp.md"]]
+  lignes <- lignes_des_scripts(page)
+  expect_length(lignes, 3)
   # le titre de l'onglet et les fiches de veille reprennent ces longueurs
   expect_match(page, sprintf("## Un serveur de %d lignes", lignes[[1]]), fixed = TRUE)
-  veille <- gsub("\\s+", " ", paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " "))
+  veille <- veille_publiee()
   expect_match(veille, sprintf("serveur de %d lignes", lignes[[1]]), fixed = TRUE)
   expect_match(veille, sprintf("la notion fait en %d lignes", lignes[[3]]), fixed = TRUE)
 })
@@ -174,6 +180,81 @@ test_that("dans la notion MCP, le poids des sept serveurs est la somme de ses ba
   # le texte du cours et la veille citent le même total
   total <- format(tokens[8], big.mark = " ")
   expect_match(page, sprintf("font lire %s tokens", total), fixed = TRUE)
-  veille <- gsub("\\s+", " ", paste(readLines(file.path(racine, "data", "veille.yml"), encoding = "UTF-8"), collapse = " "))
-  expect_match(veille, sprintf("%d outils et %s tokens", outils[8], total), fixed = TRUE)
+  expect_match(veille_publiee(), sprintf("%d outils et %s tokens", outils[8], total), fixed = TRUE)
+})
+
+test_that("dans la notion OR-Tools, chaque script publié a le nombre de lignes annoncé", {
+  page <- cours_publies()[["or-tools.md"]]
+  lignes <- lignes_des_scripts(page)
+  expect_length(lignes, 3)
+  # le premier programme est affiché dans le texte, juste après sa longueur
+  premier <- tout_extraire(page, "(?s)(?<=```python\n)\"\"\"Le plus petit choix.*?(?=\n```)")
+  expect_length(premier, 1)
+  expect_match(page, sprintf("Le programme complet tient en %d lignes", length(strsplit(premier, "\n", fixed = TRUE)[[1]])), fixed = TRUE)
+  # la fiche de veille annonce la longueur de l'outil donné au modèle de langue
+  expect_match(veille_publiee(), sprintf("un outil de %d lignes", lignes[[2]]), fixed = TRUE)
+})
+
+test_that("dans la notion OR-Tools, la figure et le programme portent sur les mêmes questions", {
+  page <- cours_publies()[["or-tools.md"]]
+  morceaux <- function(texte, balise) tout_extraire(texte, sprintf("(?s)<%s[ >].*?</%s>", balise, balise))
+  # la grille du premier onglet : une colonne par question, un point par situation couverte
+  grille <- tout_extraire(page, "(?s)<div class=\"grille\".*?</div>")[[1]]
+  listes <- morceaux(grille, "ol")
+  situations <- gsub("<[^>]+>", "", morceaux(listes[[1]], "li"))
+  colonnes <- morceaux(listes[[2]], "li")
+  figure <- lapply(colonnes, function(colonne) sort(situations[grepl("est-point", morceaux(colonne, "i"), fixed = TRUE)]))
+  names(figure) <- sub("(?s).*<b>(Q[0-9])</b>.*", "\\1", colonnes, perl = TRUE)
+  expect_length(figure, 8)
+  # le tableau en tête du programme
+  tableau <- tout_extraire(tout_extraire(page, "(?s)TABLE = \\{.*?\\}")[[1]], "\"Q[0-9]\": \\[[^]]*\\]")
+  programme <- lapply(tableau, function(ligne) sort(tout_extraire(sub("^[^[]*", "", ligne), "(?<=\")[^\",]+(?=\")")))
+  names(programme) <- substr(tableau, 2, 3)
+  expect_identical(programme, figure)
+  # les 256 choix, un par un : le plus petit qui couvre tout compte trois questions, et il y en a deux
+  choix <- as.matrix(expand.grid(rep(list(c(FALSE, TRUE)), 8)))
+  colnames(choix) <- names(figure)
+  complets <- choix[apply(choix, 1, function(pris) all(situations %in% unlist(figure[pris]))), ]
+  meilleurs <- complets[rowSums(complets) == min(rowSums(complets)), ]
+  listes <- apply(meilleurs, 1, function(pris) paste(names(figure)[pris], collapse = " "))
+  expect_setequal(listes, c("Q2 Q3 Q4", "Q5 Q6 Q7"))
+  expect_match(page, "OPTIMAL ['Q2', 'Q3', 'Q4']", fixed = TRUE)
+  expect_match(page, "deux choix de trois questions couvrent tout", fixed = TRUE)
+})
+
+test_that("dans la notion OR-Tools, les chiffres de l'essai se recoupent", {
+  page <- gsub("\u00a0", " ", cours_publies()[["or-tools.md"]])
+  tableau <- function(debut) {
+    texte <- tout_extraire(page, sprintf("(?s)\\| %s.*?(?=\n\n)", debut))
+    expect_length(texte, 1)
+    cases <- strsplit(strsplit(texte, "\n", fixed = TRUE)[[1]][-2], "|", fixed = TRUE)
+    vapply(cases, function(ligne) as.integer(gsub("[^0-9]", "", ligne[-(1:2)])), integer(length(cases[[1]]) - 2))
+  }
+  # une colonne par façon de répondre : un choix, « impossible », et le total des deux
+  essai <- tableau("Réponses justes")
+  sur <- essai[, 1]
+  justes <- essai[, -1]
+  expect_identical(essai[1, ] + essai[2, ], essai[3, ])
+  # la figure montre les mêmes : un rond par demande, en pointillé quand elle est impossible
+  figure <- tout_extraire(page, "(?s)<ol class=\"issues-rangs\">.*?</figure>")
+  ronds <- lapply(tout_extraire(figure, "(?s)<ol class=\"issues-ronds\".*?</ol>"), tout_extraire, "(?s)<li.*?</li>")
+  avec <- function(classe) lapply(ronds, grepl, pattern = classe, fixed = TRUE)
+  coches <- vapply(avec("est-juste"), sum, integer(1))
+  expect_identical(lengths(ronds), rep(c(sur[[3]], 6L), ncol(justes)))
+  expect_identical(coches, as.integer(tout_extraire(figure, "[0-9]+(?= sur (?:30|6)</)")))
+  impossibles <- mapply(function(juste, vide) sum(juste & vide), avec("est-juste"), avec("est-vide"))
+  petites <- c(TRUE, FALSE)
+  expect_identical(rbind(coches - impossibles, impossibles, coches, deparse.level = 0)[, petites], justes)
+  # les intervalles de Wilson cités dans le texte sont ceux de ces taux
+  bornes <- vapply(justes[3, ], function(n) round(100 * wilson(n, sur[[3]])[c("borne_basse", "borne_haute")]), numeric(2))
+  phrase <- "va de %d à %d %% du premier coup, de %d à %d %% en raisonnant, de %d à %d %% avec le solveur"
+  expect_match(page, do.call(sprintf, c(phrase, as.list(as.integer(bornes[, 1:3])))), fixed = TRUE)
+  # demande par demande : deux ronds à la même place portent sur la même demande
+  juste <- avec("est-juste")[petites]
+  seuls <- c(sum(juste[[3]] & !juste[[2]]), sum(juste[[2]] & !juste[[3]]))
+  lettres <- c("une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix")
+  expect_match(page, do.call(sprintf, c("%s ne sont réussies qu'avec le solveur, et %s qu'en raisonnant", as.list(lettres[seuls]))), fixed = TRUE)
+  expect_match(page, sprintf("McNemar, *p* = %s)", format(round(binom.test(seuls)$p.value, 2), nsmall = 2, decimal.mark = ",")), fixed = TRUE)
+  # la seconde mesure : trente demandes de chaque côté, aucune ne manque
+  expect_identical(rowSums(tableau("Trente demandes nouvelles")[, -1]), c(30, 30))
 })
