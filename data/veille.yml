@@ -2892,7 +2892,10 @@ liens:
       l'échelle et s'arrondit. Et des modules Python changent de place avec la
       version 10 : les exemples du guide sur les tournées et les problèmes
       linéaires, écrits pour la 9, n'y tournent plus tels quels, alors que cet
-      essai avec CP-SAT donne le même résultat dans les deux.
+      essai avec CP-SAT donne le même résultat dans les deux. Le carnet en a
+      tiré une notion, [« OR-Tools »](/notions/or-tools.md) : j'y rejoue ces
+      calculs en figures, et j'y branche le solveur sur un petit modèle de
+      langue, avec un outil de 76 lignes.
     mots_cles: [optimisation combinatoire, programmation par contraintes, CP-SAT, solveur, optimum prouvé, évaluation, reproductibilité]
 
   - url: https://codefloe.com
