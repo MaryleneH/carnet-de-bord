@@ -2721,8 +2721,8 @@ a.fiche-suite:hover { border-color: var(--c-plein); background-color: var(--c-fo
 body .duel-appels code:not(.sourceCode) { display: inline-block; min-width: 6.4rem; background-color: var(--c-surface); }
 .skill-figure .duel-verdict { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.2rem; font-weight: 700; }
 .duel-verdict::before { content: ""; flex: none; width: 1.45rem; height: 1.45rem; background-color: currentColor; -webkit-mask: var(--signe) center / 100% no-repeat; mask: var(--signe) center / 100% no-repeat; }
-:is(.duel-verdict, .grille-bilan i).est-juste { --signe: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm6 8.700-7.600 7.900-4.400-4.300 1.500-1.600 2.900 2.800L16.500 7.200Z"/></svg>'); color: var(--c-texte-vert); }
-:is(.duel-verdict, .grille-bilan i).est-faux { --signe: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5 15.500L15.500 17 12 13.500 8.500 17 7 15.500l3.500-3.500L7 8.500 8.500 7l3.500 3.500L15.500 7 17 8.500 13.500 12Z"/></svg>'); color: var(--c-texte-orange); }
+:is(.duel-verdict, .grille-bilan i, .issues i).est-juste { --signe: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm6 8.700-7.600 7.900-4.400-4.300 1.500-1.600 2.900 2.800L16.500 7.200Z"/></svg>'); color: var(--c-texte-vert); }
+:is(.duel-verdict, .grille-bilan i, .issues i).est-faux { --signe: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5 15.500L15.500 17 12 13.500 8.500 17 7 15.500l3.500-3.500L7 8.500 8.500 7l3.500 3.500L15.500 7 17 8.500 13.500 12Z"/></svg>'); color: var(--c-texte-orange); }
 
 // Figure : les quatre rôles, autour du modèle.
 .anatomie { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem minmax(0, 1fr); gap: 0.9rem 1.6rem; padding: 1.35rem var(--marge); }
@@ -3299,6 +3299,30 @@ main.content .plan-donnees td:last-child { font-weight: 700; color: var(--c-titr
 .refus-dit > div { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 0.6rem; }
 .skill-figure .refus-attente { color: var(--c-texte-doux); }
 
+// Figure : une demande par rond, à la même place d'un rang à l'autre.
+.issues { display: grid; gap: 1.1rem; padding: 1.2rem var(--marge) 1.2rem; }
+.issues-tete, .issues-rangs > li { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr) 10.6rem; gap: 0.5rem 1.5rem; align-items: center; }
+.skill-figure .issues-tete { align-items: end; font-size: 0.92rem; font-weight: 500; line-height: 1.3; color: var(--c-texte-doux); }
+.issues-tete span:first-child { grid-column: 2; }
+.skill-figure .issues-rangs { display: grid; gap: 1.1rem; }
+.issues-rangs > li + li { padding-top: 1.1rem; border-top: 1px solid var(--c-bordure); }
+.issues-nom b { display: block; line-height: 1.3; color: var(--c-titre); }
+.issues-nom span, .skill-figure .issues-grandes p { font-family: $police-titre; font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; color: var(--c-titre); }
+.skill-figure .issues-ronds { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.3rem; }
+.issues-ronds li, .issues-legende .est-vide { display: grid; aspect-ratio: 1; border-radius: 50%; background-color: var(--c-fond-doux); }
+.issues .est-vide { border: 1.5px dashed var(--c-gris); background: none; }
+.issues i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; font-size: 0.84rem; font-style: normal; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--c-titre); }
+.issues .est-vide i { width: calc(100% + 3px); margin: -1.5px; }
+.issues i:is(.est-juste, .est-faux) { background-color: currentColor; -webkit-mask: var(--signe) center / 100% no-repeat; mask: var(--signe) center / 100% no-repeat; }
+.issues i:is(.est-trop, .est-coupe) { background-color: var(--c-palier); }
+// les réponses arrivent l'une après l'autre
+.est-prete .issues-ronds i.est-la { transition-delay: calc(var(--rang) * 0.035s); }
+.issues-grandes { display: flex; align-items: center; gap: 0.7rem; }
+.skill-figure .issues-grandes .issues-ronds { flex: none; grid-template-columns: repeat(3, 1.65rem); }
+.skill-figure .issues-legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: 0.88rem; line-height: 1.4; color: var(--c-texte-doux); }
+.issues-legende li { display: flex; align-items: center; gap: 0.45rem; }
+.issues-legende :is(i, .est-vide) { flex: none; width: 1.35rem; font-size: 0.76rem; }
+
 // Figure : deux façons de mesurer le même taux. Une barre par tranche d'erreur.
 .biais { --pas: 18; padding: 1.2rem var(--marge) 1.1rem; }
 .biais-cadre { position: relative; display: grid; gap: 1.1rem; margin: 0 0 1.9rem; }
@@ -3330,6 +3354,12 @@ main.content .plan-donnees td:last-child { font-weight: 700; color: var(--c-titr
   .skill-figure .est-preuves .course-axe { margin-inline: 9.5rem 4.3rem; }
 }
 
+@container fiche (max-width: 52rem) {
+  .issues-tete, .issues-rangs > li { grid-template-columns: 7.6rem minmax(0, 1fr) 9.2rem; column-gap: 1.1rem; }
+  .skill-figure .issues-grandes .issues-ronds { grid-template-columns: repeat(3, 1.25rem); }
+  .issues-ronds i { font-size: 0.72rem; }
+}
+
 @container fiche (max-width: 40rem) {
   .grille { --tete: 2.2rem; --rang: 2.05rem; grid-template-columns: max-content minmax(0, 1fr) 1.1rem; gap: 0 0.45rem; }
   .grille-lignes li { font-size: 0.84rem; }
@@ -3354,6 +3384,17 @@ main.content .plan-donnees td:last-child { font-weight: 700; color: var(--c-titr
   .skill-figure .noms > ol { gap: 0.25rem; }
   .noms b { padding-inline: 0.36rem; font-size: 0.84rem; }
   .planning .trois-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .issues-tete { display: none; }
+  .issues-rangs > li { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .skill-figure .issues-rangs { gap: 0.6rem; }
+  .issues-rangs > li + li { padding-top: 0.6rem; }
+  .issues-nom { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+  .issues-nom span { font-size: 1.1rem; }
+  .skill-figure .issues-grandes p { font-family: inherit; font-size: 0.84rem; letter-spacing: 0; }
+  .skill-figure .issues-ronds { gap: 0.2rem; }
+  .issues-grandes { gap: 0.5rem; }
+  .skill-figure .issues-grandes .issues-ronds { width: calc((100% - 2.8rem) * 6 / 15 + 1rem); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .issues-grandes p::after { content: " à 40 questions"; font-weight: 500; }
   // sur un téléphone, les données puis les résultats, au même endroit
   .plan-cote { display: grid; margin-top: 0; }
   .plan-cote > * { grid-area: 1 / 1; }
