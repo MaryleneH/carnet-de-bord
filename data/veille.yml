@@ -2894,3 +2894,50 @@ liens:
       linéaires, écrits pour la 9, n'y tournent plus tels quels, alors que cet
       essai avec CP-SAT donne le même résultat dans les deux.
     mots_cles: [optimisation combinatoire, programmation par contraintes, CP-SAT, solveur, optimum prouvé, évaluation, reproductibilité]
+
+  - url: https://codefloe.com
+    titre: "CodeFloe : une forge Git européenne et gratuite, avec un serveur MCP pour les agents"
+    theme: agents-de-codage
+    type: outil
+    langue: en
+    ajoute_le: 2026-12-28
+    resume: >-
+      Une forge Git publique, installée en Europe : dépôts, tickets, pull
+      requests, paquets et intégration continue, sans passer par GitHub. Elle
+      tourne avec Arbinel, sa propre variante de Forgejo, libre elle aussi. Les
+      dépôts et les comptes des utilisateurs sont en Allemagne, les paquets et
+      les pièces jointes en France, les sauvegardes, chiffrées, aux Pays-Bas.
+      Tout est gratuit, dans la limite de quotas : 20 Go de paquets, 2 500
+      minutes de calcul par mois, jusqu'à 4 processeurs et 7 Go de mémoire par
+      tâche. Un dépôt peut publier un site statique, et chaque pull request
+      ouvrir un aperçu en ligne, effacé à sa fermeture. Un outil de migration
+      reprend l'historique, les tickets et les pull requests de GitHub, GitLab
+      ou Bitbucket. Pour les agents, la plateforme propose un serveur MCP
+      d'environ 175 outils. Fondée en 2025, elle est tenue par la société devXY
+      GmbH et des contributeurs indépendants, et dit vivre de dons. Elle publie
+      la configuration de ses serveurs, ses dépenses et l'état de ses services,
+      et s'engage à n'entraîner aucun modèle sur le code qu'elle héberge.
+    pourquoi: >-
+      Parce que c'est une alternative européenne à GitHub, et que sa
+      documentation pour les agents est un bon cas d'école. Elle dit d'abord
+      quand ne pas utiliser son serveur MCP : un assistant qui travaille dans
+      un terminal s'en sort mieux avec git et une ligne de commande. L'une des
+      raisons est mesurée dans la notion [« MCP »](/notions/mcp.md#prix) : les
+      définitions d'outils occupent le contexte avant même la première
+      question. Là-bas, 70 outils pesaient 14 241 tokens ; ici, il y en a 175.
+      Elle montre ensuite un accès bien borné. Le serveur n'a pas de compte à
+      lui. Chaque requête porte le jeton de la personne, et l'assistant ne peut
+      rien faire de plus que ce jeton. On en crée un par assistant, on choisit
+      ses droits un par un, et jamais ceux d'un administrateur. C'est un
+      complément utile aux cinq gestes de [« Ce qui protège
+      »](/notions/mcp.md#parades). Un essai le confirme : sans jeton, le
+      serveur refuse la requête. Le reste vient du site, sans essai avec un
+      compte. Trois réserves. La plateforme est jeune, sans garantie de service
+      ni assistance individuelle : mieux vaut ne pas y laisser la seule copie
+      d'un projet. Ses pages se contredisent sur les quotas. Au 28 décembre, la
+      page des tarifs donne 5 Go aux dépôts Git et 2 Go aux artefacts, la
+      documentation 3 et 10 ; la première dit qu'aucune offre payante n'existe
+      encore, la seconde en vend déjà. Enfin, « en Europe » décrit le stockage.
+      Les visiteurs d'Asie, d'Océanie et d'Amérique passent par des relais à
+      Singapour et aux États-Unis, qui n'en gardent rien, selon le site.
+    mots_cles: [forge Git, Forgejo, Europe, souveraineté, intégration continue, MCP, jeton d'accès]
