@@ -17,7 +17,8 @@
   "use strict";
 
   const calme = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const nombre = new Intl.NumberFormat("fr-FR").format;
+  const enFrancais = new Intl.NumberFormat("fr-FR").format;
+  const nombre = (x) => enFrancais(x).replace("-", "\u2212"); // un vrai signe moins
   const borner = (x, bas, haut) => Math.min(haut, Math.max(bas, x));
 
   function creer(balise, attributs = {}, contenu = "") {
@@ -156,9 +157,10 @@
     cancelAnimationFrame(courses.get(element));
     if (!avance || calme.matches || depart === cible) { element.textContent = nombre(cible); return; }
     const debut = performance.now();
+    const fin = 10 ** (String(cible).split(".")[1] || "").length; // autant de décimales qu'à l'arrivée
     (function suivre(instant) {
       const part = borner((instant - debut) / 700, 0, 1);
-      element.textContent = nombre(Math.round(depart + (cible - depart) * (1 - (1 - part) ** 3)));
+      element.textContent = nombre(Math.round((depart + (cible - depart) * (1 - (1 - part) ** 3)) * fin) / fin);
       if (part < 1) courses.set(element, requestAnimationFrame(suivre));
     })(debut);
   }
