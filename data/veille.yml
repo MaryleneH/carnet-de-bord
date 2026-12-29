@@ -2944,3 +2944,70 @@ liens:
       Les visiteurs d'Asie, d'Océanie et d'Amérique passent par des relais à
       Singapour et aux États-Unis, qui n'en gardent rien, selon le site.
     mots_cles: [forge Git, Forgejo, Europe, souveraineté, intégration continue, MCP, jeton d'accès]
+
+  - url: https://arxiv.org/abs/2612.42483
+    titre: "Agents d'équipe : garder qui a proposé, qui a validé, et qui a le droit de voir"
+    theme: travail-avec-ia
+    type: article scientifique
+    langue: en
+    ajoute_le: 2026-12-29
+    resume: >-
+      Prépublication du 26 décembre 2026, signée par dix-sept personnes, dont
+      Jianxing Liu et Wan Huang (Southwestern University of Finance and
+      Economics, en Chine). C'est une revue de 252 références sur les agents
+      qui aident un groupe, et non une seule personne. Un « agent d'équipe »
+      peut être un seul agent ou plusieurs : ce qui compte, c'est qu'il serve
+      au moins deux personnes dont le travail est lié. Chacune sait des choses
+      que les autres ignorent, n'a pas les mêmes droits, et ne peut pas tout
+      décider. L'article suit six sujets : partager l'information, tenir une
+      mémoire commune, planifier, exécuter, protéger les accès, vérifier le
+      résultat. Son idée centrale : des étapes justes une par une peuvent
+      donner un ensemble faux. Par exemple, l'assistant retrouve une date de
+      livraison, mais ne sait plus qui l'a proposée, ni si quelqu'un l'a
+      approuvée. Deux résultats cités le montrent. Dans une expérience sur 281
+      groupes, un modèle de langue qui anime la discussion fait ressortir plus
+      d'informations, sans gain démontré sur le choix final. Et dans un banc
+      d'essai de près de 5 000 exécutions, une donnée sensible inutile à la
+      tâche apparaît dans 27 % des réponses finales, et dans 69 % des cas si
+      l'on lit aussi les messages entre agents et leur mémoire commune. Quatre
+      questions restent ouvertes : garder le statut d'une décision, répercuter
+      un retrait de droits jusque dans les résumés, compter le travail de
+      relecture laissé aux personnes, et suivre de vraies équipes dans la
+      durée.
+    depots:
+      - nom: hw082/awesome-team-agents
+        quoi: >-
+          la liste compagnon de l'article : des travaux choisis, rangés selon
+          ses six sujets, l'index des 252 références, 21 bancs d'essai, des
+          dépôts de code et de données, et le tableau des preuves. Aucune
+          licence indiquée
+    pourquoi: >-
+      Parce que le graphe du laboratoire [attend la décision d'une
+      personne](/notions/point-de-reprise.md), et que l'article montre ce
+      qu'il faudrait noter s'il y en avait deux : qui a proposé, qui a le
+      droit de dire oui, et sur quelle version. Pour sa prudence aussi. Son
+      tableau I range les preuves selon qui a été observé : de vraies équipes,
+      une seule personne, des utilisateurs simulés, ou des agents entre eux.
+      En face de chaque résultat, il écrit ce que celui-ci ne prouve pas. Je
+      garde ce réflexe pour toutes mes lectures. L'article complète aussi le
+      billet de HalfSerious, déjà dans ma veille, sur la fatigue de qui
+      supervise : l'automatisation ne supprime pas la relecture, elle la
+      déplace. Lecture de statisticienne, en remontant à trois études citées.
+      Les nombres sont bien recopiés, mais il manque parfois leur contexte.
+      Dans les 281 groupes, le bon choix est fait par 23 % des groupes animés
+      par le modèle de langue, et par 31 % des groupes sans animation. Avec 70
+      groupes de chaque côté, l'intervalle à 95 % de l'écart, recalculé avec
+      deux [intervalles de Wilson](/notions/intervalle-de-wilson.md), va de
+      −23 à +6 points : l'expérience ne tranche pas. Pour les fuites, la revue
+      ne dit pas ce que donne un agent seul : 43 % dans la réponse finale.
+      Répartir le travail entre plusieurs agents protège donc mieux la
+      réponse, mais déplace les fuites dans des échanges que l'on relit
+      rarement. Enfin, la revue montre le revers d'un système, Org-Agent, sur
+      un seul modèle de langue : plus de réunions réussies, mais moins de
+      personnes autorisées qui obtiennent leur information. Le tableau
+      d'origine en compare trois : un autre perd sur la confidentialité, et le
+      dernier progresse partout. Deux réserves. La revue ne dit ni où elle a
+      cherché, ni comment elle a trié. Et elle l'écrit elle-même : sur la
+      relecture indépendante et sur les effets à long terme, les preuves
+      obtenues avec des équipes restent limitées.
+    mots_cles: [agents d'équipe, travail à plusieurs, statut d'une décision, mémoire commune, droits d'accès, fuite entre agents, charge de relecture, revue de littérature]
