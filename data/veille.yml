@@ -3011,3 +3011,70 @@ liens:
       relecture indépendante et sur les effets à long terme, les preuves
       obtenues avec des équipes restent limitées.
     mots_cles: [agents d'équipe, travail à plusieurs, statut d'une décision, mémoire commune, droits d'accès, fuite entre agents, charge de relecture, revue de littérature]
+
+  - url: https://github.com/AIEconomist/rustata
+    titre: "Rustata : refaire Stata en Rust avec des agents, en comparant ses résultats à ceux de l'original"
+    theme: agents-de-codage
+    type: dépôt
+    langue: en
+    ajoute_le: 2026-12-30
+    resume: >-
+      Stata est un logiciel de statistique payant, très utilisé par les
+      économistes. Rustata exécute ses programmes sans lui. C'est un moteur
+      libre, écrit en Rust, disponible en ligne de commande, en application de
+      bureau et dans le navigateur. Il est signé Aniket Panjwani, qui écrit
+      aussi la lettre « The AI Economist », et il est public depuis le 27
+      décembre 2026, en version bêta. Il compte plus de 700 000 lignes,
+      écrites pour l'essentiel avec des agents de codage, selon son guide de
+      contribution. Leur juge, c'est l'original. Chaque test lance le même
+      programme dans Stata et dans Rustata, puis compare les données et les
+      estimations. Les résultats de Stata sont enregistrés dans le dépôt, dans
+      2 219 fichiers : on peut donc rejouer la comparaison sans licence. Trois
+      règles encadrent les agents. Observer ce que Stata fait, sans jamais
+      ouvrir son code : c'est la règle de la « salle blanche ». Ne pas
+      retoucher une référence, ni élargir une tolérance, pour faire passer un
+      test. Et s'arrêter avec une erreur plutôt que rendre un nombre faux. Le
+      moteur est aussi essayé sur les programmes de 2 666 articles publiés. Au
+      29 décembre, 1 740 passent la comparaison (65 %), 406 vont au bout sans
+      la passer, et 520 s'arrêtent en route. Sur les 1 392 articles réussis au
+      23 décembre, il va 16 fois plus vite que Stata, en médiane. Environ un
+      quart du corpus, mis à part, reste scellé pour un seul test à l'aveugle.
+    depots:
+      - nom: AIEconomist/rustata
+        quoi: >-
+          le moteur en Rust, son interface, 2 219 résultats de Stata
+          enregistrés comme références, et les règles écrites pour les agents
+          de codage. Version 0.2, bêta 10, sous licence MIT ou Apache 2.0
+    pourquoi: >-
+      Parce que je l'écrivais à propos de Shopify, déjà dans ma veille : pour
+      une étude, le juge serait un jeu de résultats de référence, les tableaux
+      d'études publiées. Rustata le fait, à grande échelle. Encore faut-il
+      [vérifier l'étalon avant de
+      mesurer](/methode.qmd#vérifier-létalon-avant-de-mesurer). Treize modèles
+      de ses tests, refaits en R, retombent sur les références de Stata. Les
+      dix modèles linéaires (effets fixes, grappes, variable instrumentale)
+      concordent à douze chiffres. Les trois probits s'écartent vers le
+      huitième, parce que Stata arrête son calcul au troisième pas : en
+      s'arrêtant au même endroit, on retrouve ses coefficients à quatorze
+      chiffres. Reproduire un résultat, c'est donc aussi reproduire la règle
+      d'arrêt. Pour ces treize-là, l'étalon est bon ; le moteur, lui, reste à
+      essayer. Quatre remarques de statisticienne. Les 65 % sont un score
+      d'entraînement, car ces articles servent à trouver les défauts et à les
+      corriger : le vrai score viendra du quart scellé. Un arrêt se voit, un
+      nombre différent passe inaperçu : c'est le cas de 15 à 19 % des articles
+      allés au bout, selon que l'on y compte ou non 95 articles sans rien à
+      comparer. Les 16 fois ne valent que pour les articles réussis, les
+      autres ne sont pas chronométrés. Enfin, le seuil est large : deux
+      nombres sont dits égaux à 0,01 % près, plus 0,0001. Un coefficient de
+      0,001 peut donc s'écarter de 10 %. Et 1 056 des 1 740 réussites reposent
+      sur un contrôle ajouté, qui lit les coefficients et les variances de la
+      dernière régression, et un résumé des données. Or une erreur type de
+      0,01 a une variance de 0,0001 : un zéro à la place serait accepté. Les
+      tests du dépôt sont, par défaut, au moins mille fois plus stricts. Deux
+      réserves pratiques. Aucun test ne tourne sur GitHub quand on propose un
+      changement : tout repose sur la machine de qui le pousse. Et
+      l'application de bureau comme la version en ligne envoient des rapports
+      d'usage, sans données selon le projet ; on ne peut les couper que dans
+      la première. Pour commencer, une page du site dit quelles commandes d'un
+      programme sont reconnues, sans envoyer le fichier.
+    mots_cles: [Stata, Rust, agents de codage, résultats de référence, réplication d'articles, jeu de test scellé, tolérance numérique, salle blanche]
