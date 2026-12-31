@@ -186,3 +186,12 @@ test_that("l'atelier bis se lit après son chapitre sans déplacer les jalons", 
   expect_identical(escalier(d), escalier(sans))
   expect_identical(indicateurs(d), indicateurs(sans))
 })
+
+test_that("les lignes des tableaux suivent le thème, clair ou sombre", {
+  styles <- paste(readLines(file.path(racine, "styles/carnet.scss"), encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  regle <- regmatches(styles, regexpr("(?s)\nmain\\.content table,.*?\n\\}", styles, perl = TRUE))
+  expect_length(regle, 1)
+  expect_match(regle, "\n  border-color: var(--c-bordure);", fixed = TRUE)
+  # la couleur est définie deux fois : une par thème
+  expect_length(gregexpr("\n +--c-bordure: ", styles)[[1]], 2)
+})
