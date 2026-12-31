@@ -339,9 +339,11 @@
 
   // Amène un élément en haut de l'écran, sous une marge. L'en-tête du site se
   // replie quand on descend, et revient quand on remonte : il faut sa place.
+  // Tout en bas de la page, on ne descend plus : il faut sa place aussi.
   function defilerVers(element, marge = 0) {
     const haut = element.getBoundingClientRect().top - marge;
-    const place = haut < 0 && entete ? entete.offsetHeight : 0;
+    const enBas = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 2;
+    const place = (haut < 0 || enBas) && entete ? entete.offsetHeight : 0;
     window.scrollBy({ top: haut - place, behavior: calme.matches ? "auto" : "smooth" });
   }
 
