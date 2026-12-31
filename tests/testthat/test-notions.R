@@ -133,6 +133,14 @@ test_that("dans un cours à onglets, chaque lien vers une partie la trouve", {
   }
 })
 
+test_that("dans un cours à onglets, un lien complété par Quarto est encore reconnu", {
+  # en ligne, « #lots » devient « https://…/page.html#lots » : chercher les liens
+  # qui commencent par « # » ne trouve plus rien, et la partie visée arrive hors de l'écran
+  script <- paste(readLines(file.path(racine, "notions/pas-a-pas.js"), encoding = "UTF-8"), collapse = "\n")
+  expect_no_match(script, 'a[href^="#"]', fixed = TRUE)
+  expect_match(script, "page(lien.href) !== page(window.location.href)", fixed = TRUE)
+})
+
 test_that("le harness publié a le nombre de lignes annoncé", {
   page <- cours_publies()[["harness-d-agent.md"]]
   script <- tout_extraire(page, "(?s)(?<=```python\n)\"\"\".*?(?=\n```)")
