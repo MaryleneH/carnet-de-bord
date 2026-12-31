@@ -167,6 +167,8 @@ Trois leçons à en tirer :
 
 Ne demandez donc pas un fait à un modèle, petit ou grand : donnez-le-lui. C'est la règle du laboratoire depuis la [première séance](/cours/seance-01-cours.md) : le modèle ne cite aucun chiffre de mémoire.
 
+Ce savoir logé dans les poids s'appelle la [mémoire paramétrique](/notions/memoire-d-agent.md#poids). Le cours Mémoire d'agent la compare à quatorze autres façons de se souvenir.
+
 ## Comment on obtient un petit modèle {#techniques}
 
 La liste énumère des techniques sans dire ce qui les relie. Elles se rangent pourtant bien, selon ce qu'elles changent.

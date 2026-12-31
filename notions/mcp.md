@@ -795,6 +795,8 @@ Ni le protocole ni le modèle ne protègent. L'hôte le peut, et vous aussi. Voi
 4. **Demander un accord avant ce qui sort.** Un appel qui envoie des données ailleurs mérite d'être montré en entier, arguments compris. C'est [la barrière](/notions/harness-d-agent.md#porte) du cours précédent.
 5. **Isoler les serveurs que vous n'avez pas écrits** : un conteneur, un seul dossier, des identifiants à eux, et pas de réseau s'ils n'en ont pas besoin.
 
+Un dernier endroit mérite d'être surveillé : la mémoire de l'agent. Une consigne cachée qui parvient à s'y écrire [agit encore après la fin de la session](/notions/memoire-d-agent.md#empoisonner).
+
 ### L'empreinte, en une vingtaine de lignes {#empreinte}
 
 Le troisième geste est le plus simple à écrire soi-même. Nous l'avons essayé sur notre serveur météo : un premier passage, un second, puis un troisième après avoir changé la description.
