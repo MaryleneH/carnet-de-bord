@@ -692,7 +692,7 @@ Nous n'avons pas touché à la recherche. Nous avons réécrit trois phrases.
 
 La même recherche, « serre température moyenne », trouve cette fois les trois outils. Six tours plus tard, la bonne réponse, avec 73 outils branchés et jamais plus de 1 562 tokens dans la fenêtre.
 
-Les harness du commerce font de même, avec de meilleures recherches. Claude Code, par exemple, ne charge au départ que les noms des outils et les instructions des serveurs. Sa documentation donne aux auteurs de serveurs le conseil que notre essai vient de retrouver : mettre au début de chaque description les mots que le modèle emploiera pour chercher.
+Les harness du commerce font de même, avec de meilleures recherches. Claude Code, par exemple, ne charge au départ que les noms des outils et les instructions des serveurs. Sa documentation donne aux auteurs de serveurs le conseil que notre essai vient de retrouver : mettre au début de chaque description les mots que le modèle emploiera pour chercher. Le cours sur l'[appel d'outils](/notions/appel-d-outils.md#entonnoir) compare deux recherches sur 128 outils, l'une par les mots, l'autre par le sens.
 
 > **Attention.** Charger à la demande ne supprime pas le coût, cela le déplace. Le modèle paie un tour de plus pour chercher, et ne trouve que ce que les descriptions laissent trouver. Chaque outil chargé en route modifie aussi le début du contexte, ce qui peut faire perdre le bénéfice du [cache](/notions/harness-d-agent.md#contexte).
 
