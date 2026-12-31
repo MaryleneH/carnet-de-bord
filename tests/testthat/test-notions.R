@@ -258,3 +258,126 @@ test_that("dans la notion OR-Tools, les chiffres de l'essai se recoupent", {
   # la seconde mesure : trente demandes de chaque côté, aucune ne manque
   expect_identical(rowSums(tableau("Trente demandes nouvelles")[, -1]), c(30, 30))
 })
+
+
+test_that("dans la notion « Appel d'outils », chaque script publié a le nombre de lignes annoncé", {
+  expect_length(lignes_des_scripts(cours_publies()[["appel-d-outils.md"]]), 3)
+})
+
+# Une plage d'étapes, « 1-3 6 », donne les étapes 1, 2, 3 et 6.
+etapes_de <- function(plage) {
+  bornes <- lapply(strsplit(strsplit(plage, " ", fixed = TRUE)[[1]], "-", fixed = TRUE), as.integer)
+  unlist(lapply(bornes, function(b) seq(b[[1]], b[[length(b)]])))
+}
+
+test_that("dans la notion « Appel d'outils », la figure et le tableau comptent les mêmes réponses", {
+  page <- gsub("[\u00a0\u202f]", " ", cours_publies()[["appel-d-outils.md"]])
+  figure <- tout_extraire(page, "(?s)<div class=\"combien\">.*?</figure>")
+  expect_length(figure, 1)
+  camps <- tout_extraire(figure, "(?s)<div class=\"combien-camp\">.*?</ol>")
+  expect_length(camps, 2)
+  tableau <- strsplit(tout_extraire(page, "(?s)\\| 4 au hasard.*?(?=\n\n)"), "\n", fixed = TRUE)[[1]]
+  expect_length(tableau, 6)
+  for (j in seq_along(camps)) {
+    ronds <- tout_extraire(camps[[j]], "<li[^>]*></li>")
+    expect_length(ronds, 128)
+    # un rond plein par bon outil, à chaque étape
+    justes <- integer(6)
+    for (plage in tout_extraire(camps[[j]], "(?<=data-su=\")[^\"]+")) justes[etapes_de(plage)] <- justes[etapes_de(plage)] + 1L
+    suites <- lapply(strsplit(tout_extraire(camps[[j]], "(?<=data-valeurs=\")[^\"]*"), " ", fixed = TRUE), as.integer)
+    expect_identical(suites[[2]], justes)
+    expect_identical(suites[[1]], as.integer(round(100 * justes / 128)))
+    # le tableau donne ces taux, avec leur intervalle de Wilson
+    attendus <- vapply(justes, function(n) {
+      w <- round(100 * wilson(n, 128)[c("borne_basse", "borne_haute")])
+      sprintf("%d %% [%d ; %d]", as.integer(round(100 * n / 128)), as.integer(w[[1]]), as.integer(w[[2]]))
+    }, character(1))
+    cases <- vapply(strsplit(tableau, "|", fixed = TRUE), function(ligne) trimws(ligne[[3 + j]]), character(1))
+    expect_identical(cases, attendus)
+  }
+})
+
+test_that("dans la notion « Appel d'outils », aucun choix ne dépasse ce que la recherche a trouvé", {
+  page <- gsub("[\u00a0\u202f]", " ", cours_publies()[["appel-d-outils.md"]])
+  figure <- tout_extraire(page, "(?s)<ol class=\"entonnoir-voies\">.*?</ol>")
+  expect_length(figure, 1)
+  voies <- tout_extraire(figure, "(?s)<li class=\"entonnoir-voie\".*?</ul></div></li>")
+  expect_length(voies, 3)
+  for (voie in voies) {
+    plafond <- as.numeric(tout_extraire(voie, "(?<=--dans:)[0-9.]+"))
+    choisis <- as.integer(tout_extraire(voie, "(?<=<b>)[0-9]+(?=</b></p>)"))
+    largeurs <- as.numeric(tout_extraire(voie, "(?<=--k:)[0-9.]+"))
+    expect_equal(largeurs, 100 * choisis / 128, tolerance = 1e-3)
+    expect_true(all(largeurs <= plafond))
+  }
+})
+
+test_that("dans la notion « Appel d'outils », les notes de la figure suivent la formule du cours", {
+  page <- gsub("[\u00a0\u202f]", " ", cours_publies()[["appel-d-outils.md"]])
+  figure <- tout_extraire(page, "(?s)<ol class=\"note-copies\">.*?</ol>")
+  expect_length(figure, 1)
+  copies <- tout_extraire(figure, "(?s)<li class=\"note-copie\".*?</p></li>")
+  expect_length(copies, 4)
+  nombres <- t(vapply(copies, function(copie) {
+    as.numeric(gsub("\u2212", "-", gsub(",", ".", tout_extraire(copie, "(?<=>)[^<>]+(?=</b>)"), fixed = TRUE), fixed = TRUE))
+  }, numeric(6), USE.NAMES = FALSE))
+  # format, noms, paramètres, valeurs, note, avantage ; huit points au plus pour deux appels et cinq valeurs
+  notes <- nombres[, 1] + 6 * rowSums(nombres[, 2:4]) / 8 - 3
+  expect_equal(nombres[, 5], notes, tolerance = 0.01)
+  ecart <- sqrt(mean((notes - mean(notes))^2))
+  expect_equal(nombres[, 6], (notes - mean(notes)) / ecart, tolerance = 0.02)
+})
+
+test_that("dans la notion « Appel d'outils », les intervalles des bancs d'essai relus sont ceux de Wilson", {
+  page <- gsub("[\u00a0\u202f]", " ", gsub("**", "", cours_publies()[["appel-d-outils.md"]], fixed = TRUE))
+  lignes <- tout_extraire(page, "(?m)^\\| [^|]+ \\| [0-9]+ sur [0-9]+ \\| [0-9,]+ % \\| [0-9,]+ à [0-9,]+ % \\|$")
+  expect_length(lignes, 5)
+  lus <- t(vapply(lignes, function(ligne) as.numeric(gsub(",", ".", tout_extraire(sub("^\\| [^|]+", "", ligne), "[0-9]+(?:,[0-9]+)?"), fixed = TRUE)), numeric(5), USE.NAMES = FALSE))
+  expect_identical(colSums(lus[1:4, 1:2]), lus[5, 1:2])
+  for (i in seq_len(nrow(lus))) {
+    w <- wilson(lus[i, 1], lus[i, 2])
+    expect_equal(lus[i, 3:5], round(100 * c(lus[i, 1] / lus[i, 2], w[["borne_basse"]], w[["borne_haute"]]), 1))
+  }
+})
+
+test_that("dans la notion « Appel d'outils », la figure des trois jeux d'outils compte juste", {
+  page <- gsub("[\u00a0\u202f]", " ", cours_publies()[["appel-d-outils.md"]])
+  figure <- tout_extraire(page, "(?s)<div class=\"essais\">.*?</figure>")
+  expect_length(figure, 1)
+  suites <- lapply(strsplit(tout_extraire(figure, "(?<=data-valeurs=\")[^\"]*"), " ", fixed = TRUE), as.integer)
+  lignes <- tout_extraire(figure, "(?s)<ol class=\"combien-ronds\".*?</ol>")
+  expect_length(lignes, 6)
+  reussis <- vapply(lignes, function(ligne) {
+    expect_length(tout_extraire(ligne, "<li[^>]*></li>"), 8)
+    # un rond plein par essai réussi, à chaque étape
+    n <- integer(6)
+    for (plage in tout_extraire(ligne, "(?<=data-su=\")[^\"]+")) n[etapes_de(plage)] <- n[etapes_de(plage)] + 1L
+    n
+  }, integer(6), USE.NAMES = FALSE)
+  for (i in 1:6) expect_identical(suites[[1 + i]], reussis[, i])
+  expect_equal(suites[[1]], rowSums(reussis))
+  # le texte donne le même total au départ, et la part des demandes toujours réussies
+  expect_match(page, sprintf("%d réussites sur 48, soit %.0f %%", suites[[1]][[2]], 100 * suites[[1]][[2]] / 48), fixed = TRUE)
+  expect_match(page, sprintf("[pass^8^](#huit-fois) vaut %.0f %%", 100 * mean(reussis[2, ] == 8)), fixed = TRUE)
+})
+
+test_that("dans la notion « Appel d'outils », les causes d'échec et les demandes neuves s'additionnent", {
+  page <- gsub("[\u00a0\u202f]", " ", gsub("**", "", cours_publies()[["appel-d-outils.md"]], fixed = TRUE))
+  # une cause par essai raté
+  rates <- as.integer(tout_extraire(page, "(?<=Nous avons relu les )[0-9]+(?= essais ratés)"))
+  causes <- tout_extraire(page, "(?m)^\\| Il [^|]+ \\| [0-9]+ essais? \\|")
+  expect_length(causes, 5)
+  expect_equal(sum(as.integer(tout_extraire(paste(causes, collapse = "\n"), "[0-9]+(?= essais?)"))), rates)
+  expect_equal(48 - as.integer(tout_extraire(page, "[0-9]+(?= réussites sur 48, soit)")), rates)
+  # la dernière ligne du tableau est la somme des quatre autres
+  neuves <- tout_extraire(page, "(?m)^\\| [^|]+ \\| [0-9]+ sur [0-9]+ \\| [0-9]+ sur [0-9]+ \\|$")
+  expect_length(neuves, 5)
+  lus <- t(vapply(neuves, function(ligne) as.integer(tout_extraire(ligne, "[0-9]+(?= sur)|(?<=sur )[0-9]+")), integer(4), USE.NAMES = FALSE))
+  expect_equal(colSums(lus[1:4, ]), lus[5, ])
+  # deux modèles, deux jeux d'outils : trois demandes, puis leur somme
+  jugees <- tout_extraire(page, "(?m)^\\| [24] milliards, [^|]+ \\| [0-9]+ \\| [0-9]+ \\| [0-9]+ \\| [0-9]+ \\|$")
+  expect_length(jugees, 4)
+  lus <- t(vapply(jugees, function(ligne) as.integer(tout_extraire(sub("^\\| [^|]+", "", ligne), "[0-9]+")), integer(4), USE.NAMES = FALSE))
+  expect_true(all(lus[, 1:3] <= 8))
+  expect_equal(rowSums(lus[, 1:3]), lus[, 4])
+})
