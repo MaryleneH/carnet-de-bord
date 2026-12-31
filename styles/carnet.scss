@@ -3730,6 +3730,245 @@ body .essais-dits code:not(.sourceCode) { padding: 0; font-size: 0.86rem; backgr
   main.content .tableau-serre th { font-size: 0.76rem; }
 }
 
+// Cours sur l'inférence. Corail : ce qui se calcule, ou s'attend. Bleu : ce qui
+// est écrit, ou servi. Lilas : ce que l'on garde. Hachures : payé pour rien.
+.infe { padding: 1.15rem var(--marge) 1.3rem; }
+.infe > .skill-legende { margin-top: 1.1rem; }
+[data-film] .infe .skill-legende li::before { flex: none; }
+.infe .skill-legende :is(.est-perdu, .est-marge)::before, .lots-places .est-perdu, .memoire .est-marge { background: repeating-linear-gradient(135deg, var(--c-gris) 0 2px, transparent 2px 6px); }
+.infe .skill-legende .est-perdu::before, .infe .skill-legende .est-marge::before { box-shadow: inset 0 0 0 1px var(--c-gris); }
+.trois-chiffres :is(.est-bleu, .est-corail) { display: flex; align-items: center; gap: 0.45rem; }
+.trois-chiffres :is(.est-bleu, .est-corail)::before { content: ""; flex: none; width: 1.1rem; height: 4px; border-radius: 2px; background-color: var(--bleu); }
+.trois-chiffres .est-corail::before { background-color: var(--corail); }
+
+// Une règle graduée : --n intervalles, un repère à chaque bout.
+.skill-figure .graduations { display: flex; justify-content: space-between; margin: 0.3rem 0 0; padding-top: 0.4rem; font-size: 0.84rem; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--c-texte-doux); background: linear-gradient(to left, var(--c-bordure-champ) 1px, transparent 1px) left top / calc(100% / var(--n)) 0.35rem repeat-x, linear-gradient(var(--c-bordure-champ), var(--c-bordure-champ)) left top / 1px 0.35rem no-repeat; }
+.graduations li { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.graduations li:first-child { justify-content: flex-start; }
+.graduations li:last-child { justify-content: flex-end; }
+
+// Des pistes : un nom, une barre à l'échelle, une mesure.
+.infe { --noms: 11.5rem; --mesure: 6.2rem; --ecart: 1.1rem; }
+.skill-figure .pistes { display: grid; gap: 0.85rem; }
+.pistes > li { display: grid; grid-template-columns: var(--noms) minmax(0, 1fr) var(--mesure); gap: var(--ecart); align-items: center; }
+.pistes.est-double > li { grid-template-columns: var(--noms) minmax(0, 1fr) var(--mesure) var(--mesure); }
+.pistes b { display: block; font-weight: 700; line-height: 1.25; color: var(--c-titre); }
+.pistes small { display: block; font-size: 0.84rem; font-weight: 400; line-height: 1.35; color: var(--c-texte-doux); }
+.pistes .mesure { text-align: right; white-space: nowrap; }
+.mesure b { font-family: $police-titre; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.skill-figure .pistes-titre { display: flex; justify-content: space-between; gap: var(--ecart); margin: 0 0 0.7rem; font-size: 0.86rem; font-weight: 500; line-height: 1.3; color: var(--c-texte-doux); }
+.pistes-titre span:first-child { flex: 1; padding-left: calc(var(--noms) + var(--ecart)); }
+.pistes-titre span:not(:first-child) { width: var(--mesure); text-align: right; text-wrap: balance; align-self: end; }
+// Le départ d'une histoire : sa ligne laisse la place à la suivante.
+.est-prete .pistes > .est-prelude, .est-prete .pistes > .est-prelude + li { grid-area: 1 / 1; }
+.piste { display: flex; gap: 2px; height: 2.1rem; }
+.piste > i { width: calc(var(--l) * 1%); min-width: 3px; border-radius: 3px; }
+.piste :is(.est-neuf-lu, .est-trajet) { background-color: var(--corail); }
+.piste .est-garde { background-color: var(--c-palier); }
+.piste .est-calcul { background-color: var(--c-gris); }
+.est-neuf .piste > i { animation: derouler 0.7s ease-out both; }
+.skill-figure .graduations.est-pistes { margin: 0.6rem calc(var(--mesure) + var(--ecart)) 0 calc(var(--noms) + var(--ecart)); }
+.skill-figure .graduations.est-pistes.est-double { margin-right: calc(2 * (var(--mesure) + var(--ecart))); }
+
+// Figure : la vie d'une demande.
+.skill-figure .demande-fil { display: grid; gap: 0.6rem; min-height: 9.2rem; align-content: start; margin: 1.2rem 0 1rem; }
+.skill-figure .demande-fil p { position: relative; justify-self: start; max-width: 34rem; padding: 0.65rem 1.1rem 0.75rem; border-radius: 0.3rem 1.2rem 1.2rem 1.2rem; background-color: var(--c-fond-doux); color: var(--c-texte); }
+.skill-figure .demande-fil .de-vous { justify-self: end; border-radius: 1.2rem 1.2rem 0.3rem 1.2rem; font-weight: 600; background-color: var(--c-plein); color: var(--c-sur-plein); }
+.demande-attente { position: absolute; top: 1.35rem; left: 1.1rem; width: 2.1rem; height: 0.5rem; background: radial-gradient(circle, var(--c-texte-doux) 0.24rem, transparent 0.26rem) left / calc(100% / 3) 100%; animation: clignoter 1.4s steps(2, jump-none) 12; }
+.demande-piste { position: relative; height: 2.6rem; margin-top: 2.1rem; border-radius: 4px; background-color: var(--c-fond-doux); }
+.demande-piste > i { position: absolute; inset: 0 auto 0 calc(var(--d) * 1%); width: calc(var(--l) * 1%); }
+.demande-piste .est-lire { border-radius: 4px 0 0 4px; background-color: var(--corail); }
+.demande-piste .est-lire.est-neuf { animation: derouler 1.8s linear both; }
+.demande-piste .est-ecrire { background: linear-gradient(to right, transparent 35%, var(--bleu) 35%) left / calc(100% / var(--n)) 100%; }
+.demande-piste .est-ecrire.est-neuf { animation: derouler 1.6s linear both; }
+.demande-piste .est-repere { width: 0; border-left: 2px solid var(--c-titre); inset-block: -0.5rem; }
+.est-repere span { position: absolute; bottom: calc(100% + 0.1rem); left: 0; font-size: 0.86rem; font-weight: 600; font-style: normal; line-height: 1.2; white-space: nowrap; color: var(--c-titre); transform: translateX(-50%); }
+
+// Figure : ce que regarde le nouveau token.
+.skill-figure .regard-mots { display: flex; flex-wrap: wrap; gap: 0.9rem 0.3rem; align-items: flex-end; }
+.regard-mots li { display: grid; justify-items: center; gap: 0.3rem; }
+.regard-barre { position: relative; width: 100%; min-width: 1.6rem; height: 7.5rem; border-bottom: 2px solid var(--c-bordure-champ); }
+.regard-barre i { position: absolute; inset: auto 15% 0; height: calc(var(--v) * 100%); min-height: 2px; border-radius: 4px 4px 0 0; background-color: var(--corail); transition: height 0.6s ease; }
+.regard-barre b { position: absolute; right: -1rem; bottom: calc(var(--v) * 100% + 0.25rem); left: -1rem; font-size: 0.86rem; font-weight: 700; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; color: var(--c-titre); }
+.regard-mot { padding: 0.25rem 0.55rem 0.32rem; border-radius: 0.55rem; font-weight: 600; line-height: 1.35; white-space: pre; color: var(--c-titre); background-color: var(--c-fond-doux); box-shadow: 0 0 0 1.5px transparent; transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease; }
+.regard-mot.est-actif { background-color: var(--c-surface); box-shadow: 0 0 0 2.5px var(--corail); }
+.regard-mot.est-lu { background-color: var(--corail); color: var(--c-sur-accent); }
+.regard-mot.est-su { background-color: var(--c-palier); color: var(--c-titre); }
+.regard-fin { justify-items: start; }
+.regard-fin > * { grid-area: 1 / 1; }
+.skill-figure .regard-titre { margin: 0 0 0.9rem; font-size: 0.86rem; font-weight: 500; line-height: 1.3; color: var(--c-texte-doux); }
+.skill-figure .regard-mots + .regard-titre { margin: 1.5rem 0 0.6rem; }
+.regard-mot.est-suite { background-color: var(--bleu); color: #FFFFFF; }
+.regard-mot.est-vide { box-shadow: inset 0 0 0 1.5px var(--c-bordure-champ); background-color: transparent; color: var(--c-texte-doux); }
+.skill-figure:not(.est-prete) .est-question { display: none; }
+.skill-figure .regard-suites { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.4rem 0.9rem; align-items: center; min-height: 6rem; max-width: 34rem; }
+.regard-suites li { display: contents; }
+.regard-suites span:first-child { font-weight: 600; color: var(--c-titre); }
+.regard-suites .regard-chance { display: flex; gap: 0.6rem; align-items: center; font-variant-numeric: tabular-nums; }
+.regard-suites i { height: 0.8rem; width: calc(var(--v) * 200%); min-width: 3px; border-radius: 3px; background-color: var(--c-gris); }
+.regard-suites li:first-child i { background-color: var(--bleu); }
+
+// Figure : sans cache, avec cache. Une ligne par passage, une case par token.
+.cache { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6rem; }
+.cache > .skill-legende { grid-column: 1 / -1; }
+.skill-figure :is(.cache-nom, .lots-nom) { font-family: $police-titre; font-size: 1.1rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--c-titre); }
+:is(.cache-nom, .lots-nom) span { margin-left: 0.5rem; font-family: $police-texte; font-size: 0.9rem; font-weight: 400; letter-spacing: 0; color: var(--c-texte-doux); }
+.cache-nom span { display: block; margin-left: 0; }
+.skill-figure :is(.cache-total, .lots-taux) { display: flex; align-items: baseline; gap: 0.6rem; font-size: 0.92rem; line-height: 1.3; color: var(--c-texte-doux); }
+:is(.cache-total, .lots-taux) > b { font-family: $police-titre; font-size: 2.4rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.04em; font-variant-numeric: tabular-nums lining-nums; color: var(--c-titre); }
+.skill-figure .cache-cases { display: grid; gap: 0.3rem; margin-top: 0.7rem; }
+.cache-cases li { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 0.25rem; }
+.cache-cases i { aspect-ratio: 1; border-radius: 4px; }
+.cache-cases .est-calcule { background-color: var(--corail); }
+.cache-cases .est-garde { background-color: var(--c-palier); }
+.cache-cases .est-sorti { box-shadow: inset 0 0 0 2.5px var(--bleu); border-radius: 50%; }
+.cache-cases .est-neuf i { animation: paraitre 0.35s ease-out both; animation-delay: calc(var(--k) * 0.35s); }
+.infe .skill-legende .est-sorti::before { box-sizing: border-box; border: 2.5px solid var(--bleu); border-radius: 50%; background: none; }
+
+// Figure : attendre, au rythme des arrivées. Deux courbes et un objectif.
+.foule-cadre { position: relative; height: 15rem; margin: 1.6rem 0.8rem 2.1rem 3.2rem; border-bottom: 1px solid var(--c-bordure-champ); background: linear-gradient(var(--c-bordure) 1px, transparent 1px) left top / 100% 25% repeat-y; }
+.foule-cadre svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.foule-cadre path { fill: none; stroke: var(--bleu); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.foule-cadre .est-p99 { stroke: var(--corail); }
+.foule-points li { position: absolute; left: var(--x); top: var(--y); width: 0.85rem; height: 0.85rem; margin: -0.425rem; border-radius: 50%; background-color: var(--bleu); box-shadow: 0 0 0 2.5px var(--c-surface); }
+.foule-points .est-p99 { background-color: var(--corail); }
+.foule-points .est-neuf { animation: paraitre 0.5s ease-out both; }
+.skill-figure .foule-objectif { position: absolute; right: 0; bottom: calc(var(--v) * 1%); left: 0; border-top: 2px dashed var(--c-titre); }
+.foule-objectif span { position: absolute; bottom: 0.2rem; left: 0.5rem; padding: 0 0.3rem; font-size: 0.86rem; font-weight: 600; line-height: 1.3; color: var(--c-titre); background-color: var(--c-surface); }
+.foule-axe li { position: absolute; top: calc(100% + 0.5rem); left: calc(var(--v) * 1%); font-size: 0.84rem; line-height: 1.2; white-space: nowrap; color: var(--c-texte-doux); transform: translateX(-50%); }
+
+// Figure : où passent les 80 Go d'une carte.
+.memoire { position: relative; display: flex; height: 5.6rem; margin-top: 1.4rem; border-radius: 0.6rem; overflow: hidden; background-color: var(--c-fond-doux); box-shadow: inset 0 0 0 1.5px var(--c-bordure-champ); }
+.memoire > i { flex: none; width: calc(var(--v) / 80 * 100%); height: 100%; transition: width 0.8s ease; }
+.memoire .est-poids { background-color: var(--bleu); }
+.memoire .est-marge { position: absolute; right: 0; }
+.memoire .est-caches b { display: block; height: 100%; background: linear-gradient(to right, var(--corail) 65%, transparent 65%) left / calc(100% / var(--v, 1)) 100%; }
+
+// Figure : l'autocar et le télésiège. Une colonne par passage.
+.lots { --colonnes: 16; }
+.lots-camp + .lots-camp { margin-top: 1.1rem; }
+.lots-nom + .lots-taux { margin-top: -0.1rem; }
+.skill-figure .lots-places { display: grid; gap: 3px; margin-top: 0.4rem; }
+.lots-places li { display: grid; grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr)); gap: 3px; }
+.lots-places i { display: grid; place-items: center; height: 1.75rem; border-radius: 4px; font-size: 0.9rem; font-weight: 700; font-style: normal; line-height: 1; color: #FFFFFF; background-color: var(--bleu); }
+.lots-places .est-second { background-color: var(--corail); color: var(--c-sur-accent); }
+.lots-places .est-vide { background-color: transparent; }
+.lots-places .est-perdu { background-color: transparent; box-shadow: inset 0 0 0 1px var(--c-gris); }
+.skill-figure .lots-axe { display: grid; grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr)); gap: 3px; margin-top: 0.35rem; font-size: 0.8rem; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; color: var(--c-texte-doux); }
+
+// Figure : une longue question gèle le voisin. Un trait par token reçu.
+.tranche { position: relative; display: block; height: 2.5rem; border-radius: 4px; background-color: var(--c-fond-doux); }
+.tranche svg { position: absolute; inset: 0 0 auto; width: 100%; height: 1.75rem; }
+.tranche path { fill: none; stroke: var(--bleu); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.tranche .est-lire { position: absolute; bottom: 0; left: calc(var(--d) * 1%); width: calc(var(--l) * 1%); height: 0.5rem; border-radius: 3px; background-color: var(--corail); }
+.est-neuf .tranche > * { animation: derouler 1.4s linear both; }
+
+// Figure : réserver, ou donner des pages.
+.pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.6rem; }
+.pages > .skill-legende { grid-column: 1 / -1; }
+.pages .lots-nom span { display: block; margin-left: 0; }
+.skill-figure .pages-cases { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; margin-top: 0.7rem; }
+.pages-cases li { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.45; border-radius: 3px; font-size: 0.8rem; font-weight: 700; line-height: 1; color: var(--c-texte-doux); background-color: var(--c-fond-doux); transition: background-color 0.4s ease; }
+.pages-cases b { grid-area: 1 / 1; }
+.est-reserve .pages-cases li { background: repeating-linear-gradient(135deg, var(--c-gris) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--c-gris); }
+.est-reserve .pages-cases .est-bord { background: var(--c-surface); }
+.pages-cases .est-su, .est-reserve .pages-cases .est-su { background: var(--bleu); box-shadow: none; color: #FFFFFF; }
+.pages-cases .est-lu { background-color: var(--corail); color: var(--c-sur-accent); }
+
+// Figure : un petit modèle propose, le gros vérifie.
+.skill-figure .brouillon-texte { min-height: 2.6rem; margin: 1.3rem 0 0.8rem; font-size: 1.2rem; line-height: 2.05; color: var(--c-titre); }
+.brouillon-texte span { padding: 0.18rem 0 0.26rem; border-bottom: 3px solid transparent; }
+.brouillon-texte .est-garde { border-color: var(--bleu); }
+.brouillon-texte .est-corrige { border-color: var(--corail); }
+.brouillon-texte .est-connu { color: var(--c-texte-doux); }
+.brouillon-texte .est-question { position: absolute; }
+.skill-figure .brouillon-tours { display: grid; }
+.brouillon-tours > li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-height: 3.4rem; }
+.est-prete .brouillon-tours > li { grid-area: 1 / 1; }
+.brouillon-tours b { font-weight: 600; font-size: 0.92rem; color: var(--c-texte-doux); }
+.brouillon-tours span { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem 0.36rem; border-radius: 0.55rem; font-weight: 600; line-height: 1.3; white-space: pre; background-color: var(--c-fond-doux); color: var(--c-titre); }
+.brouillon-tours .est-garde { background-color: var(--bleu); color: #FFFFFF; }
+.brouillon-tours .est-jete { color: var(--c-texte-doux); text-decoration: line-through; box-shadow: inset 0 0 0 1.5px var(--c-bordure-champ); background-color: transparent; }
+.brouillon-tours .est-corrige { background-color: var(--corail); color: var(--c-sur-accent); }
+
+// Figure : payer les heures, vendre les tokens.
+.journee-cadre { position: relative; height: 13rem; margin: 1.7rem 0 0 4.4rem; border-bottom: 1px solid var(--c-bordure-champ); background: linear-gradient(var(--c-bordure) 1px, transparent 1px) left top / 100% 25% repeat-y; }
+.skill-figure .journee-heures { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 100%; }
+.journee-heures li { position: relative; }
+.journee-heures i { position: absolute; right: 0; bottom: 0; left: 0; border-radius: 3px 3px 0 0; }
+.journee-heures :is(.est-paye, .est-lot) { height: calc(var(--v, 0) * 100%); transition: height 0.7s ease; }
+.journee-heures .est-paye { border-radius: 3px 3px 0 0; background: repeating-linear-gradient(135deg, var(--c-gris) 0 2px, transparent 2px 7px); }
+.journee-heures .est-lot { background-color: var(--bleu); }
+.journee-heures .est-utile { height: calc(var(--d) * 100%); background-color: var(--corail); }
+.skill-figure .graduations.est-journee { margin-left: 4.4rem; }
+.infe .skill-legende .est-paye::before { background: repeating-linear-gradient(135deg, var(--c-gris) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--c-gris); }
+
+// Les exercices : chaque série repart de un, et une réponse peut contenir du code.
+.exercices { counter-reset: question; }
+.exercices summary code { white-space: nowrap; }  // une option ne se coupe pas en fin de ligne
+.fiche-question > :is(ul, ol, blockquote, table, .sourceCode, pre) { margin: 0 1.2rem 1.1rem 3.2rem; }
+.fiche-question > :is(ul, ol) { padding: 0 0 0 1.2rem; margin-bottom: 1.1rem; }
+.fiche-question.est-seule > :is(ul, ol, blockquote, table, .sourceCode, pre) { margin-left: 1.2rem; }
+
+@container fiche (max-width: 40rem) {
+  .infe { --noms: 0rem; --mesure: auto; --ecart: 0.5rem; }
+  .pistes > li, .pistes.est-double > li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: end; }
+  .pistes.est-double > li { grid-template-columns: minmax(0, 1fr) auto 4.6rem; }
+  .pistes > li > :is(.piste, .tranche) { grid-area: 2 / 1 / 3 / -1; }
+  .graduations.est-double li:nth-last-child(2) { visibility: hidden; }
+  .pistes .mesure small { margin-right: 0.35rem; }
+  .pistes .mesure { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: flex-start; }
+  .mesure b { font-size: 1.15rem; }
+  .pistes-titre span:first-child { padding-left: 0; }
+  .pistes-titre span:not(:first-child) { width: 4.6rem; }
+  .skill-figure .graduations.est-pistes, .skill-figure .graduations.est-pistes.est-double { margin-inline: 0; }
+  .skill-figure .demande-fil { min-height: 12.5rem; }
+  .cache, .pages { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .cache-cases { max-width: 20rem; }
+  .cache-cases li { gap: 0.18rem; }
+  .lots-places i { height: 1.45rem; font-size: 0.74rem; }
+  .skill-figure .lots-axe { font-size: 0.68rem; }
+  :is(.lots-places li, .lots-axe) { gap: 2px; }
+  .lots-nom span { display: block; margin-left: 0; }
+  .lots-taux > b, .cache-total > b { font-size: 2rem; }
+  .pages-cases li { font-size: 0.68rem; aspect-ratio: 1 / 1.25; }
+  .regard-barre { height: 5.5rem; }
+  .regard-mot { padding-inline: 0.42rem; }
+  .skill-figure .brouillon-texte { min-height: 6.6rem; font-size: 1.05rem; }
+  .brouillon-tours > li { min-height: 6.4rem; align-content: start; }
+  .journee-cadre { height: 11rem; margin-left: 1.4rem; }
+  .skill-figure .graduations.est-journee { margin-left: 1.4rem; }
+  .journee-heures { gap: 1px; }
+  .journee-cadre .fois-hauteurs li:last-child { right: auto; left: -1.4rem; transform: none; }
+  .fiche-question > :is(ul, ol, blockquote, table, .sourceCode, pre), .fiche-question.est-seule > :is(ul, ol, blockquote, table, .sourceCode, pre) { margin-inline: 1.2rem; }
+  // Les tableaux empilés disent, dans chaque bloc, ce que disait l'en-tête.
+  main.content .tab-content :is(.est-symptomes, .est-calculs, .est-chapitres, .est-seances, .est-places) {
+    td { text-align: left !important; }
+    td:first-child { font-weight: 600; color: var(--c-titre); }
+    td:empty { display: none; }
+    td::before { font-size: 0.86rem; color: var(--c-texte-doux); }
+  }
+  main.content .est-symptomes td:nth-child(2)::before { content: "La cause : "; }
+  main.content .est-symptomes td:nth-child(3)::before { content: "Où regarder : "; }
+  main.content .est-symptomes td:nth-child(4)::before { content: "Que faire : "; }
+  main.content .est-calculs td:nth-child(3)::before { content: "Exemple : "; }
+  main.content .est-chapitres td:nth-child(2)::before { content: "D'abord : "; }
+  main.content .est-chapitres td:nth-child(3)::before { content: "Le reste : "; }
+  main.content .est-seances {
+    tr { grid-template-columns: 1.2rem minmax(0, 1fr); }
+    td:nth-child(3) { grid-column: 2; }
+    td:nth-child(3)::before { content: "À savoir expliquer : "; }
+  }
+  main.content .est-places {
+    tr { grid-template-columns: auto minmax(0, 1fr); }
+    td:is(:first-child, :last-child) { grid-column: 1 / -1; }
+    td:nth-child(2)::after { content: " par token"; }
+    td:nth-child(3)::after { content: " pour 128 000"; }
+    td:last-child { color: var(--c-texte-doux); }
+  }
+}
+@media (prefers-color-scheme: dark) { .infe { --bleu: #5B66EE; } }  // assez sombre pour porter un texte blanc
+
 // ── Dépôts ─────────────────────────────────────────────────────────────────
 // Le sommaire : une carte par collection, cliquable tout entière. La couleur de
 // la collection (--c-theme, posée par R) teinte sa tuile, son compteur, son halo
