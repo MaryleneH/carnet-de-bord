@@ -946,6 +946,8 @@ main.content .tab-content table {
   --bs-table-color: var(--c-texte);
   --bs-table-bg: transparent;
   --bs-table-border-color: var(--c-bordure);
+  // Quarto écrit ici un gris clair fixe, presque blanc sur fond sombre.
+  border-color: var(--c-bordure);
   --bs-table-striped-bg: transparent;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums lining-nums;
@@ -4366,7 +4368,6 @@ a.memoires-gif:hover { border-color: var(--c-plein); background-color: var(--c-f
 
 // Des nombres à comparer. Au téléphone, le tableau reste un tableau : chaque
 // colonne garde son titre.
-main.content :is(.tableau-nombres, .est-memo, .est-roles) :is(table, td) { border-color: var(--c-bordure); }
 .tableau-nombres th { vertical-align: bottom; }
 .tableau-nombres td { font-variant-numeric: tabular-nums; }
 @container fiche (max-width: 40rem) {
