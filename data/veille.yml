@@ -3135,3 +3135,58 @@ liens:
       suffit. APM devient utile quand plusieurs projets partagent les mêmes
       skills.
     mots_cles: [gestionnaire de paquets, skills, serveurs MCP, hooks, fichier de verrouillage, empreinte SHA-256, caractères invisibles, chaîne d'approvisionnement]
+
+  - url: https://agentkit.ai/fr
+    titre: "Agentkit : un chatbot à poser sur son site, et ce que ses garde-fous laissent passer"
+    theme: architecture-agents
+    type: outil
+    langue: fr
+    ajoute_le: 2026-12-31
+    resume: >-
+      Un service payant pour ajouter un chatbot à un site web, sans écrire de
+      code. On lui donne les pages du site, des fichiers, ou des questions avec
+      leur réponse. Puis on colle une ligne de script dans ses pages. Il répond
+      aussi sur Instagram, sur WhatsApp et par e-mail. Le modèle se choisit
+      parmi cinq à neuf selon l'offre, chez OpenAI, Anthropic ou Google. Après
+      coup, un autre modèle, Jev, note chaque réponse de 0 à 1. Une réponse
+      coûte un crédit : 50 par mois dans l'offre gratuite, de 2 000 à 40 000
+      dans les offres payantes, entre 30 et 400 dollars par mois. L'éditeur
+      héberge tout. Seuls le SDK, la ligne de commande et le serveur MCP sont
+      libres. À ne pas confondre avec l'AgentKit d'OpenAI, une boîte à outils
+      pour développeurs, sans lien avec ce service. OpenAI en a d'ailleurs fermé
+      l'éditeur visuel, Agent Builder, le 30 novembre 2026.
+    depots:
+      - nom: agikits/agentkit-cli
+        quoi: >-
+          le SDK, la ligne de commande et le serveur MCP d'Agentkit, pour
+          gérer ses chatbots depuis un terminal ou un assistant. Installé sur
+          sa machine, le serveur MCP démarre en lecture seule ; écrire,
+          supprimer et exporter s'autorisent un par un.
+          TypeScript, Node.js 22 ou plus, licence MIT
+    pourquoi: >-
+      Parce que c'est un RAG vendu clés en main, et que sa documentation apprend
+      à juger ce genre d'offre. Le site promet un agent « entraîné en quelques
+      minutes ». Rien n'est entraîné. À chaque question, le service [cherche les
+      bons passages](https://agentkit.ai/fr/docs/chatbot/sources) et les donne
+      au modèle, qui ne change pas. La page que je garde est celle des
+      [garde-fous](https://agentkit.ai/fr/docs/security/guardrails) : elle dit
+      franchement ce qu'ils laissent passer. Ils n'examinent que les 8 000
+      premiers caractères d'un message, alors que le modèle le lit en entier.
+      Une consigne placée plus loin leur échappe. S'ils tombent en panne,
+      l'agent répond quand même. Et dans la fenêtre de discussion, quand ils
+      signalent une réponse, le visiteur l'a déjà lue. Voilà trois questions à
+      poser à tout produit de ce type. Le serveur MCP, lui, sépare bien les
+      droits, et prévient l'assistant que les conversations des visiteurs ne
+      sont pas un texte sûr. C'est l'esprit de [« Ce qui protège
+      »](/notions/mcp.md#parades). Attention à la version en ligne : elle coche
+      l'écriture d'avance. Mes réserves. Je ne l'ai pas essayé : tout vient de
+      la documentation, et du code de la partie libre. Ni les conditions
+      d'utilisation ni la politique de confidentialité ne nomment la société, ni
+      le droit qui s'applique. La seconde dit envoyer les conversations à OpenAI
+      et à Anthropic, mais pas à Google, dont le service propose pourtant les
+      modèles. Pour le laboratoire, ce serait non. Contre les inventions, la
+      documentation conseille d'abord d'écrire au modèle de ne répondre qu'à
+      partir de ses sources. C'est une consigne, pas une garantie. Chez moi, [le
+      code vérifie chaque
+      chiffre](/methode.qmd#le-code-garantit-les-chiffres-lhumain-le-sens).
+    mots_cles: [chatbot, RAG, garde-fous, injection de prompt, service hébergé, serveur MCP, Jev, AgentKit d'OpenAI]
