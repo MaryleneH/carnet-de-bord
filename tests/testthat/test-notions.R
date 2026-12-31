@@ -517,3 +517,115 @@ test_that("dans la notion « Inférence », les calculs des exercices sont juste
   dit(sprintf("une API coûte %s dollars", virgule(api, 1)))
   dit(sprintf("le prix de %.0f dimanches d'API", 299 / api))
 })
+
+# Le cours « Mémoire d'agent », espaces insécables ramenées à des espaces simples.
+cours_memoire <- function() gsub("[\u00a0\u202f]", " ", gsub("&nbsp;|&#8239;", " ", cours_publies()[["memoire-d-agent.md"]]))
+figure_memoire <- function(classe) {
+  figure <- tout_extraire(cours_memoire(), sprintf("(?s)<div class=\"%s\">.*?</figure>", classe))
+  expect_length(figure, 1)
+  figure
+}
+nombre <- function(texte) as.numeric(gsub(",", ".", texte, fixed = TRUE))
+
+test_that("dans la notion « Mémoire d'agent », chaque case du tableau mène à sa fiche, avec la même scène", {
+  page <- cours_memoire()
+  tableau <- tout_extraire(page, "(?s)<figure [^>]*data-film=\"boucle\">.*?</figure>")[[1]]
+  rangees <- tout_extraire(tableau, "(?s)<div class=\"est-(?:ou|quoi|soin)\">.*?</ul>")
+  expect_length(rangees, 3)
+  scene <- "(?s)<svg class=\"scene\".*?</svg>"
+  for (rangee in rangees) expect_length(tout_extraire(rangee, scene), 5)
+  liens <- tout_extraire(tableau, "(?<=href=\"#)[a-z0-9-]+")
+  expect_length(unique(liens), 15)
+  dessins <- tout_extraire(tableau, scene)
+  for (j in seq_along(liens)) {
+    fiche <- sub(sprintf("(?s).*\\{#%s\\}\n(.*?)\n(?:#|\\[).*", liens[[j]]), "\\1", page, perl = TRUE)
+    expect_identical(tout_extraire(fiche, scene), dessins[[j]], info = liens[[j]])
+  }
+})
+
+test_that("dans la notion « Mémoire d'agent », chaque mouvement dessiné est décrit, et l'inverse", {
+  feuille <- paste(readLines(file.path(racine, "notions/memoire/mouvements.css"), encoding = "UTF-8"), collapse = "\n")
+  expect_match(cours_memoire(), "memoire/mouvements.css", fixed = TRUE)
+  expect_setequal(unique(tout_extraire(cours_memoire(), "(?<=animation-name:)[a-z0-9-]+")), tout_extraire(feuille, "(?<=@keyframes )[a-z0-9-]+"))
+})
+
+test_that("dans la notion « Mémoire d'agent », le GIF à télécharger tourne sans fin", {
+  expect_match(cours_memoire(), "href=\"memoire/quinze-memoires.gif\"", fixed = TRUE)
+  fichier <- file.path(racine, "notions/memoire/quinze-memoires.gif")
+  octets <- readBin(fichier, "raw", file.size(fichier))
+  expect_identical(rawToChar(octets[1:6]), "GIF89a")
+  # largeur et hauteur, sur deux octets chacune, le plus petit d'abord
+  expect_equal(as.integer(octets[7:10]) %*% matrix(c(1, 256, 0, 0, 0, 0, 1, 256), 4), matrix(c(1080, 1350), 1))
+  # le bloc qui demande la répétition, avec zéro pour « sans fin »
+  boucle <- grepRaw("NETSCAPE2.0", octets, fixed = TRUE)
+  expect_length(boucle, 1)
+  expect_identical(octets[boucle + 11:15], as.raw(c(3, 1, 0, 0, 0)))
+})
+
+test_that("dans la notion « Mémoire d'agent », le programme affiché est celui que l'on télécharge", {
+  page <- cours_publies()[["memoire-d-agent.md"]]
+  programme <- readLines(file.path(racine, "notions/memoire/memoire.py"), encoding = "UTF-8")
+  expect_true(grepl(paste0("```python\n", paste(programme, collapse = "\n"), "\n```"), page, fixed = TRUE))
+  expect_match(cours_memoire(), sprintf("## Une mémoire en %d lignes", length(programme)), fixed = TRUE)
+  for (fichier in c("memoire.py", "notes.py", "essais.py")) expect_match(page, sprintf("](memoire/%s)", fichier), fixed = TRUE)
+})
+
+test_that("dans la notion « Mémoire d'agent », la figure des résumés compte les traits qu'elle dessine", {
+  lignes <- tout_extraire(figure_memoire("codes est-soin"), "(?s)<li class=\"est-lu\".*?</li>")
+  expect_length(lignes, 5)
+  for (ligne in lignes) {
+    expect_length(tout_extraire(ligne, "<i[ >]"), 60)
+    gardes <- length(tout_extraire(ligne, "<i class=\"est-garde\""))
+    expect_equal(nombre(tout_extraire(ligne, "(?<=<b>)[0-9]+(?=</b>)"))[[1]], gardes)
+  }
+})
+
+test_that("dans la notion « Mémoire d'agent », l'oubli suit la formule du cours", {
+  notes <- tout_extraire(figure_memoire("fane est-soin"), "(?s)<li class=\"est-.*?</li>")
+  expect_length(notes, 3)
+  for (note in notes) {
+    usages <- round(30 * nombre(tout_extraire(note, "(?<=<i style=\"--x: )[0-9.]+")))
+    suites <- suites_de(note)
+    # la note vaut e^(-t/S) : t compte les jours depuis le dernier usage, S les usages, plus un
+    passes <- lapply(suites[[1]], function(jour) usages[usages <= jour])
+    reste <- mapply(function(jour, vus) exp(-(jour - max(0, vus)) / (1 + length(vus))), suites[[1]], passes)
+    expect_true(all(abs(suites[[2]] - reste) < 0.0051))
+  }
+})
+
+test_that("dans la notion « Mémoire d'agent », les barres ont la longueur de leur nombre", {
+  lignes <- tout_extraire(figure_memoire("chaine est-ou"), "(?s)<li data-actif.*?</li>")
+  expect_length(lignes, 6)
+  for (ligne in lignes) expect_equal(nombre(tout_extraire(ligne, "(?<=--part: )[0-9.]+")) * 12, nombre(tout_extraire(ligne, "[0-9]+(?=</b></li>)")), tolerance = 1e-3)
+  # vingt-quatre faits, lus deux fois : la figure redit le tableau
+  barres <- tout_extraire(figure_memoire("dates est-quoi"), "<li style=\"--part: [0-9.]+\">.*?</li>")
+  parts <- vapply(barres, function(b) nombre(tout_extraire(b, "(?<=--part: )[0-9.]+")), numeric(1), USE.NAMES = FALSE)
+  comptes <- vapply(barres, function(b) nombre(tout_extraire(b, "[0-9]+(?=</b>)")), numeric(1), USE.NAMES = FALSE)
+  expect_equal(parts * 24, comptes, tolerance = 1e-3)
+  fiche <- sub("(?s).*\\{#temporelle\\}(.*?)\n### .*", "\\1", cours_memoire(), perl = TRUE)
+  tableau <- tout_extraire(fiche, "(?m)^\\| [^|]+ \\| \\**[0-9]+\\** \\| \\**[0-9]+\\** \\|$")
+  lus <- t(vapply(tableau, function(l) nombre(tout_extraire(l, "[0-9]+")), numeric(2), USE.NAMES = FALSE))
+  expect_equal(nrow(lus), 5)
+  expect_equal(comptes, as.vector(t(lus[c(1, 3, 4), ])))
+})
+
+test_that("dans la notion « Mémoire d'agent », la machine accepte et refuse ce que la figure montre", {
+  figure <- figure_memoire("gestes est-quoi")
+  cas <- tout_extraire(figure, "(?s)<li data-actif.*?</li>")
+  expect_length(cas, 4)
+  for (un in cas) {
+    gestes <- tout_extraire(un, "<i class=\"est-(?:fait|refuse)\">[0-9]</i>")
+    rang <- nombre(tout_extraire(un, "[0-9](?=</i>)"))
+    dit <- sub(".*est-([a-z]+).*", "\\1", gestes)
+    faits <- 0
+    for (j in seq_along(rang)) {
+      # un geste déjà fait n'est plus proposé
+      expect_gt(rang[[j]], faits)
+      attendu <- if (rang[[j]] == faits + 1) "fait" else "refuse"
+      expect_identical(dit[[j]], attendu)
+      if (attendu == "fait") faits <- faits + 1
+    }
+    expect_equal(faits, 6)
+    expect_equal(nombre(tout_extraire(un, "(?<=<b>)[0-9]+(?=</b> <span>refus)")), sum(dit == "refuse"))
+  }
+})
