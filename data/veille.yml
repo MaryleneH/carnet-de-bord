@@ -60,6 +60,13 @@ themes:
       Comment se fabrique un grand modèle de langue : son architecture, son
       entraînement, et sa répartition sur de nombreux GPU.
 
+  - id: inference-modeles
+    titre: Inférence des modèles
+    couleur: bleu
+    description: >-
+      Faire tourner un modèle déjà entraîné : la mémoire qu'il occupe, sa
+      vitesse, son prix, et les moteurs qui le servent à plusieurs personnes.
+
   - id: interpretabilite
     titre: Interprétabilité
     couleur: violet
@@ -3190,3 +3197,47 @@ liens:
       code vérifie chaque
       chiffre](/methode.qmd#le-code-garantit-les-chiffres-lhumain-le-sens).
     mots_cles: [chatbot, RAG, garde-fous, injection de prompt, service hébergé, serveur MCP, Jev, AgentKit d'OpenAI]
+
+  - url: https://handbook.modular.com/
+    titre: "LLM Inference Handbook : faire tourner un modèle de langue, du premier token à la facture"
+    theme: inference-modeles
+    type: documentation
+    langue: en
+    ajoute_le: 2026-12-31
+    resume: >-
+      Un guide gratuit et ouvert sur l'inférence : ce qui se passe entre une
+      question et sa réponse, une fois le modèle entraîné. Il compte 59 pages,
+      en sept chapitres : les bases, le choix du modèle et de la carte, la
+      quantification, les réglages, l'optimisation, l'exploitation, et les
+      noyaux de calcul des cartes graphiques. Il explique comment mesurer un
+      service, combien de mémoire il lui faut, comment plusieurs personnes
+      partagent une même carte, et ce que coûte un million de tokens. Et 24
+      outils à manipuler accompagnent le texte : un calculateur de mémoire, un
+      simulateur de lots, un pas-à-pas du décodage. Il est tenu à jour : sa
+      dernière modification date du 29 décembre 2026. Il est publié par
+      Modular, qui vend un moteur d'inférence, MAX, et qui appartient à
+      Qualcomm depuis juillet 2026.
+    depots:
+      - nom: modular/llm-inference-handbook
+        quoi: >-
+          le texte et les outils du guide LLM Inference Handbook, pour le lire
+          sur sa machine ou proposer une correction. Markdown et TypeScript,
+          avec Docusaurus, licence Apache 2.0
+    pourquoi: >-
+      Parce que je veux comprendre ce qui se passe quand un modèle répond, et
+      que c'est la meilleure vue d'ensemble que je connaisse. J'en garde une
+      règle de poche : pour une personne seule, la vitesse d'écriture ne dépasse
+      guère le débit de la mémoire divisé par la taille du modèle. Elle dit,
+      avant de le télécharger, s'il sera supportable sur mon ordinateur. Mes
+      réserves. L'éditeur recommande souvent son propre moteur : les
+      explications sont solides, les comparaisons de produits se vérifient. Et
+      le guide va parfois trop vite. Il présente Ollama comme incapable de
+      servir plusieurs demandes à la fois : un réglage le permet. Il conseille
+      GenAI-Perf pour mesurer : NVIDIA ne le développe plus, et renvoie vers
+      AIPerf. Il écrit qu'une carte ne peut pas lire et écrire en même temps,
+      puis explique ailleurs comment elle le fait. Le carnet en a tiré un cours,
+      [« Inférence »](/notions/inference.md) : ces idées y sont refaites sur un
+      ordinateur ordinaire, sans carte graphique, avec des figures, quatre
+      petits programmes et des exercices. Les points où le guide va trop vite y
+      sont [réunis](/notions/inference.md#trop-vite).
+    mots_cles: [inférence, cache KV, lots continus, quantification, décodage spéculatif, premier token, prix d'un token, GPU]
