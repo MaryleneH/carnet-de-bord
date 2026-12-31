@@ -381,3 +381,131 @@ test_that("dans la notion « Appel d'outils », les causes d'échec et les deman
   expect_true(all(lus[, 1:3] <= 8))
   expect_equal(rowSums(lus[, 1:3]), lus[, 4])
 })
+
+# Le cours « Inférence », espaces insécables ramenées à des espaces simples.
+cours_inference <- function() gsub("[\u00a0\u202f]", " ", gsub("&nbsp;|&#8239;", " ", cours_publies()[["inference.md"]]))
+
+test_that("dans la notion « Inférence », chaque programme affiché est celui que l'on télécharge", {
+  page <- cours_publies()[["inference.md"]]
+  annonces <- c(moteur = "Le nôtre fait %d lignes", mesurer = "Notre programme de mesure fait %d lignes",
+                combien = "Le programme `combien.py`, %d lignes", lots = "Le programme `lots.py`, %d lignes")
+  for (nom in names(annonces)) {
+    programme <- readLines(file.path(racine, "notions", "inference", paste0(nom, ".py")), encoding = "UTF-8")
+    expect_true(grepl(paste0("```python\n", paste(programme, collapse = "\n"), "\n```"), page, fixed = TRUE), info = nom)
+    expect_match(page, sprintf(annonces[[nom]], length(programme)), fixed = TRUE)
+    expect_match(page, sprintf("](inference/%s.py)", nom), fixed = TRUE)
+  }
+})
+
+test_that("dans la notion « Inférence », la place du cache suit la formule du cours", {
+  lignes <- tout_extraire(cours_inference(), "(?m)^\\| [^|]+ \\| [0-9]+ Kio \\| [0-9,]+ Go \\|")
+  expect_length(lignes, 4)
+  lus <- t(vapply(lignes, function(ligne) as.numeric(gsub(",", ".", tout_extraire(ligne, "[0-9,]+(?= Kio| Go)"), fixed = TRUE)), numeric(2), USE.NAMES = FALSE))
+  # 2 × couches × têtes gardées × taille d'une tête × 2 octets ; pour la MLA, un résumé de 576 nombres par couche
+  octets <- c(2 * 80 * 8 * 128 * 2, 2 * 36 * 8 * 128 * 2, 2 * 8 * 4 * 256 * 2, 61 * 576 * 2)
+  expect_equal(lus[, 1], round(octets / 1024))
+  expect_equal(lus[, 2], round(octets * 128000 / 1e9, 1))
+})
+
+# Les suites de nombres d'une figure, dans l'ordre où elles sont écrites.
+suites_de <- function(figure) lapply(strsplit(tout_extraire(figure, "(?<=data-valeurs=\")[^\"]*"), " ", fixed = TRUE), as.numeric)
+
+test_that("dans la notion « Inférence », la figure des 80 Go compte juste", {
+  figure <- tout_extraire(cours_inference(), "(?s)<div class=\"infe loger\">.*?</figure>")
+  expect_length(figure, 1)
+  suites <- suites_de(figure)
+  bits <- c(16, 8, 8)
+  poids <- 8190735360 * bits / 8 / 1e9
+  cache <- 2 * 36 * 8 * 128 * c(2, 2, 1) * 2000 / 1e9
+  expect_equal(suites[[1]][5:7], round(poids, 1))
+  expect_equal(suites[[3]][5:7], floor((80 * 0.9 - poids) / cache))
+  # et le corrigé qui s'en sert donne le même nombre de conversations
+  expect_match(cours_inference(), sprintf("%d conversations à la fois", suites[[3]][5]), fixed = TRUE)
+})
+
+test_that("dans la notion « Inférence », le planning des lots écrit tous les tokens, et eux seuls", {
+  figure <- tout_extraire(cours_inference(), "(?s)<div class=\"infe lots\".*?</figure>")
+  expect_length(figure, 1)
+  camps <- tout_extraire(figure, "(?s)<ol class=\"lots-places\".*?</ol>")
+  expect_length(camps, 2)
+  suites <- suites_de(figure)
+  passages <- c(16, 10)
+  for (j in 1:2) {
+    lettres <- table(tout_extraire(camps[[j]], "(?<=>)[A-H](?=</i>)"))
+    expect_equal(as.vector(lettres[LETTERS[1:8]]), c(3, 9, 2, 5, 4, 7, 2, 3))
+    expect_length(tout_extraire(camps[[j]], "<i "), 4 * passages[[j]])
+    expect_equal(tail(suites[[j]], 1), round(100 * 35 / (4 * passages[[j]])))
+  }
+})
+
+test_that("dans la notion « Inférence », la figure du cache compte les cases qu'elle dessine", {
+  figure <- tout_extraire(cours_inference(), "(?s)<div class=\"infe cache\">.*?</figure>")
+  expect_length(figure, 1)
+  camps <- tout_extraire(figure, "(?s)<ol class=\"cache-cases\".*?</ol>")
+  suites <- suites_de(figure)
+  # huit tokens de question, six passages : tout relire, ou lire la question puis un token à la fois
+  attendus <- c(sum(8 + 0:5), 8 + 5)
+  for (j in 1:2) {
+    expect_length(tout_extraire(camps[[j]], "est-calcule"), attendus[[j]])
+    expect_equal(tail(suites[[j]], 1), attendus[[j]])
+  }
+})
+
+test_that("dans la notion « Inférence », chacun reçoit sa part du débit mesuré", {
+  lignes <- tout_extraire(cours_inference(), "(?m)^\\| [0-9]+ \\| [0-9,]+ \\| [0-9,]+ \\|$")
+  expect_length(lignes, 6)
+  lus <- t(vapply(lignes, function(ligne) as.numeric(gsub(",", ".", tout_extraire(ligne, "[0-9,]+"), fixed = TRUE)), numeric(3), USE.NAMES = FALSE))
+  expect_equal(lus[, 1], 2^(0:5))
+  expect_true(all(abs(lus[, 2] / lus[, 1] - lus[, 3]) < 0.08))
+  expect_true(all(diff(lus[, 2]) > 0) && all(diff(lus[, 3]) <= 0))
+})
+
+test_that("dans la notion « Inférence », le prix d'un token suit la part des heures qui servent", {
+  figure <- tout_extraire(cours_inference(), "(?s)<div class=\"infe journee\">.*?</figure>")
+  expect_length(figure, 1)
+  demande <- 4 * as.numeric(tout_extraire(figure, "(?<=<li style=\"--d: )[0-9.]+"))
+  expect_length(demande, 24)
+  suites <- suites_de(figure)
+  heures <- c(4 * 24, sum(pmax(1, ceiling(demande - 1e-6))), sum(ceiling(demande - 1e-6)))
+  expect_equal(suites[[1]][2:4], heures)
+  utile <- c(sum(demande) / heures, 1)
+  expect_equal(suites[[2]][2:5], round(100 * utile))
+  # une carte pleine : 47,76 dollars de l'heure pour huit, 10 000 tokens par seconde pour huit
+  expect_equal(suites[[3]][2:5], round(47.76 * 1e6 / (10000 * 3600) / utile, 2))
+})
+
+test_that("dans la notion « Inférence », un serveur à plusieurs places partage ce qu'il a déjà lu", {
+  commandes <- tout_extraire(cours_inference(), "(?m)^llama-server .*$")
+  expect_gte(length(commandes), 1)
+  a_places <- grepl(" -np ", commandes, fixed = TRUE)
+  # sans cette option, chaque place relit les consignes : l'attente médiane passe de 0,4 à 15 secondes
+  expect_true(all(grepl(" --kv-unified", commandes[a_places], fixed = TRUE)))
+})
+
+test_that("dans la notion « Inférence », les calculs des exercices sont justes", {
+  page <- cours_inference()
+  dit <- function(phrase) expect_match(page, phrase, fixed = TRUE)
+  virgule <- function(x, d) formatC(x, format = "f", digits = d, decimal.mark = ",")
+  dit(sprintf("1,2 + 249 × 0,04 = %s secondes", virgule(1.2 + 249 * 0.04, 1)))
+  dit(sprintf("a %.0f %% de chances", 100 * (1 - 0.99^100)))
+  tau <- (1 - 0.7^5) / 0.3
+  dit(sprintf("= %s tokens par tour", virgule(tau, 2)))
+  dit(sprintf("Le gain est de %s", virgule(tau / 1.4, 2)))
+  dit(sprintf("tombe à %s", virgule((1 - 0.3^5) / 0.7 / 1.4, 2)))
+  dit(sprintf("98 ÷ (98 + 47) = %s", virgule(98 / (98 + 47), 2)))
+  # quatre cartes de 80 Go, un dixième de marge, un modèle de 30 Go : copié quatre fois, ou coupé en quatre
+  dit(sprintf("quatre copies laissent %d Go aux caches, un modèle coupé en quatre en laisse %d", 4 * (80 * 0.9 - 30), 4 * 80 * 0.9 - 30))
+  lus <- 10000 + 1000 * (1:20)
+  dit(sprintf("En tout, %s.", format(sum(lus), big.mark = " ")))
+  dit(sprintf("= %s : cinq fois moins", format(30000 * 1.25 + (sum(lus) - 30000) * 0.1, big.mark = " ")))
+  dit(sprintf("soit %s par seconde", format(round(6 / 0.5 * 1e6 / 3600), big.mark = " ")))
+  # le même début rangé une seule fois : 1 422 tokens pour tous, 83 pour chacun
+  dit(sprintf("il n'en faut plus que %s", virgule((1422 + 10 * 83) * 147456 / 1e9, 1)))
+  # le projet : dix conversations de 1 505 tokens, un modèle de 2,5 Go, une carte qui livre 448 Go par seconde
+  caches <- 10 * (1445 + 60) * 147456 / 1e9
+  dit(sprintf("à 144 Kio par token : %s Go", virgule(caches, 1)))
+  dit(sprintf("cela fait %.0f passages par seconde", 448 / (2.5 + caches)))
+  api <- 6000 * (1445 + 60) * 0.5 / 1e6
+  dit(sprintf("une API coûte %s dollars", virgule(api, 1)))
+  dit(sprintf("le prix de %.0f dimanches d'API", 299 / api))
+})
