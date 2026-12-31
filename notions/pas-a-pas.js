@@ -375,9 +375,14 @@
     lien.addEventListener("click", () => { if (onglets.getBoundingClientRect().top < 0) defilerVers(onglets); });
   });
 
+  // En ligne, Quarto complète l'adresse de chaque lien : « #lots » devient
+  // « https://…/page.html#lots ». On compare donc les pages, pas le texte du lien.
+  const page = (adresse) => adresse.split("#")[0];
   document.addEventListener("click", (clic) => {
-    const lien = clic.target.closest('main a[href^="#"]:not([role="tab"])');
-    const cible = lien && document.getElementById(decodeURIComponent(lien.hash.slice(1)));
+    if (clic.ctrlKey || clic.metaKey || clic.shiftKey) return; // ouvrir dans un autre onglet du navigateur reste permis
+    const lien = clic.target.closest('main a[href*="#"]:not([role="tab"])');
+    if (!lien || page(lien.href) !== page(window.location.href)) return;
+    const cible = document.getElementById(decodeURIComponent(lien.hash.slice(1)));
     if (!cible || !onglets.contains(cible)) return;
     clic.preventDefault();
     window.history.pushState(null, "", lien.hash);
