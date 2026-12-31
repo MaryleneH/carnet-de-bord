@@ -114,7 +114,7 @@ La formule est un plafond : nous en atteignons d'un tiers à la moitié. Elle do
 
 **Est-ce assez rapide ?** Un adulte lit en silence environ 4 mots par seconde ([Brysbaert, 2019](https://biblio.ugent.be/publication/8647789), sur des textes en anglais), et un mot français demande environ 1,5 token. Pour écrire aussi vite qu'on lit, il faut donc 6 tokens par seconde. Sur cette machine, la limite passe entre le 4B et le 9B : c'est là que s'arrête « petit », pour elle.
 
-**Pourquoi lire est-il huit à quatorze fois plus rapide ?** Un seul passage sur les paramètres sert à tout un paquet de tokens, alors que l'écriture demande un passage par token. C'est la règle de la [séance 1](/cours/seance-01-cours.md#chapitre-11) : lire est bon marché, écrire est cher.
+**Pourquoi lire est-il huit à quatorze fois plus rapide ?** Un seul passage sur les paramètres sert à tout un paquet de tokens, alors que l'écriture demande un passage par token. C'est la règle de la [séance 1](/cours/seance-01-cours.md#chapitre-11) : lire est bon marché, écrire est cher. Le cours [Inférence](/notions/inference.md#lire-ecrire) le démontre, chiffres et programme à l'appui.
 
 **Le moteur compte autant que la taille.** Le même fichier 2B écrit 20 tokens par seconde avec la version officielle de llama.cpp, qui reconnaît le processeur, et 4,5 avec un paquet compilé pour n'importe quelle machine. Si un petit modèle vous paraît lent, regardez d'abord son moteur.
 
@@ -265,7 +265,7 @@ La lecture résiste mieux : même en 2 bits, aucun fichier testé ne descend sou
 
 Dans notre essai « en lisant », chaque question commence par la même table. Le moteur garde ce qu'il en a tiré : avec le 4B, la première question demande 9 secondes de lecture, les suivantes 0,65. Sur les 93 questions, il n'a relu que 4 % des tokens envoyés.
 
-La règle pratique : **d'abord ce qui ne change pas, la question à la fin.** Un mot modifié au début, et tout ce qui le suit est à relire.
+La règle pratique : **d'abord ce qui ne change pas, la question à la fin.** Un mot modifié au début, et tout ce qui le suit est à relire. Ce que contient ce cache, la place qu'il prend et ce qui l'annule : c'est dans le cours [Inférence](/notions/inference.md#reutiliser).
 
 ## Quand choisir un SLM
 

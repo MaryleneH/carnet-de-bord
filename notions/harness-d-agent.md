@@ -234,7 +234,7 @@ Hermes paie surtout ses outils : 21 descriptions, 9 900 tokens, soit 470 par out
 
 Avec un grand modèle en ligne, cette lecture se remarque à peine. Avec un petit modèle sur votre ordinateur, elle décide de tout. Heureusement, elle n'a lieu qu'une fois : tant que le début du texte reste le même, le moteur le garde en cache.
 
-> **Attention.** Le cache exige un début identique, au token près. Une heure affichée dans la consigne, des outils listés dans un autre ordre, et tout est à relire.
+> **Attention.** Le cache exige un début identique, au token près. Une heure affichée dans la consigne, des outils listés dans un autre ordre, et tout est à relire. Le cours [Inférence](/notions/inference.md#reutiliser) montre pourquoi.
 
 ### Quand la fenêtre se remplit
 
