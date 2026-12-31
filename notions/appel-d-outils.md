@@ -101,7 +101,7 @@ Observation : 31 °C
 Chez les cactus, il fait [Relevés(cactus) → 31 °C] 31 °C.
 ```
 
-**En JSON**, la forme la plus courante aujourd'hui. Le modèle remplit un formulaire, décrit d'avance par un schéma.
+**En JSON**, la forme la plus courante aujourd'hui. Le modèle remplit un formulaire, décrit d'avance par un schéma. Un moteur peut même lui interdire d'en sortir : c'est le [décodage contraint](/notions/inference.md#forme).
 
 ```json
 {"name": "temperature_actuelle", "arguments": {"serre": "cactus"}}
