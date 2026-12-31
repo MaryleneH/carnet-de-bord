@@ -532,6 +532,8 @@ Hermes tient deux carnets : `USER.md`, ce qu'il sait de vous, et `MEMORY.md`, ce
 
 > **À retenir.** Le modèle ne se souvient de rien. Se souvenir, pour un agent, c'est écrire un fichier au bon moment et le relire au bon moment.
 
+Un fichier est la façon la plus simple, pas la seule. Le cours [Mémoire d'agent](/notions/memoire-d-agent.md) en présente quinze, avec ce que chacune fait gagner et ce qu'elle fait perdre.
+
 [Comparer](#comparer){.fiche-suite}
 
 # Comparer {#onglet-comparer}

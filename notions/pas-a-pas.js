@@ -13,6 +13,8 @@
 //   data-actif="1"    au travail.
 // data-valeurs="505 550 841" donne un nombre par étape : il s'écrit dans la
 // pièce et se pose dans sa variable --v.
+//
+// Une <figure data-film="boucle"> tourne sans fin, comme un GIF.
 (() => {
   "use strict";
 
@@ -311,9 +313,57 @@
     return film;
   }
 
+  // ── Les scènes en boucle ─────────────────────────────────────────────────
+
+  // Comme un GIF, une <figure data-film="boucle"> tourne toute seule : son
+  // mouvement est écrit en CSS. Ce script ajoute ce qu'un GIF n'a pas : un
+  // bouton qui arrête toutes les boucles de la page, une pause hors de l'écran,
+  // et la même image fixe sur le papier que pour qui préfère sans mouvement.
+  function boucler(figures) {
+    const IMAGE_FIXE = 6200; // en millisecondes, comme dans la feuille de styles
+    let enBoucle = !calme.matches;
+    const scenes = figures.map((figure) => {
+      const place = figure.querySelector(".pas-commandes");
+      const bouton = creer("button", { type: "button", class: place ? "pas-jouer" : "pas-bouton" });
+      (place || figure).prepend(bouton);
+      return { figure, bouton, entier: Boolean(place), visible: false };
+    });
+    const mouvements = () => figures.flatMap((figure) => figure.getAnimations({ subtree: true }));
+
+    function mettre() {
+      for (const { figure, bouton, entier, visible } of scenes) {
+        figure.classList.toggle("est-lancee", enBoucle && visible);
+        figure.classList.toggle("est-arretee", !(enBoucle && visible));
+        const [nom, texte] = enBoucle ? ["pause", "Pause"] : ["lecture", "Lecture"];
+        if (bouton.dataset.nom === nom) continue;
+        bouton.dataset.nom = nom;
+        bouton.innerHTML = icone(nom) + (entier ? `<span>${texte}</span>` : "");
+        bouton.setAttribute("aria-label", enBoucle ? "Arrêter les animations" : "Lancer les animations");
+      }
+    }
+
+    const vue = new IntersectionObserver((entrees) => {
+      for (const { target, isIntersecting } of entrees) scenes.find(({ figure }) => figure === target).visible = isIntersecting;
+      mettre();
+    });
+    for (const { figure, bouton } of scenes) {
+      vue.observe(figure);
+      bouton.addEventListener("click", () => { enBoucle = !enBoucle; mettre(); });
+    }
+    window.addEventListener("beforeprint", () => {
+      for (const { figure } of scenes) { figure.classList.remove("est-lancee"); figure.classList.add("est-arretee"); }
+      // sans mouvement, la feuille de styles part déjà de l'image fixe
+      mouvements().forEach((mouvement) => { mouvement.currentTime = calme.matches ? 0 : IMAGE_FIXE; });
+    });
+    window.addEventListener("afterprint", mettre);
+    mettre();
+  }
+
+  boucler([...document.querySelectorAll('figure[data-film="boucle"]')]);
+
   const FILMS = { etapes: filmEtapes, course: filmCourse, fenetre: filmFenetre };
 
-  document.querySelectorAll("figure[data-film]").forEach((figure) => {
+  document.querySelectorAll('figure[data-film]:not([data-film="boucle"])').forEach((figure) => {
     const film = FILMS[figure.dataset.film](figure);
     const { aller, arreter } = lecteur(figure, film);
     // changer de modèle ou de harness redessine la figure entière

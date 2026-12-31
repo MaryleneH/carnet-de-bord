@@ -1338,7 +1338,7 @@ On y gagne du temps, et aussi de la place. Dix conversations du jardin, de 1 5
 2. **À la fin ce qui change** : la date, le nom du visiteur, sa question.
 3. **Le même ordre, toujours.** Si vos fiches sont en JSON, triez les clés. Deux textes qui disent la même chose dans un autre ordre n'ont pas le même début.
 4. **La même liste d'outils du début à la fin.** En ajouter un au milieu d'une conversation fait relire toute la conversation.
-5. **Ajouter, ne pas réécrire.** Un agent qui résume ou corrige son passé perd son cache. Parfois cela vaut la peine : la notion [Harness d'agent](/notions/harness-d-agent.md#contexte) montre quand.
+5. **Ajouter, ne pas réécrire.** Un agent qui résume ou corrige son passé perd son cache. Parfois cela vaut la peine : la notion [Harness d'agent](/notions/harness-d-agent.md#contexte) montre quand, et [Mémoire d'agent](/notions/memoire-d-agent.md#resumer) ce qu'il y perd.
 
 ### C'est aussi la facture {#facture}
 

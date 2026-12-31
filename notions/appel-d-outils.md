@@ -634,7 +634,7 @@ Si la liste est trop longue, on peut la raccourcir avant de la montrer. Un moteu
 
 > **À retenir.** Une recherche est un entonnoir. Ce qu'elle laisse passer se choisit encore bien ou mal. Ce qu'elle écarte est perdu. Mesurez donc d'abord, sans modèle : le bon outil est-il dans la liste courte ?
 
-La notion MCP montre [cette recherche en marche](/notions/mcp.md#a-la-demande), avec un vrai serveur, et ce qu'elle fait [économiser](/notions/mcp.md#prix).
+La notion MCP montre [cette recherche en marche](/notions/mcp.md#a-la-demande), avec un vrai serveur, et ce qu'elle fait [économiser](/notions/mcp.md#prix). La notion Mémoire d'agent refait la comparaison [avec des notes](/notions/memoire-d-agent.md#vecteurs) à la place des outils.
 
 ### RAG-MCP : 43 % au lieu de 14 % {#rag-mcp}
 

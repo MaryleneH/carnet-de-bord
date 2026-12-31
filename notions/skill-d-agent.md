@@ -39,6 +39,8 @@ Les trois derniers domaines visent surtout de grandes organisations d'ingénieri
 
 > **Définition.** Un *skill* est un dossier qui contient au moins un fichier `SKILL.md` : un nom, une description qui dit quand s'en servir, puis des instructions. Il peut aussi contenir des pages de référence et des scripts. Le format est ouvert : [une même spécification](https://agentskills.io/specification) sert à de nombreux agents.
 
+Un skill dit *comment faire*, pas ce qui est vrai ni ce qui s'est passé. C'est ce qu'on appelle une [mémoire procédurale](/notions/memoire-d-agent.md#procedurale), l'une des quinze du cours Mémoire d'agent.
+
 ### Trois lectures, de plus en plus précises
 
 Un modèle ne connaît d'une tâche que ce qu'on lui met sous les yeux : son contexte. Y verser les 31 dossiers coûterait 254 000 tokens à chaque conversation, et noierait l'essentiel. Le format prévoit donc trois lectures, et l'agent s'arrête dès qu'il en sait assez.
