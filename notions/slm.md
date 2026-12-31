@@ -280,7 +280,7 @@ La règle pratique : **d'abord ce qui ne change pas, la question à la fin.** Un
 
 ### Dans un agent
 
-Un agent enchaîne des appels : choisir un outil, extraire un champ, résumer un résultat. Belcak et ses coauteurs soutiennent que la plupart de ces étapes sont courtes et répétitives, et qu'un SLM y suffit. Sur trois agents libres, ils estiment pouvoir lui confier de 40 à 70 % des appels. C'est une prise de position, surtout signée par des chercheurs de NVIDIA, qui fabrique des cartes graphiques ; et ces parts sont des estimations, pas des mesures. L'idée se teste sur vos propres appels.
+Un agent enchaîne des appels : choisir un outil, extraire un champ, résumer un résultat. Belcak et ses coauteurs soutiennent que la plupart de ces étapes sont courtes et répétitives, et qu'un SLM y suffit. Sur trois agents libres, ils estiment pouvoir lui confier de 40 à 70 % des appels. C'est une prise de position, surtout signée par des chercheurs de NVIDIA, qui fabrique des cartes graphiques ; et ces parts sont des estimations, pas des mesures. L'idée se teste sur vos propres appels. Nous l'avons fait pour le choix d'un outil. Avec quatre outils, un modèle de 2 milliards de paramètres trouve le bon dans 96 % des cas ; avec 128, dans 53 %. Un modèle de 4 milliards, lui, le trouve encore dans 96 % des cas parmi 128 ([Appel d'outils](/notions/appel-d-outils.md#choisir)).
 
 Les deux tailles peuvent aussi se compléter : le petit modèle répond d'abord, et l'on n'appelle le grand que si la réponse paraît peu sûre. Dans [FrugalGPT](https://arxiv.org/abs/2305.05176), une telle cascade égale le meilleur modèle testé pour une facture réduite jusqu'à 98 %.
 

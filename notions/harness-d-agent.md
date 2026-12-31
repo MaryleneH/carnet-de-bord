@@ -348,7 +348,7 @@ Pour le modèle, un outil n'est qu'un texte : un nom, une phrase, des paramètre
                 "required": ["expression"]}}
 ```
 
-Il ne voit jamais le code. S'il choisit le mauvais outil, ou s'en sert mal, c'est souvent la phrase qu'il faut récrire.
+Il ne voit jamais le code. S'il choisit le mauvais outil, ou s'en sert mal, c'est souvent la phrase qu'il faut récrire. Comment il choisit, et comment il l'apprend : c'est le sujet du cours sur l'[appel d'outils](/notions/appel-d-outils.md).
 
 ### Trois jeux d'outils, un seul modèle {#trois-jeux}
 
