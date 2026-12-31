@@ -1,0 +1,195 @@
+# Les 128 outils de la notion « Appel d'outils », en 32 familles de quatre voisins.
+# Une ligne par outil : nom(paramètres) | description | question. « :n » marque un nombre.
+# Tout est imaginaire : les serres, les personnes, les fichiers et les adresses.
+
+## serre : température
+temperature_actuelle(serre) | Donne la température mesurée en ce moment dans une serre. | Il fait combien chez les cactus, là, tout de suite ?
+temperature_moyenne(serre, jours:n) | Donne la température moyenne d'une serre sur les derniers jours. | Sur les sept derniers jours, la serre des orchidées était à combien en moyenne ?
+temperature_maximale(serre, jours:n) | Donne la température la plus haute relevée dans une serre sur les derniers jours. | Quel a été le pic de chaleur dans la serre des fougères ces cinq derniers jours ?
+temperature_prevue(serre, jour) | Donne la température attendue dans une serre pour un jour à venir. | À combien de degrés faut-il s'attendre dans la serre des cactus jeudi ?
+
+## serre : humidité
+humidite_terre(serre) | Donne l'humidité de la terre mesurée en ce moment dans une serre. | La terre des fougères est-elle encore mouillée ?
+humidite_air(serre) | Donne l'humidité de l'air mesurée en ce moment dans une serre. | L'air est-il assez humide chez les orchidées en ce moment ?
+humidite_minimale(serre, jours:n) | Donne l'humidité de la terre la plus basse relevée dans une serre sur les derniers jours. | Jusqu'où la terre des cactus s'est-elle desséchée, au pire, ces dix derniers jours ?
+seuil_humidite(serre) | Donne l'humidité de la terre sous laquelle une serre doit être arrosée. | À partir de quel niveau de sécheresse de la terre faut-il arroser les fougères ?
+
+## serre : arrosage
+arroser(serre, litres:n) | Arrose une serre tout de suite. | Donne quinze litres d'eau aux fougères maintenant.
+programmer_arrosage(serre, jour, litres:n) | Prévoit un arrosage pour un jour à venir. | Il faudra donner dix litres d'eau aux orchidées vendredi.
+annuler_arrosage(serre, jour) | Supprime un arrosage prévu. | Finalement, pas d'eau pour les cactus mardi, contrairement à ce qui était prévu.
+historique_arrosages(serre, jours:n) | Liste les arrosages déjà faits dans une serre. | Quand les orchidées ont-elles reçu de l'eau ces quinze derniers jours ?
+
+## serre : aération
+ouvrir_toit(serre) | Ouvre le toit d'une serre. | Fais entrer l'air du dehors par le haut chez les cactus.
+fermer_toit(serre) | Ferme le toit d'une serre. | Il va pleuvoir, referme au-dessus des orchidées.
+regler_ventilateur(serre, vitesse:n) | Règle la vitesse du ventilateur d'une serre. | Mets l'air en mouvement chez les fougères, vitesse 2.
+etat_toit(serre) | Dit si le toit d'une serre est ouvert ou fermé. | Est-ce que le toit des cactus est resté ouvert ?
+
+## serre : éclairage
+allumer_lampes(serre) | Allume les lampes d'une serre. | Mets la lumière chez les orchidées.
+eteindre_lampes(serre) | Éteint les lampes d'une serre. | Coupe la lumière chez les fougères.
+programmer_lampes(serre, debut, fin) | Choisit les heures où les lampes d'une serre s'allument chaque jour. | Je veux de la lumière chez les cactus tous les jours de 7 h à 19 h.
+duree_eclairage(serre, jour) | Donne le nombre d'heures où les lampes d'une serre sont restées allumées un jour donné. | Combien d'heures les lampes des orchidées ont-elles fonctionné hier ?
+
+## serre : chauffage
+regler_chauffage(serre, degres:n) | Fixe la température que le chauffage d'une serre doit tenir. | Chauffe les orchidées à 22 degrés à partir de maintenant.
+couper_chauffage(serre) | Arrête le chauffage d'une serre. | Arrête de chauffer les cactus.
+consigne_chauffage(serre) | Donne la température que le chauffage d'une serre doit tenir. | Sur combien de degrés le chauffage des fougères est-il réglé ?
+duree_chauffage(serre, jour) | Donne le nombre d'heures où le chauffage d'une serre a tourné un jour donné. | Combien de temps le chauffage des cactus a-t-il tourné hier ?
+
+## plantes : inventaire
+fiche_plante(plante) | Donne les besoins d'une plante : eau, lumière et température. | De combien de lumière et d'eau un aloès a-t-il besoin ?
+ajouter_plante(plante, serre) | Inscrit une nouvelle plante dans l'inventaire d'une serre. | J'ai installé un figuier de Barbarie chez les cactus, note-le dans l'inventaire.
+retirer_plante(plante, serre) | Efface une plante de l'inventaire d'une serre. | La fougère de Boston est morte, elle n'a plus sa place dans l'inventaire des fougères.
+compter_plantes(serre) | Donne le nombre de plantes inscrites dans l'inventaire d'une serre. | Combien de plantes avons-nous chez les orchidées ?
+
+## plantes : soins
+diagnostiquer_feuille(photo) | Cherche une maladie sur la photo d'une feuille. | Regarde feuille12.jpg : cette plante est-elle malade ?
+noter_traitement(plante, produit) | Garde la trace d'un traitement donné à une plante. | J'ai mis du savon noir sur l'orchidée bleue, garde-le en mémoire.
+historique_traitements(plante) | Liste les traitements déjà donnés à une plante. | Quels produits la fougère du fond a-t-elle déjà reçus ?
+date_rempotage(plante) | Donne la date conseillée du prochain rempotage d'une plante. | Quand faudra-t-il changer le pot de l'aloès ?
+
+## réserve
+stock_article(article) | Donne la quantité restante d'un article de la réserve. | Combien de pots en terre nous reste-t-il ?
+ajouter_stock(article, quantite:n) | Enregistre l'arrivée d'un article dans la réserve. | On vient de recevoir 40 sacs de terreau, mets la réserve à jour.
+retirer_stock(article, quantite:n) | Enregistre la sortie d'un article de la réserve. | J'ai pris trois paires de gants dans la réserve, mets-la à jour.
+articles_manquants() | Liste les articles de la réserve presque épuisés. | De quoi allons-nous bientôt manquer dans la réserve ?
+
+## météo
+meteo_actuelle(ville) | Donne le temps qu'il fait en ce moment dans une ville. | Est-ce qu'il pleut à Brest en ce moment ?
+meteo_prevue(ville, jour) | Donne le temps prévu dans une ville pour un jour à venir. | Faut-il prendre un parapluie à Lille samedi ?
+meteo_passee(ville, date) | Donne le temps qu'il a fait dans une ville à une date passée. | Il faisait quel temps à Nantes le 3 mars dernier ?
+alertes_meteo(departement) | Liste les alertes météo en cours dans un département. | Y a-t-il une vigilance orange dans le Finistère ?
+
+## soleil et lune
+lever_soleil(ville, date) | Donne l'heure du lever du soleil dans une ville. | À quelle heure le jour se lève-t-il à Dijon le 4 mai ?
+coucher_soleil(ville, date) | Donne l'heure du coucher du soleil dans une ville. | Jusqu'à quelle heure fera-t-il encore jour à Dijon le 4 mai ?
+duree_jour(ville, date) | Donne le nombre d'heures entre le lever et le coucher du soleil dans une ville. | Combien d'heures de jour y aura-t-il à Lille le 21 juin ?
+phase_lune(date) | Donne la phase de la lune à une date. | La lune sera-t-elle pleine le 14 mai ?
+
+## agenda
+creer_evenement(titre, jour, heure) | Ajoute un rendez-vous à l'agenda. | La visite de l'école est fixée à mardi 10 h, inscris-la dans mon agenda.
+deplacer_evenement(titre, jour, heure) | Change le jour ou l'heure d'un rendez-vous de l'agenda. | La visite de l'école aura lieu jeudi à 14 h au lieu de mardi.
+supprimer_evenement(titre) | Enlève un rendez-vous de l'agenda. | L'école ne viendra pas, la visite de mardi est annulée.
+lister_evenements(jour) | Affiche les rendez-vous d'un jour. | Qu'est-ce que j'ai dans mon agenda mercredi ?
+
+## rappels
+creer_rappel(texte, heure) | Programme un rappel à une heure donnée. | Préviens-moi à 18 h de sortir le chien.
+repousser_rappel(texte, minutes:n) | Retarde un rappel de quelques minutes. | Le rappel du chien vient de sonner : redis-le-moi dans vingt minutes.
+supprimer_rappel(texte) | Efface un rappel. | J'ai déjà sorti le chien, plus besoin du rappel de 18 h.
+lister_rappels() | Affiche les rappels en attente. | Quels rappels sont encore en attente ?
+
+## notes
+creer_note(titre, texte) | Écrit une nouvelle note. | Commence une note « Semis » avec : basilic le 12 avril.
+completer_note(titre, texte) | Ajoute du texte à la fin d'une note existante. | Dans ma note « Semis », ajoute à la suite : tomates le 20 avril.
+chercher_note(mots) | Cherche des mots dans les notes. | Dans laquelle de mes notes ai-je parlé du purin d'ortie ?
+supprimer_note(titre) | Efface une note. | Je n'ai plus besoin de ma note « Semis », jette-la.
+
+## fichiers
+lire_fichier(fichier) | Affiche le contenu d'un fichier. | Que contient consignes.txt ?
+copier_fichier(fichier, dossier) | Copie un fichier dans un autre dossier. | Mets un double de releves.csv dans le dossier sauvegarde.
+renommer_fichier(fichier, nouveau_nom) | Change le nom d'un fichier. | Le fichier releves.csv doit maintenant s'appeler mai.csv.
+supprimer_fichier(fichier) | Efface un fichier. | Débarrasse-moi de brouillon.txt.
+
+## dossiers
+lister_dossier(dossier) | Affiche les noms des fichiers d'un dossier. | Quels fichiers y a-t-il dans le dossier photos ?
+creer_dossier(nom) | Crée un dossier vide. | Il me faut un nouveau dossier nommé archives.
+taille_dossier(dossier) | Donne la place qu'un dossier occupe sur le disque. | Combien de place prend le dossier photos ?
+compresser_dossier(dossier) | Range un dossier dans une seule archive zip. | Fais du dossier releves un seul fichier zip.
+
+## tableaux
+moyenne_colonne(fichier, colonne) | Calcule la moyenne d'une colonne d'un tableau. | Dans plantes.csv, quelle est la moyenne de la colonne hauteur ?
+mediane_colonne(fichier, colonne) | Calcule la médiane d'une colonne d'un tableau. | Dans plantes.csv, quelle hauteur sépare la moitié la plus petite de la moitié la plus grande ?
+maximum_colonne(fichier, colonne) | Donne la plus grande valeur d'une colonne d'un tableau. | Dans plantes.csv, quelle est la hauteur record ?
+valeurs_manquantes(fichier, colonne) | Compte les cases vides d'une colonne d'un tableau. | Dans plantes.csv, combien de hauteurs n'ont pas été remplies ?
+
+## graphiques
+tracer_courbe(fichier, colonne) | Dessine l'évolution d'une colonne au fil du temps. | Montre-moi comment la température de serre.csv a changé jour après jour.
+tracer_histogramme(fichier, colonne) | Dessine la répartition des valeurs d'une colonne. | Montre-moi combien de plantes de plantes.csv sont petites, moyennes ou grandes, par tranche de hauteur.
+tracer_nuage(fichier, colonne_x, colonne_y) | Dessine un point par ligne, pour comparer deux colonnes. | Montre-moi si, dans plantes.csv, les plus arrosées sont aussi les plus hautes.
+tracer_carte(fichier, colonne) | Dessine une carte des villes, colorée selon une colonne. | Montre-moi où il a le plus plu en France, avec pluie.csv.
+
+## textes
+resumer_texte(fichier) | Résume un texte en quelques phrases. | Donne-moi l'essentiel de rapport.txt.
+traduire_texte(fichier, langue) | Traduit un texte dans une autre langue. | Il me faut lettre.txt en espagnol.
+corriger_texte(fichier) | Corrige l'orthographe d'un texte. | Enlève les fautes de lettre.txt.
+compter_mots(fichier) | Compte les mots d'un texte. | Quelle est la longueur de rapport.txt, en mots ?
+
+## conversions
+convertir_longueur(valeur:n, de, vers) | Convertit une longueur d'une unité à une autre. | Douze pouces, ça fait combien de centimètres ?
+convertir_masse(valeur:n, de, vers) | Convertit une masse d'une unité à une autre. | Trois onces, ça fait combien de grammes ?
+convertir_temperature(valeur:n, de, vers) | Convertit une température d'une unité à une autre. | 80 degrés Fahrenheit, ça fait combien en Celsius ?
+convertir_volume(valeur:n, de, vers) | Convertit un volume d'une unité à une autre. | Deux gallons, ça fait combien de litres ?
+
+## dates
+jour_semaine(date) | Donne le jour de la semaine d'une date. | Le 14 juillet 2027 tombe-t-il un week-end ?
+jours_entre(debut, fin) | Compte les jours entre deux dates. | Combien de jours séparent le 3 mars et le 19 mai 2027 ?
+ajouter_jours(date, nombre:n) | Donne la date qui vient un certain nombre de jours après une autre. | Quelle date serons-nous 45 jours après le 10 avril 2027 ?
+numero_semaine(date) | Donne le numéro de la semaine d'une date. | Le 5 octobre 2027 est dans la semaine numéro combien ?
+
+## trajets
+duree_trajet(depart, arrivee) | Donne la durée d'un trajet en voiture. | Combien de temps met-on en voiture d'Angers à Tours ?
+distance_trajet(depart, arrivee) | Donne la distance entre deux villes par la route. | Combien de kilomètres y a-t-il d'Angers à Tours ?
+horaires_train(depart, arrivee, jour) | Donne les heures de départ des trains entre deux villes. | À quelles heures puis-je prendre un train d'Angers à Tours samedi ?
+itineraire_velo(depart, arrivee) | Décrit un chemin à vélo entre deux villes. | Par où passer pour aller d'Angers à Tours à vélo ?
+
+## cuisine
+chercher_recette(ingredients) | Trouve des recettes à partir d'ingrédients. | Que puis-je cuisiner avec des courgettes et du riz ?
+ingredients_recette(recette) | Donne la liste des ingrédients d'une recette. | Que faut-il acheter pour faire une ratatouille ?
+adapter_recette(recette, personnes:n) | Recalcule les quantités d'une recette pour un nombre de personnes. | Ma ratatouille est prévue pour quatre, or nous serons neuf.
+temps_cuisson(aliment) | Donne le temps de cuisson d'un aliment. | Combien de minutes laisser les lentilles sur le feu ?
+
+## bibliothèque
+chercher_livre(mots) | Cherche des livres dans le catalogue de la bibliothèque. | La bibliothèque a-t-elle des livres sur les plantes carnivores ?
+reserver_livre(titre) | Réserve un livre à la bibliothèque. | À la bibliothèque, fais mettre de côté « Le Jardin perdu » pour moi.
+prolonger_pret(titre) | Repousse la date de retour d'un livre emprunté. | Je n'ai pas fini « Le Jardin perdu », je voudrais le garder deux semaines de plus.
+livres_empruntes() | Liste les livres empruntés et leur date de retour. | Quels livres dois-je rapporter à la bibliothèque, et quand ?
+
+## musique
+jouer_morceau(titre) | Joue un morceau de musique. | Fais-moi écouter « Clair de lune ».
+mettre_pause() | Interrompt la musique. | Silence un instant, le téléphone sonne.
+creer_liste(nom, morceaux) | Crée une liste de morceaux à écouter. | Regroupe « Clair de lune » et « Gymnopédie » sous le nom « Réveil ».
+paroles_morceau(titre) | Affiche les paroles d'une chanson. | C'est quoi, déjà, le texte de « Frère Jacques » ?
+
+## photos
+recadrer_photo(fichier, partie) | Ne garde qu'une partie d'une photo. | Dans serre.jpg, ne garde que la moitié gauche.
+reduire_photo(fichier, largeur:n) | Diminue la taille d'une photo. | L'image serre.jpg est trop lourde, ramène-la à 800 pixels de large.
+pivoter_photo(fichier, angle:n) | Fait tourner une photo. | L'image serre.jpg est couchée sur le côté, remets-la droite.
+texte_photo(fichier) | Lit le texte visible sur une photo. | Que dit l'étiquette photographiée dans etiquette.jpg ?
+
+## messages
+envoyer_message(destinataire, texte) | Envoie un message à quelqu'un. | Dis à Paul que les cactus sont arrivés.
+lire_messages() | Affiche les messages non lus. | Est-ce que quelqu'un m'a écrit ce matin ?
+chercher_message(mots) | Cherche des mots dans les anciens messages. | Retrouve l'échange où Paul me parlait de terreau.
+transferer_message(message, destinataire) | Transmet un message reçu à une autre personne. | Fais suivre à Inès le dernier message de Paul.
+
+## contacts
+chercher_contact(nom) | Donne le téléphone et l'adresse d'une personne. | Quel est le numéro d'Inès ?
+ajouter_contact(nom, telephone) | Ajoute une personne au carnet d'adresses. | Garde le numéro de notre nouvelle voisine, Zoé : 01 00 00 00 00.
+modifier_contact(nom, telephone) | Change le téléphone d'une personne du carnet d'adresses. | Inès n'a plus le même numéro, c'est maintenant le 01 00 00 00 01.
+supprimer_contact(nom) | Enlève une personne du carnet d'adresses. | Zoé a déménagé, son numéro ne me sert plus à rien.
+
+## mots
+definition_mot(mot) | Donne la définition d'un mot. | Que veut dire « étioler » ?
+synonymes_mot(mot) | Donne des mots de sens proche. | Par quoi puis-je remplacer « fané » pour éviter une répétition ?
+conjuguer_verbe(verbe, temps) | Donne les formes d'un verbe à un temps donné. | Comment écrit-on « cueillir » au futur ?
+etymologie_mot(mot) | Donne l'origine d'un mot. | D'où vient le mot « serre » ?
+
+## course à pied
+enregistrer_course(kilometres:n, minutes:n) | Enregistre une course à pied. | Ce matin, j'ai couru 8 km en 45 minutes.
+distance_semaine() | Donne le nombre de kilomètres courus depuis lundi. | J'ai couru combien de kilomètres cette semaine ?
+meilleur_temps(kilometres:n) | Donne le record personnel sur une distance. | Quel est mon record sur 10 km ?
+fixer_objectif(kilometres:n) | Fixe le nombre de kilomètres à courir chaque semaine. | Désormais, je veux courir 25 km par semaine.
+
+## maison
+fermer_volets(piece) | Ferme les volets d'une pièce. | Baisse les volets de la chambre.
+ouvrir_volets(piece) | Ouvre les volets d'une pièce. | Laisse entrer le jour dans le salon.
+regler_thermostat(piece, degres:n) | Fixe la température d'une pièce de la maison. | Je voudrais 19 degrés dans le bureau.
+mode_absence(debut, fin) | Met la maison en veille pendant une absence. | Je pars du 4 au 11 août, la maison peut dormir.
+
+## déchets
+jour_collecte(dechet) | Donne le jour de ramassage d'un type de déchet. | Quel jour ramasse-t-on le verre ?
+consigne_tri(objet) | Dit dans quel bac jeter un objet. | Dans quelle poubelle va un pot de yaourt ?
+horaires_dechetterie(jour) | Donne les heures d'ouverture de la déchetterie. | La déchetterie est-elle ouverte dimanche ?
+signaler_bac(adresse) | Signale un bac qui n'a pas été vidé. | Le bac jaune du 4 rue des Lilas est resté plein après la tournée.
