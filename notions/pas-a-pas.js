@@ -397,12 +397,47 @@
     window.scrollBy({ top: haut - place, behavior: calme.matches ? "auto" : "smooth" });
   }
 
-  // Ouvre l'onglet qui contient cet élément, puis l'amène sous la barre.
+  // L'en-tête ne se replie pas toujours comme prévu. Sans animation, par exemple,
+  // le navigateur a fini de sauter avant que l'en-tête n'écoute. Une fois la page
+  // immobile, on mesure donc ce qu'il reste à parcourir, et on le rattrape.
+  let suivi = 0;
+  function rattraper(reste, essais = 3) {
+    const moi = ++suivi;
+    let avant = "";
+    let immobile = 0;
+    const regarder = () => {
+      if (moi !== suivi) return; // la personne a repris la main, ou suit un autre lien
+      const ici = `${window.scrollY} ${barre.getBoundingClientRect().bottom}`;
+      immobile = ici === avant ? immobile + 1 : 0;
+      avant = ici;
+      if (immobile < 8) { requestAnimationFrame(regarder); return; }
+      const ecart = reste();
+      if (!essais || (ecart > -4 && ecart < 40)) return;
+      window.scrollBy({ top: ecart, behavior: calme.matches ? "auto" : "smooth" });
+      rattraper(reste, essais - 1);
+    };
+    requestAnimationFrame(regarder);
+  }
+  for (const geste of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(geste, () => { suivi += 1; }, { passive: true });
+  }
+
+  // Ouvre l'onglet qui contient cet élément, puis l'amène sous la barre. On vise
+  // son titre : à l'arrivée par une adresse, Quarto décale le haut de la partie.
+  const MARGE = 24;
+  const haut = (element) => element.getBoundingClientRect().top;
+  const bas = (element) => (element ? element.getBoundingClientRect().bottom : 0);
   function ouvrir(cible) {
     const lien = liens.find((l) => volet(l).contains(cible));
     montrer(lien);
-    if (lien.hash === `#${cible.id}`) defilerVers(onglets);
-    else defilerVers(cible, barre.offsetHeight + 16);
+    if (lien.hash === `#${cible.id}`) {
+      defilerVers(onglets);
+      rattraper(() => haut(onglets) - Math.max(0, bas(entete)));
+      return;
+    }
+    const titre = cible.querySelector(":scope > :is(h2, h3, h4, h5)") || cible;
+    defilerVers(titre, barre.offsetHeight + MARGE);
+    rattraper(() => haut(titre) - bas(barre) - MARGE);
   }
 
   function lireAdresse() {
