@@ -646,7 +646,7 @@ if __name__ == "__main__":
 </details>
 
 ```bash
-llama-server -m Qwen3-0.6B-Q8_0.gguf -np 8 -c 16384 --kv-unified
+llama-server -m Qwen3-0.6B-Q8_0.gguf -np 8 -c 16384 --kv-unified --port 8080
 python3 mesurer.py http://127.0.0.1:8080 jardin.txt questions.txt 0.5 60
 ```
 
