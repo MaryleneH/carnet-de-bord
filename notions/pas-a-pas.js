@@ -320,7 +320,6 @@
   // bouton qui arrête toutes les boucles de la page, une pause hors de l'écran,
   // et la même image fixe sur le papier que pour qui préfère sans mouvement.
   function boucler(figures) {
-    const IMAGE_FIXE = 6200; // en millisecondes, comme dans la feuille de styles
     let enBoucle = !calme.matches;
     const scenes = figures.map((figure) => {
       const place = figure.querySelector(".pas-commandes");
@@ -352,8 +351,9 @@
     }
     window.addEventListener("beforeprint", () => {
       for (const { figure } of scenes) { figure.classList.remove("est-lancee"); figure.classList.add("est-arretee"); }
-      // sans mouvement, la feuille de styles part déjà de l'image fixe
-      mouvements().forEach((mouvement) => { mouvement.currentTime = calme.matches ? 0 : IMAGE_FIXE; });
+      // la feuille de styles donne l'image fixe, comptée depuis le début : elle vaut
+      // aussi pour les scènes des onglets fermés, qui ne naissent qu'à l'impression
+      mouvements().forEach((mouvement) => { mouvement.currentTime = 0; });
     });
     window.addEventListener("afterprint", mettre);
     mettre();
