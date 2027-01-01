@@ -85,7 +85,7 @@ Le tableau s'inspire de l'animation du post. Les dessins, les exemples et le cla
 
 **[Comment entretenir ?](#entretenir)** Résumer, échanger des pages, partager, laisser s'effacer, tirer des leçons. C'est la question qu'on oublie, jusqu'au jour où la mémoire est pleine de vieilleries.
 
-Un agent réel répond aux trois à la fois. Prenons [Claude Code](https://code.claude.com/docs/en/memory), un agent qui programme. Sa conversation est une mémoire de travail. Quand elle s'allonge, il la résume. Il relit deux fichiers au début de chaque session. Ses *skills* sont une mémoire procédurale. Et son modèle sait déjà programmer : c'est la mémoire paramétrique. Cinq des quinze, dans un seul outil, et pas une base de données.
+Un agent réel répond aux trois à la fois. Prenons [Claude Code](https://code.claude.com/docs/en/memory), un agent qui programme. Sa conversation est une mémoire de travail. Quand elle s'allonge, il la résume. Il relit deux fichiers au début de chaque session. Ses *skills* sont une mémoire procédurale. Et son modèle sait déjà programmer : c'est la mémoire paramétrique. Cinq des quinze, dans un seul outil, et pas une base de données. Le cours [Agent de codage](/notions/agent-de-codage.md) le démonte pièce par pièce.
 
 > **À retenir.** Ne demandez pas « quelle mémoire choisir ? ». Demandez, dans cet ordre : que doit-il retenir, où le ranger pour le retrouver, et qui fera le ménage ?
 
@@ -1172,6 +1172,7 @@ Par rien, si toute l'histoire tient dans la fenêtre. Puis par un fichier texte 
 **Dans ce carnet**
 
 - [Harness d'agent](/notions/harness-d-agent.md) — où la mémoire se branche, et comment on vide une fenêtre pleine.
+- [Agent de codage](/notions/agent-de-codage.md) — la place de la mémoire parmi les neuf pièces de Claude Code.
 - [Skill d'agent](/notions/skill-d-agent.md) — la mémoire procédurale, écrite à la main.
 - [Inférence](/notions/inference.md) — le cache KV, la mémoire du calcul.
 - [Appel d'outils](/notions/appel-d-outils.md) — donner à l'agent les outils `noter` et `chercher`.

@@ -793,7 +793,7 @@ Ni le protocole ni le modèle ne protègent. L'hôte le peut, et vous aussi. Voi
 2. **Lire les descriptions, toutes, jusqu'au bout.** L'Inspector les affiche sans faire tourner de modèle. Une consigne qui n'a rien à voir avec le travail de l'outil suffit à écarter le serveur.
 3. **Garder l'empreinte des outils**, et s'arrêter quand elle change. Le protocole ne l'impose pas : c'est à l'hôte de le faire.
 4. **Demander un accord avant ce qui sort.** Un appel qui envoie des données ailleurs mérite d'être montré en entier, arguments compris. C'est [la barrière](/notions/harness-d-agent.md#porte) du cours précédent.
-5. **Isoler les serveurs que vous n'avez pas écrits** : un conteneur, un seul dossier, des identifiants à eux, et pas de réseau s'ils n'en ont pas besoin.
+5. **Isoler les serveurs que vous n'avez pas écrits** : un conteneur, un seul dossier, des identifiants à eux, et pas de réseau s'ils n'en ont pas besoin. Ne comptez pas pour cela sur le bac à sable de l'agent : celui de Claude Code [n'enferme que le terminal](/notions/agent-de-codage.md#bac).
 
 Un dernier endroit mérite d'être surveillé : la mémoire de l'agent. Une consigne cachée qui parvient à s'y écrire [agit encore après la fin de la session](/notions/memoire-d-agent.md#empoisonner).
 
