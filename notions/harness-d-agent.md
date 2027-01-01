@@ -412,7 +412,7 @@ Beaucoup de harness proposent un mode *Plan*, où l'agent réfléchit sans rien 
 
 Notre petit harness a la même barrière. En mode plan, nous lui avons demandé de ranger les serres, de la plus chaude à la plus fraîche, dans `classement.md`. Le modèle a fait ses calculs, puis essayé d'écrire. Refusé. Il a réessayé, au mot près. Refusé encore. Puis il a expliqué : « Je ne peux pas écrire dans le fichier `classement.md` car en mode plan, seul le fichier `plan.md` est modifiable. » Le dossier était intact. Une consigne aurait compté sur la bonne volonté du modèle ; une permission n'en a pas besoin.
 
-> **Attention.** Une règle ne protège que ce qu'elle nomme. Dans OpenCode, le mode Plan ferme l'outil d'édition, mais laisse le terminal ouvert, et une commande peut écrire un fichier. Pour cette porte-là, il ne reste que la consigne. Si rien ne doit être modifié, fermez aussi le terminal, ou travaillez sur une copie.
+> **Attention.** Une règle ne protège que ce qu'elle nomme. Dans OpenCode, le mode Plan ferme l'outil d'édition, mais laisse le terminal ouvert, et une commande peut écrire un fichier. Pour cette porte-là, il ne reste que la consigne. Si rien ne doit être modifié, fermez aussi le terminal, ou travaillez sur une copie. Le cours [Agent de codage](/notions/agent-de-codage.md#verrous) essaie neuf de ces portes, et montre ce qui les ferme toutes.
 
 Pi, lui, ne demande aucun accord avant d'agir : il peut tout ce que peut la personne qui l'a lancé. C'est un choix assumé, et sa documentation conseille de l'enfermer dans un conteneur ou une machine virtuelle.
 

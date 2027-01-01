@@ -700,7 +700,7 @@ La seconde ligne du premier tableau ajoute une phrase à la consigne : « Si auc
 
 MetaTool l'avait mesuré en 2023, sur huit modèles, en retirant aussi les plus proches voisins. Interrogé sans exemple, ChatGPT s'abstenait une fois sur deux. Les sept autres, moins de sept fois sur cent.
 
-> **À retenir.** Un modèle préfère souvent un mauvais outil à pas d'outil du tout, même quand il sait bien choisir. Dites-lui qu'il a le droit de ne rien faire. Et pour tout ce qui ne se rattrape pas, ne comptez pas sur sa retenue : c'est au programme de [demander un accord](/notions/harness-d-agent.md#porte).
+> **À retenir.** Un modèle préfère souvent un mauvais outil à pas d'outil du tout, même quand il sait bien choisir. Dites-lui qu'il a le droit de ne rien faire. Et pour tout ce qui ne se rattrape pas, ne comptez pas sur sa retenue : c'est au programme de [demander un accord](/notions/harness-d-agent.md#porte), ou de [refuser](/notions/agent-de-codage.md#garantir).
 
 <details class="skill-details">
 <summary>Afficher <code>choisir.py</code> (61 lignes)</summary>
@@ -1364,6 +1364,7 @@ Ce qu'obtiendrait un agent qui n'appelle jamais d'outil. S'il fait aussi bien, l
 
 - [MCP](/notions/mcp.md) — brancher des outils à un modèle, leur prix et leurs risques.
 - [Harness d'agent](/notions/harness-d-agent.md) — le programme autour du modèle, écrit pas à pas.
+- [Agent de codage](/notions/agent-de-codage.md) — ce qui arrête un appel avant qu'il n'agisse.
 - [SLM](/notions/slm.md) — les petits modèles que nous avons utilisés ici.
 - [OR-Tools](/notions/or-tools.md) — un exemple d'outil qui calcule à la place du modèle.
 - [Intervalle de Wilson](/notions/intervalle-de-wilson.md) — la marge d'erreur d'un taux de réussite.

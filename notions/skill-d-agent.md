@@ -93,7 +93,7 @@ Vous pouvez nommer vous-même le skill à ouvrir. Sinon, **c'est le modèle qui 
 
 Wisdom résume bien la différence : la recherche documentaire étend ce que l'agent *sait* ; les skills et les outils étendent ce qu'il *sait faire*.
 
-> **Attention.** Un skill reste un texte : le modèle peut mal le comprendre, ou l'oublier en route. Une règle qui doit tenir à chaque fois s'écrit dans le code, pas dans un skill.
+> **Attention.** Un skill reste un texte : le modèle peut mal le comprendre, ou l'oublier en route. Une règle qui doit tenir à chaque fois s'écrit dans le code, pas dans un skill. Le cours [Agent de codage](/notions/agent-de-codage.md#conseiller) montre à quel endroit.
 
 ## Ce que wisdom fait bien
 

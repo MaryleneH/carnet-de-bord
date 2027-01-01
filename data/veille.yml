@@ -1994,7 +1994,11 @@ liens:
       puis 2,4 % de bonnes réponses, les intervalles de confiance à 95 % vont
       de 95,9 à 98,6 % et de 1,4 à 4,1 %. Le problème tient à ce que
       mesuraient ces questions fermées, la façon de deviner plus que
-      l'aptitude au calcul, comme il le note d'ailleurs.
+      l'aptitude au calcul, comme il le note d'ailleurs. Le carnet en a tiré
+      une notion, [« Agent de codage »](/notions/agent-de-codage.md) : j'y
+      compare les astuces à la documentation du 31 décembre 2026, et j'y
+      nuance la première règle, car un hook posé sur le seul outil d'édition
+      laisse le terminal ouvert.
     mots_cles: [agent de codage, Claude Code, bonnes pratiques, harness, hooks, sous-agents, gestion du contexte, test A/B, erreur d'échantillonnage, validité de construit]
 
   - url: https://shopify.engineering/rust
