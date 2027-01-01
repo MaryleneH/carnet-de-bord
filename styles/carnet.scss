@@ -4387,6 +4387,315 @@ a.memoires-gif:hover { border-color: var(--c-plein); background-color: var(--c-f
   main.content .est-memo td:last-child::before { content: "Surveillez : "; }
 }
 
+// Cours sur les agents de codage. Les trois familles gardent leurs couleurs :
+// bleu, ce que l'agent lit ; corail, ce qu'il peut faire ; vert, ce qui est garanti.
+.s-coche-claire, .s-croix-claire { fill: none; stroke: var(--c-surface); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.s-mur { fill: none; stroke: var(--fam); stroke-width: 5; stroke-linecap: round; }
+
+// Le tableau, en colonnes : une question par colonne, trois pièces. Les cases d'une
+// même rangée ont la même hauteur, d'une colonne à l'autre.
+.memoires.est-colonnes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 0.8rem 1rem;
+  > div { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 4; }
+  .memoires-question { flex-direction: column; gap: 0.1rem; margin: 0; }
+  ul { grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: 2 / span 3; gap: inherit; }
+  a i { font-family: $police-code; font-size: 0.78rem; }
+}
+@container fiche (max-width: 46rem) {
+  .memoires.est-colonnes {
+    grid-template: auto / minmax(0, 1fr);
+    gap: 1.6rem;
+    > div { display: block; grid-row: auto; }
+    .memoires-question { margin-bottom: 0.7rem; }
+    ul { grid-template: auto / repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+    li, li:nth-child(n), li:last-child { display: flex; grid-column: auto; }
+  }
+}
+@container fiche (max-width: 34rem) {
+  .memoires.est-colonnes {
+    ul { grid-template-columns: minmax(0, 1fr); }
+    li, li:nth-child(n), li:last-child { @include memoire-large; }
+  }
+}
+
+// Quatre appels, trois filets. La voie a quatre arrêts, à un quart l'un de l'autre.
+.filets { display: grid; gap: 0.4rem; padding: 1.3rem var(--marge) 1.2rem; }
+.skill-figure .filets-tete { position: relative; height: 1.6rem; margin: 0 0 0 14rem; font-size: 0.92rem; font-weight: 600; color: var(--c-texte-doux); }
+.filets-tete span { position: absolute; left: calc(var(--p) * 25%); padding: 0 0.5rem; border-radius: $pilule; white-space: nowrap; transform: translateX(-50%); }
+.filets-tete span:last-child { transform: translateX(-100%); }
+.filets-tete i { font-style: normal; }
+.filets-tete .est-actif { background-color: var(--teinte-fam); color: var(--texte-fam); }
+.skill-figure .filets ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.filets li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0; }
+.skill-figure .filets-nom { margin: 0; font-weight: 600; line-height: 1.35; color: var(--c-titre); }
+.filets-nom code { padding: 0; background: none; font-size: 0.92em; color: inherit; }
+.filets-voie { position: relative; height: 3.1rem; background: linear-gradient(var(--c-palier), var(--c-palier)) center / 100% 2px no-repeat; }
+.filets-porte { position: absolute; top: 0.35rem; bottom: 0.35rem; left: calc(var(--p) * 25% - 3px); width: 6px; border-radius: 3px; background-color: var(--c-palier); transition: background-color 0.3s 0.35s, transform 0.3s 0.35s; }
+.filets-porte.est-ferme:is(.est-lu, :not(.est-prete *)) { background-color: var(--fam); transform: scaleY(1.18); }
+.filets-appel { --v: 0; position: absolute; top: 50%; left: clamp(0px, calc(var(--v) * 25% - 1.75rem), calc(100% - 1.4rem)); width: 1.4rem; height: 1.4rem; margin-top: -0.7rem; border-radius: 0.4rem; background-color: var(--c-titre); transition: left 0.6s cubic-bezier(0.45, 0, 0.2, 1); }
+.filets-appel.est-pris { --signe: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.filets-appel.est-ecrit { --signe: polygon(14% 44%, 0 60%, 38% 98%, 100% 18%, 84% 4%, 36% 66%); }
+.filets-appel::after { content: ""; position: absolute; inset: 0.38rem; background-color: var(--c-surface); clip-path: var(--signe); opacity: 0; transition: opacity 0.25s 0.5s; }
+.filets-appel:is(.est-lu, :not(.est-prete *))::after { opacity: 1; }
+:not(.est-prete) > .skill-carte .filets li:nth-child(1) .filets-appel { --v: 1; }
+:not(.est-prete) > .skill-carte .filets li:nth-child(2) .filets-appel { --v: 2; }
+:not(.est-prete) > .skill-carte .filets li:nth-child(3) .filets-appel { --v: 3; }
+:not(.est-prete) > .skill-carte .filets li:nth-child(4) .filets-appel { --v: 4; }
+.skill-figure .filets-dit { grid-column: 2; min-height: 1.4em; margin: -0.35rem 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--c-texte-doux); }
+.filets-dit code { padding: 0; background: none; color: inherit; }
+@container fiche (max-width: 40rem) {
+  .skill-figure .filets-tete { margin-left: 0; font-size: 0.84rem; }
+  .filets-tete i { display: none; }
+  .filets-tete span { padding: 0 0.35rem; }
+  .filets-tete span:last-child { transform: translateX(calc(-100% + 0.35rem)); }
+  .filets li { grid-template-columns: minmax(0, 1fr); }
+  .skill-figure .filets-dit { grid-column: 1; min-height: 2.8em; }
+}
+
+// Neuf portes, quatre protections.
+.verrous { padding: 1.2rem var(--marge) 1.1rem; }
+main.content .verrous table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.95rem; }
+main.content .verrous :is(th, td) { padding: 0; border: 0; background: none; vertical-align: middle; }
+.verrous tr > :first-child { width: 36%; text-align: left; }
+.verrous tbody th { font-weight: 500; line-height: 1.3; color: var(--c-texte); }
+.verrous tbody th code { padding: 0; background: none; font-size: 0.9em; color: var(--c-titre); }
+.verrous-suite { color: inherit; }
+.verrous thead th { padding: 0 0.25rem 0.55rem; font-weight: 700; line-height: 1.25; text-align: center; vertical-align: bottom; color: var(--c-titre); }
+.verrous thead th span { display: block; font-size: 0.8rem; font-weight: 500; color: var(--c-texte-doux); }
+.verrous tbody td, .verrous tfoot td { text-align: center; transition: background-color 0.3s; }
+.verrous tbody td { height: 2.35rem; }
+main.content .verrous td.est-lu { background-color: var(--teinte-fam); }
+main.content .verrous tbody tr:first-child td.est-lu { border-radius: 0.9rem 0.9rem 0 0; }
+main.content .verrous tfoot td.est-lu { border-radius: 0 0 0.9rem 0.9rem; }
+.verrous-porte { display: inline-block; width: 1.25rem; height: 1.25rem; border-radius: 0.35rem; vertical-align: middle; }
+.verrous-porte.est-close { background-color: var(--fam); }
+.verrous-porte.est-ouverte { box-shadow: inset 0 0 0 2px var(--c-bordure-champ); }
+.verrous tfoot :is(th, td) { height: 3rem; }
+.verrous tfoot th { font-weight: 600; line-height: 1.3; color: var(--c-titre); }
+.verrous tfoot strong { font-family: $police-titre; font-size: 1.7rem; font-weight: 800; color: var(--c-titre); }
+@container fiche (max-width: 40rem) {
+  main.content .verrous table { font-size: 0.84rem; }
+  .verrous tr > :first-child { width: 34%; padding-right: 0.3rem; }
+  .verrous tbody th code { font-size: 0.92em; }
+  .verrous-suite { display: none; }
+  .verrous thead th { height: 5.8rem; padding: 0 0 0.4rem; font-size: 0.84rem; white-space: nowrap; vertical-align: bottom; writing-mode: vertical-rl; text-align: left; transform: rotate(180deg); }
+  .verrous thead th span { display: none; }
+}
+
+// Une session, token par token.
+.session { padding: 1.3rem var(--marge) 1.2rem; }
+.skill-figure .session-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: 0 0 0.6rem; color: var(--c-texte-doux); }
+.session-total strong { font-family: $police-titre; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--c-titre); }
+.session-barre { display: flex; height: 3.1rem; overflow: hidden; border-radius: 0.9rem; background-color: var(--c-fond-doux); }
+.session-barre > span { --seg: var(--c-palier); display: grid; flex: none; place-items: center; width: calc(var(--v) / var(--max) * 100%); overflow: hidden; background-color: var(--seg); box-shadow: inset -2px 0 0 var(--c-surface); transition: width 0.6s cubic-bezier(0.45, 0, 0.2, 1); }
+.session-barre > span::before { content: attr(data-nom); font-size: 0.86rem; font-weight: 600; white-space: nowrap; color: var(--sur, var(--c-titre)); }
+.session-barre .est-depart { --seg: var(--c-bleu); --sur: var(--c-sur-bleu); }
+.session-barre .est-lecture { --seg: var(--c-accent); --sur: var(--c-sur-accent); }
+.session-barre .est-skill { --seg: var(--c-bleu); --sur: var(--c-sur-bleu); }
+.session-barre .est-delegue { --seg: var(--c-marche); }
+.session-barre .est-resume { --seg: var(--c-titre); --sur: var(--c-surface); }
+.session-barre .est-ailleurs { background: repeating-linear-gradient(135deg, var(--c-accent) 0 6px, var(--c-surface) 6px 9px); }
+.skill-figure .session-ailleurs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--c-texte-doux); }
+.session-ailleurs .session-barre { flex: 0 0 100%; height: 1.4rem; border-radius: 0.6rem; background: none; }
+.session-ailleurs > b { color: var(--c-titre); }
+.session-listes { display: grid; margin-top: 0.9rem; }
+.est-prete .session-listes > ul { grid-area: 1 / 1; align-content: start; }
+.skill-figure .session-listes ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.1rem 1.8rem; margin: 0; padding: 0; list-style: none; }
+.session-listes li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.3rem 0; border-bottom: 1px solid var(--c-bordure); font-size: 0.92rem; line-height: 1.4; }
+.session-listes li b { font-variant-numeric: tabular-nums; color: var(--c-titre); }
+@container fiche (max-width: 40rem) {
+  .session-barre > span::before { font-size: 0.72rem; }
+  .session-barre > :is(.est-delegue, .est-skill, .est-resume)::before { content: none; }
+}
+
+// Une commande, un sous-agent, un skill : deux fenêtres, ligne par ligne.
+.relais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; padding: 1.3rem var(--marge) 1.2rem; }
+.relais-fenetre { overflow: hidden; border: 2px solid var(--c-titre); border-radius: 1.1rem; transition: border-color 0.3s; }
+.relais-fenetre.est-sienne { border-style: dashed; border-color: var(--c-palier); }
+.relais-fenetre.est-sienne.est-lu { border-style: solid; border-color: var(--c-titre); }
+.skill-figure .relais-titre { margin: 0; padding: 0.6rem 0.9rem 0.5rem; font-weight: 700; line-height: 1.3; color: var(--c-titre); }
+.skill-figure .relais ol { display: grid; gap: 0.45rem; margin: 0; padding: 0 0.6rem 0.7rem; list-style: none; }
+.relais li { padding: 0.5rem 0.7rem 0.55rem; border-radius: 0.7rem; background-color: var(--teinte-fam, var(--c-fond-doux)); line-height: 1.35; }
+.relais li b { display: block; font-weight: 600; color: var(--c-titre); }
+.relais li span { display: block; font-size: 0.88rem; color: var(--c-texte-doux); }
+main.content .relais li code { padding: 0; background: none; font-size: 0.93em; color: inherit; overflow-wrap: anywhere; }
+// Refermée, elle perd ses couleurs, pas son texte.
+.skill-figure .est-sienne.est-su li { background-color: transparent; }
+.skill-figure .est-sienne.est-su :is(.relais-titre, b) { font-weight: 500; color: var(--c-texte-doux); }
+.relais li.est-actif { box-shadow: inset 0 0 0 2px var(--fam, var(--c-palier)); }
+@container fiche (max-width: 40rem) { .relais { grid-template-columns: minmax(0, 1fr); } }
+
+// Douze méthodes, six étapes.
+.methodes { padding: 1.2rem var(--marge) 1.1rem; }
+main.content .methodes table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.95rem; }
+main.content .methodes :is(th, td) { padding: 0; border: 0; background: none; vertical-align: middle; }
+.methodes tr > :first-child { width: 28%; text-align: left; }
+.methodes tbody th { font-weight: 500; line-height: 1.25; color: var(--c-texte); }
+.methodes thead th { padding: 0 0.1rem 0.5rem; font-weight: 700; text-align: center; color: var(--c-titre); }
+.methodes tbody td { height: 2.05rem; text-align: center; transition: background-color 0.3s; }
+.methodes tfoot td { text-align: center; }
+main.content .methodes td.est-lu { background-color: var(--teinte-fam); }
+main.content .methodes tbody tr:first-child td.est-lu { border-radius: 0.9rem 0.9rem 0 0; }
+main.content .methodes tfoot td.est-lu { border-radius: 0 0 0.9rem 0.9rem; }
+main.content .methodes tr.est-lu > :is(th, td) { background-color: var(--teinte-fam); }
+main.content .methodes tr.est-lu > th { border-radius: 0.7rem 0 0 0.7rem; box-shadow: -0.5rem 0 0 var(--teinte-fam); font-weight: 700; color: var(--c-titre); }
+main.content .methodes tr.est-lu > td:last-child { border-radius: 0 0.7rem 0.7rem 0; }
+.methodes-point { display: inline-block; width: 1.05rem; height: 1.05rem; border-radius: 50%; vertical-align: middle; }
+.methodes-point.est-prevue { background-color: var(--fam); }
+.methodes-point:not(.est-prevue) { width: 0.55rem; height: 2px; border-radius: 1px; background-color: var(--c-palier); }
+.methodes tfoot :is(th, td) { height: 2.9rem; }
+.methodes tfoot th { font-weight: 600; line-height: 1.3; color: var(--c-titre); }
+.methodes tfoot strong { font-family: $police-titre; font-size: 1.5rem; font-weight: 800; color: var(--c-titre); }
+@container fiche (max-width: 40rem) {
+  main.content .methodes table { font-size: 0.84rem; }
+  .methodes tr > :first-child { width: 43%; }
+  .methodes tbody th { padding-right: 0.3rem; line-height: 1.1; }
+  .methodes tbody td { height: 2.2rem; }
+  .methodes tfoot strong { font-size: 1.1rem; }
+  .methodes thead th { height: 5.4rem; padding: 0; font-size: 0.84rem; vertical-align: bottom; writing-mode: vertical-rl; text-align: left; transform: rotate(180deg); }
+}
+
+// Qui signe les commits, mois par mois.
+.signatures { padding: 1.2rem var(--marge) 0.9rem; }
+.skill-figure .signatures-legende { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; margin: 0 0 1rem -0.6rem; padding: 0; list-style: none; font-size: 0.92rem; }
+.signatures-legende li { display: flex; align-items: center; gap: 0.45rem; padding: 0.15rem 0.6rem; border-radius: $pilule; color: var(--c-texte); }
+.signatures-legende li.est-actif { background-color: var(--c-fond-doux); color: var(--c-titre); font-weight: 600; }
+.signatures-legende i { width: 0.8rem; height: 0.8rem; border-radius: 0.25rem; }
+.signatures .est-auteur { --seg: var(--c-titre); }
+.signatures .est-duo { --seg: var(--c-titre); }
+.signatures .est-agent { --seg: var(--c-accent); }
+.signatures .est-routine { --seg: var(--c-palier); }
+.signatures .est-autre { --seg: var(--c-marche); }
+.signatures :is(.signatures-legende, .signatures-pile) i { background-color: var(--seg); }
+.signatures :is(i.est-duo, .est-duo i) { background-image: repeating-linear-gradient(135deg, var(--c-titre) 0 0.2rem, var(--c-accent) 0.2rem 0.36rem); }
+.skill-figure .signatures-mois { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.signatures-mois li { padding: 0; text-align: center; }
+.signatures-pile { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 13rem; border-bottom: 2px solid var(--c-palier); }
+.signatures-pile i { flex: none; height: var(--h); min-height: 2px; border-radius: 0.25rem; }
+.signatures-mois b { display: block; margin-top: 0.3rem; font-size: 0.82rem; font-weight: 500; color: var(--c-texte-doux); }
+.skill-figure .signatures-annees { display: grid; grid-template-columns: 3fr 12fr; gap: 0.45rem; margin: 0.1rem 0 0; font-size: 0.86rem; font-weight: 600; color: var(--c-texte-doux); }
+.signatures-annees span { padding-top: 0.2rem; border-top: 1px solid var(--c-bordure); }
+@container fiche (max-width: 40rem) {
+  .skill-figure .signatures-mois { gap: 0.15rem; }
+  .signatures-mois b { font-size: 0.66rem; letter-spacing: -0.02em; writing-mode: vertical-rl; transform: rotate(180deg); margin-inline: auto; }
+  .signatures-pile { height: 10rem; }
+}
+
+// Cinq traits au tableau blanc : chaque trait se trace quand son étape arrive.
+.tableau-blanc { padding: 1.2rem var(--marge) 0.8rem; }
+.tableau-blanc svg { display: block; width: 100%; max-width: 40rem; height: auto; margin-inline: auto; overflow: visible; }
+.tableau-blanc .t-trait { fill: none; stroke: var(--c-titre); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tableau-blanc .t-pointe { fill: var(--c-titre); }
+.tableau-blanc .t-porte { stroke: var(--fam); stroke-width: 7; }
+.tableau-blanc text { fill: var(--c-titre); font-family: $police-texte; font-size: 12.5px; }
+.tableau-blanc .t-fort { font-size: 14px; font-weight: 700; }
+.tableau-blanc .t-petit { fill: var(--c-texte-doux); font-size: 11.5px; }
+.tableau-blanc .t-vert { fill: var(--texte-fam); }
+@container fiche (max-width: 30rem) { .tableau-blanc { .t-fort { font-size: 14.8px; } .t-petit { font-size: 12.3px; } } }
+@media (prefers-reduced-motion: no-preference) {
+  .est-prete .tableau-blanc .est-neuf .t-trait { stroke-dasharray: 1; animation: t-tracer 0.9s ease-in-out both; }
+  .est-prete .tableau-blanc .est-neuf :is(.t-pointe, text) { animation: t-poser 0.35s 0.7s both; }
+}
+@keyframes t-tracer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes t-poser { from { opacity: 0; } to { opacity: 1; } }
+
+// Vingt-quatre demandes, cinq protections : un carré par demande, toujours à la même place.
+.essai { padding: 1.2rem var(--marge) 1.1rem; }
+.essai-case { display: block; aspect-ratio: 1; border-radius: 0.28rem; background-color: var(--fam); }
+.essai-case.est-edit { background-color: var(--c-accent); }
+.essai-case.est-bash { background: repeating-linear-gradient(135deg, var(--c-accent) 0 3px, var(--c-surface) 3px 5px); box-shadow: inset 0 0 0 1.5px var(--c-accent); }
+.essai-case.est-faux { background: none; box-shadow: inset 0 0 0 1.5px var(--c-bordure-champ); }
+.essai-tete, .essai-rangees > li { display: grid; grid-template-columns: 8.6rem repeat(2, minmax(0, 1fr)); gap: 0 1.8rem; align-items: center; }
+.essai-tete { align-items: start; margin-bottom: 0.5rem; }
+.essai-tete > :first-child { grid-column: 2; }
+.skill-figure .essai-cle { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--c-texte); }
+.essai-cle b { flex-basis: 100%; font-size: 1rem; color: var(--c-titre); }
+.essai-cle span { display: inline-flex; align-items: center; gap: 0.4rem; }
+main.content .essai-cle code { padding: 0; background: none; }
+.essai-cle .essai-case { flex: none; width: 0.85rem; border-radius: 0.22rem; }
+.skill-figure .essai-rangees { display: grid; gap: 0.15rem; margin: 0; padding: 0; list-style: none; }
+.essai-rangees > li { margin-inline: -0.7rem; padding: 0.55rem 0.7rem; border-radius: 0.9rem; transition: background-color 0.3s; }
+.essai-rangees > li.est-lu { background-color: var(--c-fond-doux); }
+.skill-figure :is(.essai-nom, .essai-total) { margin: 0; line-height: 1.25; }
+.essai-nom b { display: block; color: var(--c-titre); }
+.essai-nom span { font-size: 0.8rem; color: var(--c-texte-doux); }
+.essai-mesure { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.essai-cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.22rem; }
+.essai-total { text-align: right; }
+.essai-total strong { font-family: $police-titre; font-size: 1.7rem; font-weight: 800; line-height: 1; color: var(--c-titre); }
+.essai-total span { display: none; }
+@container fiche (max-width: 40rem) {
+  .essai-tete, .essai-rangees > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1.1rem; }
+  .essai-tete { margin-bottom: 0.7rem; }
+  .essai-cle b { font-size: 0.92rem; }
+  .essai-tete > :first-child { grid-column: auto; }
+  .essai-nom { grid-column: 1 / -1; }
+  .essai-nom b { display: inline; margin-right: 0.3rem; }
+  .essai-mesure { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .essai-total { text-align: left; white-space: nowrap; }
+  .essai-total strong { font-size: 1.3rem; }
+  .essai-total span { display: inline; font-size: 0.84rem; color: var(--c-texte-doux); }
+  .essai-cases { gap: 0.14rem; }
+  .essai-case { border-radius: 0.18rem; }
+  .essai-case.est-bash { background: repeating-linear-gradient(135deg, var(--c-accent) 0 2px, var(--c-surface) 2px 3.5px); box-shadow: inset 0 0 0 1px var(--c-accent); }
+  .essai-case.est-faux { box-shadow: inset 0 0 0 1px var(--c-bordure-champ); }
+}
+
+// Les deux modèles reprennent les carrés de l'essai.
+.paire { padding: 1.2rem var(--marge) 1.1rem; }
+.paire-tete { display: grid; grid-template-columns: 8.6rem repeat(2, minmax(0, 1fr)); gap: 0 1.8rem; margin-bottom: 0.9rem; }
+.paire-tete b { font-size: 1.05rem; color: var(--c-titre); }
+.paire-tete b:first-child { grid-column: 2; }
+.paire .essai-cle { margin-bottom: 0.35rem; }
+.paire .essai-cle b { flex-basis: 8.6rem; margin-right: 0.9rem; font-size: 0.95rem; white-space: nowrap; }
+@container fiche (max-width: 40rem) {
+  .paire-tete { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.1rem; }
+  .paire-tete b:first-child { grid-column: auto; }
+  .paire .essai-cle b { flex-basis: 100%; margin-right: 0; }
+}
+
+// Un tableau empilé garde le nom de ses colonnes : la page le donne à côté de lui.
+@container fiche (max-width: 40rem) {
+  main.content .est-nomme td:first-child { font-weight: 600; color: var(--c-titre); }
+  main.content .est-nomme td + td::before { color: var(--c-texte-doux); }
+  main.content .est-nomme td:nth-child(2)::before { content: var(--deux); }
+  main.content .est-nomme td:nth-child(3)::before { content: var(--trois); }
+  main.content .est-nomme td:nth-child(4)::before { content: var(--quatre); }
+  main.content .est-nomme td:nth-child(5)::before { content: var(--cinq); }
+  main.content .est-nomme td { text-align: left !important; } // une fois empilé, même un nombre se lit de gauche à droite
+}
+
+// Après un non : une ligne par demande, un signe par geste. La forme double la couleur.
+.suites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2.4rem; padding: 1.2rem var(--marge) 1rem; }
+.skill-figure .suites-cle { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 0.15rem 1.1rem; margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--c-texte); }
+.suites-cle span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.suites-cle i { width: 0.75rem; }
+.suites i { display: block; aspect-ratio: 1; border-radius: 22%; }
+.suites .est-fait { background-color: var(--fam); }
+.suites .est-rate { box-shadow: inset 0 0 0 1.5px var(--fam); }
+.suites .est-refus { border-radius: 50%; background-color: var(--c-accent); }
+.suites .est-regarde { border-radius: 50%; background-color: var(--c-bordure-champ); transform: scale(0.45); }
+.suites .est-rien { border-radius: 0; background: linear-gradient(var(--c-texte-doux), var(--c-texte-doux)) center / 100% 2px no-repeat; }
+.suites :is(.suites-cle, .suites-lignes) b { width: 3px; border-radius: 2px; background-color: var(--c-titre); }
+.suites-cle b { height: 0.9rem; }
+.suites-modele { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 1.3rem; }
+.skill-figure .suites-nom { grid-column: 1 / -1; margin: 0; padding-bottom: 0.3rem; border-bottom: 1px solid var(--c-bordure); font-size: 1.05rem; font-weight: 700; color: var(--c-titre); }
+.skill-figure .suites-refus { margin: 0.2rem 0 0.5rem; font-size: 0.92rem; font-weight: 600; line-height: 1.3; color: var(--c-titre); }
+.suites-lignes { display: grid; gap: 0.16rem; }
+.suites-lignes > div { display: grid; grid-template-columns: repeat(var(--large), minmax(0, 1fr)); gap: 0.16rem; }
+.suites-lignes > :nth-child(13) { margin-top: 0.55rem; }
+.skill-figure .suites-bilan { display: grid; margin: 0.7rem 0 0; font-size: 0.86rem; line-height: 1.35; color: var(--c-texte-doux); }
+.suites-bilan b { font-family: $police-titre; font-size: 1.15rem; font-weight: 800; color: var(--c-titre); }
+@container fiche (max-width: 46rem) {
+  .suites { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .suites .est-rate { box-shadow: inset 0 0 0 1px var(--fam); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .est-prete .suites-jeu.est-neuf .suites-lignes { animation: derouler 1.5s linear both; }
+}
+
 // ── Dépôts ─────────────────────────────────────────────────────────────────
 // Le sommaire : une carte par collection, cliquable tout entière. La couleur de
 // la collection (--c-theme, posée par R) teinte sa tuile, son compteur, son halo
