@@ -3053,8 +3053,9 @@ body .porte-piste code:not(.sourceCode) { display: inline-block; padding: 0.4rem
 }
 // Sur le papier, chaque figure en est à sa dernière étape, et dit toutes ses phrases.
 @media print {
-  .pas-commandes { display: none; }
+  .pas-commandes, .pas-bouton { display: none; }
   .fiche .skill-figure { break-inside: avoid; }
+  .fiche :is(h2, h3, h4) { break-after: avoid; }
   .fiche .skill-figure :is(*, ::before, ::after) { transition: none !important; }
   .skill-figure.est-prete .pas-textes { display: block; padding: 1rem var(--marge) 1.2rem calc(var(--marge) + 1.4rem); list-style: decimal; }
   .skill-figure.est-prete .pas-textes > li { visibility: visible; opacity: 1; }
@@ -3993,6 +3994,7 @@ body .essais-dits code:not(.sourceCode) { padding: 0; font-size: 0.86rem; backgr
   .scene [style*="animation-name"] { animation-duration: calc(var(--boucle) / var(--tours, 1)) !important; animation-iteration-count: infinite !important; animation-delay: -6.2s; animation-play-state: paused; }
   .est-lancee .scene [style*="animation-name"] { animation-play-state: running; }
 }
+@media print { .scene [style*="animation-name"] { animation-delay: -6.2s; animation-play-state: paused; } }
 .s-vif { fill: var(--fam); }
 .s-encre { fill: var(--c-titre); }
 .s-moyen { fill: var(--c-palier); }
